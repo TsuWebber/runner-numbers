@@ -1,6 +1,6 @@
 // 分享：Threads 有官方的網頁發文網址；IG 沒有，只能用手機的分享選單把圖片傳過去
 (() => {
-  const P = window.Pics, C = window.Common, HOME = 'https://tsuwebber.github.io/runner-numbers/', INK = '#0b1b1c', HIT = '#dcf763', SKY = '#35577f';
+  const P = window.Pics, C = window.Common, HOME = 'https://runner-numbers.github.io/', INK = '#0b1b1c', HIT = '#dcf763', SKY = '#35577f';
   const POST = '跑步的時候，講得完一整句話嗎？\n講得完，就是輕鬆跑。講不完，先放慢。\n\n27 個跑步數字，滑一滑就懂：';
   const TEXT = { a: '跑步時，', b: '講得完一句話嗎？', c: '講得完，就是輕鬆跑。', d: '講不完，先放慢。', e: '27 個跑步數字，滑一滑就懂', say: ['今天好涼，', '跑完去吃豆花吧！'] };
   // 主角跑步的一格，從 runner.js 的姿勢取出來的；底部 97 是腳底

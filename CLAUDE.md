@@ -10,7 +10,7 @@
 ## 技術
 - 純 HTML／CSS／JavaScript，一般 `<script>`，沒有框架和建置步驟。不要加。
 - 啟動：`python3 -m http.server 4165`，或用 `.claude/launch.json` 的 `runner-numbers`。
-- **推上去之前，改過 JS 或 CSS 就把所有 HTML 裡的 `?v=` 加一**（全部同一個數字）：`sed -i '' 's/?v=4"/?v=5"/' *.html`。GitHub Pages 會讓手機暫存 10 分鐘，不換版號會新頁面配到舊程式，按鈕沒反應（2026-12-23 發生過）。
+- **推上去之前，改過 JS 或 CSS 就把所有 HTML 裡的 `?v=` 加一**（全部同一個數字）：`sed -i '' 's/?v=5"/?v=6"/' *.html`。GitHub Pages 會讓手機暫存 10 分鐘，不換版號會新頁面配到舊程式，按鈕沒反應（2026-12-23 發生過）。
 - 每段一個 `頁名.html`＋`css/頁名.css`＋`js/頁名.js`，計算另外放一個小模型檔。
 
 | 段落 | 頁面 | 模型 | 畫面概念 |
