@@ -73,10 +73,10 @@
       hard += (wantHard - hard) * follow; grow += (wantGrow - grow) * (k === 4 ? 1 : follow);
       if (lens > 0) Muscle.draw(dt, grow, hard, k === 2, still.matches);
 
-      if (k === 2 || k === 1) hud([['配速', M.mmss(P3.BASE), '每公里'], ['心率', '130', '每分鐘']]);
+      if (k === 2 || k === 1) hud([['配速', M.mmss(P3.BASE), '每公里'], ['心率', '128', '每分鐘']]);
       else if (k === 3) hud([['配速', '5:00', '每公里'], ['心率', '180', '每分鐘']]);
       else if (k === 4) hud([['持續跑了', Math.round(wk * 8) + ' 週', '每週都有跑']]);
-      else if (k === 5) hud([[res && !going ? '四週最高疲勞' : '疲勞', q && day > 0 ? level(going ? q.fatigue : res.peak) : '低', '越高越跑不動'], ['心率 130 的配速', M.mmss(P3.BASE - (q && day > 0 ? (q.body + q.speed) * .6 : 0)), '原本 8:45']]);
+      else if (k === 5) hud([[res && !going ? '四週最高疲勞' : '疲勞', q && day > 0 ? level(going ? q.fatigue : res.peak) : '低', '越高越跑不動'], ['心率 128 的配速', M.mmss(P3.BASE - (q && day > 0 ? (q.body + q.speed) * .6 : 0)), '原本 8:45']]);
       else hud([]);
       if (k === 5) { set($('tip'), tip()); set($('labT'), going ? '四週快轉中' : res ? `四週後，快了 ${res.gain} 秒` : '幫小安排一週'); }
       const m = k === 5 ? ['w', week.join(''), Math.floor(day), !!res, cw, ch].join() : ['e', Math.round(hard * 60), cw, ch].join();
@@ -105,20 +105,22 @@
     `對。跑完覺得還能再跑，正是輕鬆跑該有的感覺。連續兩三週都這樣，再把每次多加五分鐘。`,
     my.hard ? '你這週已經有一次強度了，再加一次，恢復的時間就不夠。想多練，先加輕鬆跑的時間。' : '先不急。等你能連續慢跑 30 分鐘，再加第一次強度課。想多練，先把輕鬆跑加長五分鐘。'][pick] || '';
   const mine = () => {
-    const n = +$('days').value, min = +$('mins').value, hardOk = $('base').value === '1' && n >= 3, w = Array(7).fill(0);
+    const can = $('base').value === '1', n = can ? +$('days').value : Math.min(3, +$('days').value), min = can ? +$('mins').value : Math.min(30, +$('mins').value), cut = n < +$('days').value || min < +$('mins').value, hardOk = can && n >= 3, w = Array(7).fill(0);
     PICK[n].forEach(i => w[i] = 1); if (hardOk) w[3] = 2;
     my = { lo: C.bpm(.6), hi: C.bpm(.7), hard: hardOk };
     $('mine').innerHTML = w.map((t, i) => `<div class="t${t}"><span>週${DAYS[i]}</span><b>${TYPE[t]}</b>${t ? `<span>${min} 分</span>` : ''}</div>`).join('');
     const easy = (n - hardOk) * min;
-    $('sum').textContent = `輕鬆跑共 ${easy} 分鐘，心率維持 ${my.lo}–${my.hi}。` + (hardOk ? `強度課 ${min} 分鐘裡，先慢跑熱身，中間跑幾段一到兩分鐘的快跑，心率到 ${C.bpm(.8)}–${C.bpm(.9)}，其餘都慢跑。` : $('base').value === '1' ? '一週兩天，兩次都輕鬆就好；有第三天再加強度。' : '現在全部輕鬆就好，喘了就走一段，等能連續慢跑 30 分鐘再加強度。');
+    $('sum').textContent = `輕鬆跑共 ${easy} 分鐘，心率維持 ${my.lo}–${my.hi}。` + (hardOk ? `強度課 ${min} 分鐘裡，先慢跑熱身，中間跑幾段一到兩分鐘的快跑，心率到 ${C.bpm(.8)}–${C.bpm(.9)}，其餘都慢跑。` : can ? '一週兩天，兩次都輕鬆就好；有第三天再加強度。' : (cut ? '還不能連跑 30 分鐘時，先從一週最多 3 天、每次最多 30 分鐘開始，中間各休一天。' : '') + '每次都跑一段、走一段，喘了就走。等能連續慢跑 30 分鐘，再加天數或強度。');
     $('ask').textContent = `你照這個計畫跑了第二次，心率 ${C.bpm(.66)}，跑完覺得好像沒運動到。接下來呢？`;
     $('ans').textContent = reply();
   };
+  const keep = () => { C.save({ days: +$('days').value, mins: +$('mins').value, base: +$('base').value }); mine(); };
   $('age').value = C.me.age;
-  ['days', 'mins', 'base'].forEach(i => { if (C.me[i] !== undefined) $(i).value = C.me[i]; $(i).onchange = () => { C.save({ [i]: $(i).value }); mine(); }; });
+  ['days', 'mins', 'base'].forEach(i => { if (C.me[i] !== undefined) $(i).value = C.me[i]; $(i).onchange = keep; });
   $('age').oninput = () => { const a = $('age'), ok = a.value !== '' && a.checkValidity(); a.setAttribute('aria-invalid', !ok); $('err').textContent = ok ? '' : '年齡請填 10 到 90 的整數。'; if (ok) { C.save({ age: +a.value }); mine(); } };
-  $('opts').innerHTML = OPTS.map((q, i) => `<button data-i="${i}" aria-pressed="false">${q}</button>`).join('');
+  C.options($('opts'), OPTS, [2, 1, 0]);
   $('opts').onclick = e => { const b = e.target.closest('button'); if (!b) return; pick = +b.dataset.i; [...$('opts').children].forEach(x => x.setAttribute('aria-pressed', x === b)); $('ans').textContent = reply(); };
+  C.demo({ days: '跑步天數', age: '年齡' }, () => { if ($('age').checkValidity() && $('age').value) C.save({ age: +$('age').value }); keep(); });
   mine();
   C.map($('chap'), 2);
   window.__ch3 = () => ({ week, res, day, going });

@@ -31,3 +31,8 @@
 .cap h2{word-break:keep-all;overflow-wrap:anywhere}
 #lab h2{font-size:clamp(26px,2.8vw,36px)}
 @media(max-width:559px){#nav button{padding:0 12px;font-size:15px}}
+#setup{max-width:1180px;margin-block:0 14px;padding-left:1.4em}
+#setup li{padding:8px 0 8px 6px}
+#setup li::marker{font-weight:900}
+#setup b{display:block;font-family:inherit;font-size:19px}
+#setup span{font-weight:700;white-space:nowrap}

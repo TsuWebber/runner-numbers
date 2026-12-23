@@ -48,7 +48,7 @@
 #rule .aside{margin-top:22px;font-size:16px;color:#cfdcff}
 #rule h2,#rule .cols,#rule .aside{max-width:1180px}
 #quiz{background:var(--light)}
-#me input{width:176px}
+#me input{width:210px}
 #mybed{margin-top:26px;padding:20px 18px;background:#fff;border-radius:16px}
 #two{display:flex;flex-wrap:wrap;gap:12px 64px;margin-top:22px;font-weight:700}
 #two p{margin:0}

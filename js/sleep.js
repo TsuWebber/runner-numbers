@@ -141,7 +141,7 @@
     if (ok) { C.save({ bed: v[0], wake: v[1], wakeOff: v[2] }); mine(); }
   };
   ['slp', 'wak', 'off'].forEach(i => { $(i).oninput = read; });
-  $('opts').innerHTML = OPTS.map((q, i) => `<button data-i="${i}" aria-pressed="false">${q}</button>`).join('');
+  C.options($('opts'), OPTS, [0, 1, 2]);
   $('opts').onclick = e => { const b = e.target.closest('button'); if (!b) return; pick = +b.dataset.i; [...$('opts').children].forEach(x => x.setAttribute('aria-pressed', x === b)); $('ans').textContent = reply(); };
-  mine(); C.map($('chap'), 5);
+  C.demo({ bed: '作息' }, read); mine(); C.map($('chap'), 5);
 })();

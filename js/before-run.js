@@ -8,7 +8,7 @@
   const floorOf = (hr, max) => hr > max ? 6 : Z.filter(z => hr >= Math.round(max * z.from)).length;
   const mix = (c, a) => c.map((v, i) => Math.round(v * a + [11, 27, 28][i] * (1 - a)));
   const FEEL = ['', '跑得動，還能唱歌', '今天天氣真好，跑完要不要吃早餐？', '天氣…真好…', '等…一下…', '呼…呼…'];
-  let hr = 62, max = 185, duo = 0, shown = -1, last = 0, mark = '', W = 0, H = 0, wide = true, lab = { hr: FRIEND.hr, touched: false };
+  let hr = 58, max = 185, duo = 0, shown = -1, last = 0, mark = '', W = 0, H = 0, wide = true, lab = { hr: FRIEND.hr, touched: false };
 
   const progress = () => { const r = $('story').getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); };
   const set = (el, t) => { if (el.textContent !== t) el.textContent = t; };
@@ -68,7 +68,7 @@
       const p = progress(), k = P.filter(v => p >= v).length, part = i => clamp((p - P[i - 1]) / (P[i] - P[i - 1]));
       if (k !== shown) { caps.forEach((c, i) => c.classList.toggle('on', i === k)); shown = k; $('stage').classList.toggle('duo', k === 3); }
       const grow = ease(clamp((p - .06) / .1)), mine = k === 5;
-      const wantMax = mine ? roof() : 185, wantHr = [62, 62, 80 + ease(clamp(part(3) * 1.25)) * 98, 150, part(5) < .45 ? 161 : 147, Math.min(lab.hr, roof())][k];
+      const wantMax = mine ? roof() : 185, wantHr = [58, 58, 80 + ease(clamp(part(3) * 1.25)) * 98, 150, part(5) < .45 ? 161 : 147, Math.min(lab.hr, roof())][k];
       const f = still.matches ? 1 : 1 - Math.exp(-dt * 8);
       max += (wantMax - max) * f; hr += (wantHr - hr) * f; duo += ((k === 3 ? 1 : 0) - duo) * f;
       if (Math.abs(wantMax - max) < .3) max = wantMax; if (Math.abs(wantHr - hr) < .3) hr = wantHr; if (Math.abs((k === 3 ? 1 : 0) - duo) < .01) duo = k === 3 ? 1 : 0;
@@ -119,8 +119,8 @@
   };
   $('age').value = C.me.age; $('maxhr').value = C.me.max || ''; $('age').oninput = $('maxhr').oninput = read;
   $('kind').onclick = e => { const b = e.target.closest('button'); if (b) { kind = +b.dataset.k; sync(); } };
-  $('opts').innerHTML = OPTS.map((q, i) => `<button data-i="${i}" aria-pressed="false">${q}</button>`).join('');
+  C.options($('opts'), OPTS, [0, 2, 1]);
   $('opts').onclick = e => { const b = e.target.closest('button'); if (!b) return; pick = +b.dataset.i; [...$('opts').children].forEach(x => x.setAttribute('aria-pressed', x === b)); $('ans').textContent = reply(); };
-  sync(); C.map($('chap'), 0);
+  C.demo({ age: '年齡' }, read); sync(); C.map($('chap'), 0);
   requestAnimationFrame(frame);
 })();

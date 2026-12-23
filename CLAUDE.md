@@ -29,12 +29,22 @@
 - `js/runner.js`：小安跑步的樣子，`Scene.size()`、`Scene.draw()`。
 - `css/style.css`：共用版面、字級、按鈕、滑桿、`#rule`、`#quiz`、`#chap`。
 
+- `js/notes.js`、`css/notes.css`：九張筆記卡的內容（`LIST`）和代表畫面（`ART`）。每段結尾自動插入一張，看到就收進 localStorage 的 `runner-seen`。規則改了，卡片的話也要跟著改。
+- `notes.html`、`js/my-notes.js`：「我的筆記」，九張收齊後最上面出現總整理。
+- `tests.html`：自動檢查，改規則、存檔或選擇題後打開它，要全部通過。
+
+小安的基準：35 歲、最大心率 185、靜止心率 58、輕鬆跑每公里 8:45（心率 128）。分散在 `model.js`、`plan.js`、`progress.js`、`morning.js`、`watch.js` 和幾段文案，要一起改。
+
+讀者的數字一律走 `C.save()`，新欄位要在 `common.js` 的 `FIELDS` 加上合法範圍。還沒填之前用 `C.demo()` 標明是小安的示範。
+
 ## 每段的骨架
-照抄 `sleep.html` 最快：`#story`（捲動故事，最後一格 `#lab` 是動手操作）→ `#map`（看出規律）→ `#rule`（帶走規則）→ `#quiz`（換成你的）→ `#next`（故事地圖）。
+照抄 `sleep.html` 最快：`#story`（捲動故事，最後一格 `#lab` 是動手操作）→ `#map`（看出規律）→ `#rule`（帶走規則）→ `#quiz`（換成你的）→ `#note`（筆記卡，`notes.js` 自動插入）→ `#next`（故事地圖）。
 
 - `#stage` 用 sticky 固定，捲動進度對照門檻陣列 `P` 切換 `.cap` 字幕。
 - `#skip` 要直接跳到動手操作。
 - 支援 `prefers-reduced-motion`。
+- 選擇題用 `C.options()` 決定顯示順序，正解不要每段都放同一個位置。
+- 高度不到 480 的橫放手機放不下，`common.js` 會請讀者轉直。
 
 ## 使用者給過的回饋，不要再犯
 1. **拖拉要立刻改變畫面**，而且看得出跟原本差多少。不要放沒有作用的按鈕。
@@ -57,5 +67,5 @@
 3. 從頭每次捲 100px，確認數值連續、沒有倒退。
 4. 真的拖一次滑桿，不要只用程式改值。
 5. 錯誤輸入（空白、超出範圍）要有說明。
-6. console 沒有錯誤。
+6. console 沒有錯誤，`tests.html` 全部通過。
 7. 測試會改到 `runner-me`，先備份，測完還原。

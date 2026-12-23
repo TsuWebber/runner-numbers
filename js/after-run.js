@@ -42,12 +42,12 @@
     let s = `<path d="${top}V${H}H0Z" fill="#0b1b1c"/><clipPath id="up"><rect width="${W}" height="${base}"/></clipPath><clipPath id="dn"><rect y="${base}" width="${W}" height="${H}"/></clipPath>`
       + `<path d="${top}V${base}Z" fill="#0f8a72" clip-path="url(#up)"/><path d="${top}V${base}Z" fill="#d6275a" clip-path="url(#dn)"/>`
       + `<path d="M0 ${base}H${W}" stroke="#0b1b1c" stroke-width="2" stroke-dasharray="6 6"/><path d="${top}" fill="none" stroke="#0b1b1c" stroke-width="5" stroke-linejoin="round"/>`;
-    const c = N >> 1, low = now[c] < -.05; s += T(px(c), base + (low ? -12 : wide ? 28 : 24), '原本的能力', `text-anchor="middle" fill="${low ? '#0b1b1c' : '#fff'}"`);
+    const c = N >> 1, low = now[c] < -.05; const aside = k === 2 && !wide; s += T(aside ? X1 : px(c), base + (low ? -12 : wide ? 28 : 24), '原本的能力', `text-anchor="${aside ? 'end' : 'middle'}" fill="${low ? '#0b1b1c' : '#fff'}"`);
     if (span === 10) [[0, '跑完'], [.2, '恢復中'], [.7, '變強'], [1, '退回']].forEach(([f, t]) => { const x = X0 + f * (X1 - X0); s += T(x, H - 16, t, `fill="#fff" text-anchor="${f === 1 ? 'end' : 'middle'}"`) + `<path d="M${x} ${H - 44}v8" stroke="#fff" stroke-width="2"/>`; });
     const every = wide ? 2 : 7;
     if (span === 14) for (let d = 0; d <= span; d += every) { const x = X0 + d / span * (X1 - X0); s += T(x, H - 16, d ? `${d} 天` : '跑步', `fill="#fff" text-anchor="${d === span ? 'end' : 'middle'}"`) + `<path d="M${x} ${H - 44}v8" stroke="#fff" stroke-width="2"/>`; }
     runs.forEach(t => { const x = X0 + t / span * (X1 - X0), y = py(now[Math.round(t / span * N)]); s += `<path d="M${x} ${y}v-${wide ? 34 : 24}" stroke="#0b1b1c" stroke-width="3"/><path d="M${x} ${y - (wide ? 36 : 26)}l${wide ? 18 : 12} ${wide ? 7 : 5}l-${wide ? 18 : 12} ${wide ? 7 : 5}z" fill="#fff" stroke="#0b1b1c" stroke-width="2"/>`; });
-    if (k === 2) s += T(px(N * .26), base + u * .6, '疲勞', 'fill="#fff" text-anchor="middle"');
+    if (k === 2) s += T(px(N * (wide ? .26 : .27)), base + u * (wide ? .6 : 1.3), '疲勞', 'fill="#fff" text-anchor="middle"');
     if (k === 3 || k === 4) s += T(px(N * .7), base - u * .28, '超補償', 'fill="#fff" text-anchor="middle"');
     $('land').innerHTML = s;
   };
@@ -67,7 +67,7 @@
       $('scene').style.transform = `translate(${x - rx}px,${y - ground}px)`;
       const say = [, '7 分累！', tired ? '腿好重…' : '', !tired && day > 2 ? '腿輕了，好想跑！' : '', day > 9 ? '好像又回到原點了' : ''][k] || (k === 0 ? '明天再來一次！' : ''); set($('say'), say);
       // 泡泡跟頭同高；左邊放不下就放右邊
-      if (head) { const el = $('say'), gapX = 34 * head.s, right = x - gapX - el.offsetWidth < (wide ? textRight + 12 : 16); el.classList.toggle('right', right); el.style.left = x + (right ? gapX : -gapX) + 'px'; el.style.top = head.y + y - ground + 'px'; }
+      if (head) { const el = $('say'), gapX = 34 * head.s, right = x - gapX - el.offsetWidth < (wide ? textRight + 12 : 16); el.classList.toggle('right', right); el.style.left = (right ? Math.min(x + gapX, W - 8 - el.offsetWidth) : x - gapX) + 'px'; el.style.top = head.y + y - ground + 'px'; }
       const d = lab ? R.days(rpe * min) : 2, load = lab ? rpe * min : LOAD;
       hud(k === 0 ? [] : [['累的程度', lab ? rpe : 7, '滿分 10'], ['時間', lab ? min : 40, '分鐘'], ['訓練負荷', load, '相乘']].concat(k > 2 ? [['補回來', whole(d), d < 1 ? '天內' : '天左右']] : []));
       const m = [k, moving, W, H, gap].join(); if (moving || m !== mark) { mark = m; draw(k, geo, lab ? labCurve.runs : k > 0 ? [0] : [], span); }
@@ -104,9 +104,10 @@
   };
   $('feel').innerHTML = FEEL.map((t, i) => `<option value="${i + 1}">${i + 1} 分：${t}</option>`).join('');
   $('mins').value = C.me.lastMin || 30; $('feel').value = C.me.lastFeel || 4;
-  $('mins').oninput = () => { const a = $('mins'), ok = a.value !== '' && a.checkValidity(); a.setAttribute('aria-invalid', !ok); $('err').textContent = ok ? '' : '請填 5 到 300 的整數。'; if (ok) { C.save({ lastMin: +a.value }); mine(); } };
-  $('feel').onchange = () => { C.save({ lastFeel: +$('feel').value }); mine(); };
-  $('opts').innerHTML = OPTS.map((q, i) => `<button data-i="${i}" aria-pressed="false">${q}</button>`).join('');
+  const keep = () => { C.save({ lastMin: +$('mins').value, lastFeel: +$('feel').value }); mine(); };
+  $('mins').oninput = () => { const a = $('mins'), ok = a.value !== '' && a.checkValidity(); a.setAttribute('aria-invalid', !ok); $('err').textContent = ok ? '' : '請填 5 到 300 的整數。'; if (ok) { keep(); } };
+  $('feel').onchange = () => { if ($('mins').value && $('mins').checkValidity()) keep(); };
+  C.options($('opts'), OPTS, [1, 2, 0]);
   $('opts').onclick = e => { const b = e.target.closest('button'); if (!b) return; pick = +b.dataset.i; [...$('opts').children].forEach(x => x.setAttribute('aria-pressed', x === b)); $('ans').textContent = reply(); };
-  mine(); C.map($('chap'), 4);
+  C.demo({ lastMin: '這趟跑步' }, keep); mine(); C.map($('chap'), 4);
 })();

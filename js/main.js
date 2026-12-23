@@ -41,7 +41,7 @@
       const cur = log.length ? pts[pts.length - 1] : null;
       s += `<path d="M${pts.map(p => x(p[0]).toFixed(1) + ' ' + y(M.steadyHr(p[2])).toFixed(1)).join('L')}L${w - right} ${y(M.steadyHr(pace)).toFixed(1)}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round" opacity=".85"/>`;
       s += `<path d="M${pts.map(p => x(p[0]).toFixed(1) + ' ' + y(p[1]).toFixed(1)).join('L')}" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`;
-      s += `<circle cx="${x(cur[0])}" cy="${y(cur[1])}" r="7" fill="#fff"/><text x="12" y="${h - 10}" font-size="15" fill="#fff">已跑 ${M.mmss(now)}　實線：現在的心率　虛線：這個配速的落點</text>`;
+      s += `<circle cx="${x(cur[0])}" cy="${y(cur[1])}" r="7" fill="#fff"/><text x="12" y="${h - 10}" font-size="15" fill="#fff">已跑 ${M.mmss(now)}　${w < 440 ? '實線：現在　虛線：落點' : '實線：現在的心率　虛線：這個配速的落點'}</text>`;
     } else s += `<text x="12" y="${h - 10}" font-size="15" fill="#fff">心率會畫在這裡</text>`;
     $('chart').innerHTML = s;
   };
@@ -55,7 +55,7 @@
       if (!inLab && lab) lab = null;
       const t = lab ? lab.t : timeAt(p), run = p >= P[0];
       const k = lab ? 5 : !run ? 0 : 1 + T.slice(1, 4).filter(v => t >= v).length;
-      if (k !== shown) { caps.forEach((c, i) => c.classList.toggle('on', i === k)); shown = k; }
+      if (k !== shown) { caps.forEach((c, i) => c.classList.toggle('on', i === k)); shown = k; $('stage').classList.toggle('lab', !!lab); }
       if (lab) {
         const d = dt * RATE; lab.t += d; lab.hr = M.step(lab.hr, lab.pace, d);
         if (lab.t - lab.log[lab.log.length - 1][0] >= 1.5) lab.log.push([lab.t, lab.hr, lab.pace]);
@@ -95,7 +95,7 @@
   const OPTS = ['現在很輕鬆，可以再加快', '先維持這個速度，再過兩分鐘看心率', '心率太低，應該是手錶不準'];
   const reply = () => [
     `先別急。小安就是這樣開始喘的：一分鐘時心率還沒追上，你看到的 ${bpm(.65)} 會繼續往上爬。`,
-    `對，等心率跟上再決定。三分鐘後還在 ${bpm(.7)} 以下，就是真的輕鬆；超過 ${bpm(.8)}，就放慢。`,
+    `對，等心率跟上再決定。三分鐘後還在 ${bpm(.7)} 以下，就是真的輕鬆；超過了就放慢。`,
     `不一定。剛起跑時心率偏低很正常，因為它還在追。跑了幾分鐘仍停在 ${bpm(.5)} 以下，再檢查手錶有沒有戴緊。`][pick] || '';
   const mine = () => {
     $('easy').lastChild.textContent = `${bpm(.6)}–${bpm(.7)}`;
@@ -113,9 +113,9 @@
   };
   $('age').value = Common.me.age; $('maxhr').value = Common.me.max || '';
   $('age').oninput = $('maxhr').oninput = read;
-  $('opts').innerHTML = OPTS.map((q, i) => `<button data-i="${i}" aria-pressed="false">${q}</button>`).join('');
+  Common.options($('opts'), OPTS, [1, 0, 2]);
   $('opts').onclick = e => { const b = e.target.closest('button'); if (!b) return; pick = +b.dataset.i; [...$('opts').children].forEach(x => x.setAttribute('aria-pressed', x === b)); $('ans').textContent = reply(); };
-  mine();
+  Common.demo({ age: '年齡' }, read); mine();
 
   Common.map($('chap'), 1);
   window.__lab = () => lab;

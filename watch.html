@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Noto+Sans+TC:wght@400;700;900&display=swap">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/watch.css">
+<link rel="stylesheet" href="css/notes.css">
 </head>
 <body>
 <main>
@@ -59,7 +60,7 @@
 
 <section id="quiz">
   <h2>你的手錶設定單</h2>
-  <p>前面填過的數字都帶過來了。照著設定，手錶的分數才是你的。</p>
+  <p id="from"></p>
   <div id="me">
     <div><label for="age">年齡</label><input id="age" type="number" inputmode="numeric" min="10" max="90" aria-describedby="err"></div>
     <div><label for="max">最大心率</label><input id="max" type="number" inputmode="numeric" min="120" max="230" aria-describedby="err"></div>
@@ -67,6 +68,15 @@
   <p id="err" role="status"></p>
   <div id="sheet"></div>
   <p class="how">最大心率可以空著，先用 220 減年齡估算。這只是起點，手錶之後也能自動偵測。</p>
+  <h3>在 165 上這樣設</h3>
+  <ol id="setup">
+    <li><b>填最大心率</b>在錶面按住 UP（左側中間），依序選 <span>User Profile</span> → <span>Heart Rate &amp; Power Zones</span> → <span>Heart Rate</span> → <span>Max. Heart Rate</span>。</li>
+    <li><b>讓區間和這裡一樣</b>同一個選單選 <span>Zones</span> → <span>Based On</span> → <span>%Max. HR</span>。</li>
+    <li><b>填睡眠時間</b>按住 UP，選 <span>System</span> → <span>Sleep Mode</span> → <span>Schedule</span>，填平常上床和起床的時間。</li>
+    <li><b>提醒自己跑一段、走一段</b>按 START 選跑步，先不要開始計時。按住 UP 進活動設定，選 <span>Alerts</span> → <span>Add New</span> → <span>Run/Walk</span>。</li>
+    <li><b>跑步時看心率</b>跑步中按 UP 或 DOWN 換畫面。想改每一頁放哪些數字，用手機 Garmin Connect 裡的手錶設定。</li>
+  </ol>
+  <p class="how">步驟依官方英文手冊（2025 年 6 月版），中文選單的名稱和更新後的位置可能不同。</p>
   <h3 id="examT"></h3>
   <p id="ask"></p>
   <div id="opts"></div>
@@ -76,12 +86,13 @@
 
 <section id="next">
   <h2>換你去跑了</h2>
-  <p>忘記哪個數字，隨時回來看。</p>
-  <p><a class="go" href="index.html">回到第一段：出門前</a></p>
+  <p>九段的重點，都整理成一張可以帶走的小抄。</p>
+  <p><a class="go" href="notes.html">看我的總整理</a></p>
   <ol id="chap"></ol>
 </section>
 </main>
 <script src="js/common.js"></script>
 <script src="js/watch.js"></script>
+<script src="js/notes.js"></script>
 </body>
 </html>

@@ -1,0 +1,58 @@
+#note{padding:clamp(56px,8vw,112px) var(--gut) 0}
+#note>*{max-width:1180px;margin-inline:auto}
+#note+#next{padding-top:clamp(48px,6vw,80px)}
+.card{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px 48px;align-items:center;margin-top:24px;padding:clamp(20px,3vw,40px);background:var(--c);border-radius:20px}
+.art{display:block;width:100%}
+.line{font-size:clamp(21px,2.2vw,27px);font-weight:900;line-height:1.4;max-width:24em}
+.card dl,.fold dl{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px 18px;margin:18px 0 0}
+dt{font-weight:700}
+dd{margin:0}dd p{margin:0 0 4px}dd strong{margin-right:.7em}
+.own{font-weight:900;font-size:19px}
+#noteLink{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:18px}
+#noteLink a{font-weight:700}
+
+#top,#all{padding:clamp(40px,6vw,80px) var(--gut)}
+#top>*,#all>*{max-width:1180px;margin-inline:auto}
+#top h1{font-size:clamp(44px,6vw,76px)}
+#dots{display:flex;gap:6px;margin-block:18px;max-width:1180px}
+#dots i{flex:1;height:14px;border-radius:7px;background:#dfe6e6}
+#dots i.on{background:var(--c);box-shadow:inset 0 0 0 2px var(--ink)}
+#final{background:var(--ink);color:#fff;padding:clamp(40px,6vw,80px) var(--gut)}
+#final>*{max-width:1180px;margin-inline:auto}
+#final[hidden]{display:none}
+#final table{width:100%;border-collapse:collapse;margin-block:24px;font-size:18px}
+#final th,#final td{text-align:start;vertical-align:top;padding:16px 20px 16px 0;border-top:1px solid #46595a}
+#final thead th{border:0;font-size:15px;padding-block:0 8px}
+#final tbody th{font-size:22px;font-weight:900;white-space:nowrap}
+#final td b{display:block;font-family:inherit;font-size:20px}
+#final button{background:#fff;color:var(--ink)}
+#final :focus-visible{outline-color:#fff}
+#folds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start;margin-top:26px}
+.fold{background:var(--c);border-radius:18px}
+.fold summary{list-style:none;cursor:pointer;padding:20px;border-radius:18px}
+.fold summary::-webkit-details-marker{display:none}
+.fold .art{height:120px;width:160px}
+.fold h3{margin:12px 0 4px;font-size:22px}
+.fold summary p{margin:0;font-weight:700;min-height:3.3em}
+.fold summary span{display:inline-block;margin-top:8px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.fold[open] summary span::after{content:"收起來"}
+.fold:not([open]) summary span::after{content:"先想想，再翻開"}
+.fold>div{padding:0 20px 22px}
+.fold .line{font-size:20px}
+.fold dl{grid-template-columns:minmax(0,1fr);gap:2px}.fold dt{margin-top:10px;font-size:15px}
+.fold.no{background:#edf1f1;padding:20px}
+.fold.no .art{filter:grayscale(1);opacity:.35}
+.fold.no p{margin:0 0 8px}
+@media(max-width:999px){#folds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ .card{grid-template-columns:minmax(0,1fr)}.card .art{width:200px}
+ .card dl{grid-template-columns:minmax(0,1fr);gap:2px}.card dt{margin-top:12px;font-size:15px}
+ #folds{grid-template-columns:minmax(0,1fr)}.fold summary p{min-height:0}
+ #final thead{display:none}#final tr{display:grid;padding:16px 0;border-top:1px solid #46595a}#final th,#final td{border:0;padding:0 0 6px}
+}
+@media print{
+ @page{margin:14mm}
+ main:has(#final:not([hidden])) :is(#top,#all),#final button{display:none!important}
+ #final{background:#fff;color:#000;padding:0}#final table{font-size:12pt}
+ #final th,#final td{border-color:#999}
+}

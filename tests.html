@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>自動檢查｜跑者的數字</title>
+<style>body{font:16px/1.6 "PingFang TC",sans-serif;max-width:900px;margin:32px auto;padding:0 20px}li{margin:4px 0}.bad{color:#b00020;font-weight:700}iframe{position:fixed;left:-2000px;top:0;border:0}</style>
+</head>
+<body>
+<h1 id="sum">檢查中…</h1>
+<p>測試會暫時換掉這個瀏覽器裡的數字，跑完會還原。測試中請先不要操作其他段落的分頁。</p>
+<ol id="log"></ol>
+<script src="js/model.js"></script>
+<script src="js/pulse.js"></script>
+<script src="js/progress.js"></script>
+<script src="js/plan.js"></script>
+<script>
+(async () => {
+  const KEY = 'runner-me', keep = localStorage.getItem(KEY), SEEN = 'runner-seen', keepSeen = localStorage.getItem(SEEN), log = document.getElementById('log'); let bad = 0, all = 0;
+  const ok = (name, pass, got = '') => { all++; if (!pass) bad++; const li = document.createElement('li'); li.className = pass ? '' : 'bad'; li.textContent = `${pass ? '通過' : '失敗'}：${name}${pass ? '' : `（得到 ${JSON.stringify(got)}）`}`; log.append(li); };
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const PAGES = ['index', 'too-fast', 'slow-down', 'heavy-steps', 'after-run', 'sleep', 'morning', 'four-weeks', 'watch'];
+  const open = async p => { const f = document.createElement('iframe'); f.width = 375; f.height = 812; f.src = `${p}.html?test`; const loaded = new Promise(r => { f.onload = r; }); document.body.append(f); f.contentWindow.addEventListener('error', () => {}); await loaded; await wait(150); return f; };
+  const text = f => f.contentDocument.body.innerText;
+  const type = (f, id, v) => { const e = f.contentDocument.getElementById(id); e.value = v; e.dispatchEvent(new f.contentWindow.Event(e.tagName === 'SELECT' ? 'change' : 'input', { bubbles: true })); };
+  const me = () => JSON.parse(localStorage.getItem(KEY) || '{}');
+  try {
+    // 1. 規則
+    const next = w => window.Progress.next(w), act = o => window.Pulse.judge({ gap: 0, low: false, bad: false, sick: false, ...o }).act;
+    for (const w of [[0, 0, 5, 6], [0, 0, 6, 8], [0, 5, 6, 8], [10, 0, 0, 10]]) ok(`跑量 ${w}：剛開始的人，下週不會被砍`, next(w).from >= w[3], next(w));
+    ok('跑量 0,0,5,20：突然跑太多，會退回來', next([0, 0, 5, 20]).to < 10, next([0, 0, 5, 20]));
+    ok('跑量 10,12,11,12：最多加一成', next([10, 12, 11, 12]).to <= 13.21, next([10, 12, 11, 12]));
+    ok('早上：都正常就照練', act({}) === 'go'); ok('早上：只有心率高 6 下，照練', act({ gap: 6 }) === 'go');
+    ok('早上：腿很重就減量', act({ bad: true }) === 'less', act({ bad: true })); ok('早上：心率低 27 下，不照練', act({ gap: -27 }) !== 'go'); ok('早上：心率高 33 下，休息', act({ gap: 33 }) === 'rest'); ok('早上：生病就休息', act({ bad: true, sick: true }) === 'rest');
+    ok('小安的輕鬆跑（8:45）在自己的區間 2', window.Model.zone(window.Model.steadyHr(window.Plan.BASE)).n === 2, window.Model.steadyHr(window.Plan.BASE));
+    ok('第 8 段用的心率，就是輕鬆跑的心率', Math.round(window.Model.steadyHr(window.Plan.BASE)) === window.Progress.HR, window.Model.steadyHr(window.Plan.BASE));
+
+    // 2. 九頁：空資料、壞資料都能打開
+    const BAD = { age: 'abc', max: 9999, rest: '<img src=x onerror="parent.hacked=1">', bed: '<b>x</b>', wake: 7, days: '6', mins: 7, base: 'x', pace: 485, steps: -1, weeks: ['a', 1, 2, 3], lastFeel: 99, hrv: -5 }, at = [];
+    for (const [kind, data] of [['空資料', null], ['壞資料', JSON.stringify(BAD)], ['不是 JSON', '{oops']]) for (const [i, p] of PAGES.entries()) {
+      data === null ? localStorage.removeItem(KEY) : localStorage.setItem(KEY, data);
+      const f = await open(p), d = f.contentDocument, t = text(f);
+      ok(`${kind}：第 ${i + 1} 段正常打開`, d.querySelectorAll('#chap li').length === 9 && !/NaN|undefined|Infinity/.test(t), t.match(/.{0,20}(NaN|undefined|Infinity).{0,20}/)?.[0] || '故事地圖沒有畫出來');
+      if (kind === '空資料') {
+        ok(`第 ${i + 1} 段：沒填之前標明是示範`, d.getElementById('demo') && !d.getElementById('demo').hidden);
+        if (i < 8) { const b = d.querySelector('#opts [data-i="1"]'); b.click(); at.push([...b.parentNode.children].indexOf(b)); ok(`第 ${i + 1} 段：選正解會說「對」`, /^對/.test(d.getElementById('ans').textContent), d.getElementById('ans').textContent); }
+        ok(`第 ${i + 1} 段：筆記卡先標小安的例子`, /小安的例子/.test(d.getElementById('noteBody')?.innerText || ''));
+        d.querySelector('#demo button').click(); ok(`第 ${i + 1} 段：填完後筆記卡換成你的數字`, /你的數字/.test(d.getElementById('noteBody').innerText)); ok(`第 ${i + 1} 段：按「就用這些」後示範標示會消失`, d.getElementById('demo').hidden, d.getElementById('demo').textContent);
+      }
+      f.remove();
+    }
+    ok('正解的位置有變化', new Set(at).size === 3, at); ok('壞資料裡的程式碼沒有執行', !window.hacked);
+
+    // 3. 兩個分頁輪流存檔
+    localStorage.removeItem(KEY); const a = await open('index'), b = await open('morning');
+    type(b, 'r0', 60); type(a, 'age', 28); ok('兩個分頁輪流改，數字都還在', me().rest === 60 && me().age === 28, me()); a.remove(); b.remove();
+
+    // 4. 還不能連跑 30 分鐘，不會排太多，也不排強度
+    localStorage.setItem(KEY, JSON.stringify({ age: 28, days: 5, mins: 60, base: 0 })); const c = await open('slow-down'), w = c.contentDocument;
+    ok('新手 5 天 60 分鐘，改排 3 天 30 分鐘', w.querySelectorAll('#mine .t1').length === 3 && !w.querySelector('#mine .t2') && /90 分鐘/.test(w.getElementById('sum').textContent), w.getElementById('sum').textContent); c.remove();
+    const s = await open('watch'); ok('設定單對新手寫「先不排」強度課', /先不排/.test(text(s))); s.remove();
+
+    // 5. 筆記
+    localStorage.removeItem(KEY); localStorage.removeItem(SEEN);
+    let n = await open('notes'); ok('沒看過任何一段：九張都是還沒看，沒有總整理', n.contentDocument.querySelectorAll('.fold.no').length === 9 && n.contentDocument.getElementById('final').hidden); n.contentDocument.getElementById('peek').click(); ok('可以先看總整理', !n.contentDocument.getElementById('final').hidden); n.remove();
+    const q = await open('sleep'); q.style.left = '0'; q.contentDocument.getElementById('note').scrollIntoView(); for (let i = 0; i < 20 && !localStorage.getItem(SEEN); i++) await wait(150); ok('看到筆記卡就會收好', localStorage.getItem(SEEN) === '[5]', localStorage.getItem(SEEN)); q.remove();
+    localStorage.setItem(SEEN, '["x",99,0,0]'); n = await open('notes'); ok('壞掉的紀錄不影響筆記頁', n.contentDocument.querySelectorAll('details').length === 1); n.remove();
+    localStorage.setItem(SEEN, '[0,1,2,3,4,5,6,7,8]'); localStorage.setItem(KEY, JSON.stringify({ age: 28, rest: 60, base: 0, days: 5, mins: 60, steps: 88 })); n = await open('notes'); const nt = n.contentDocument.body.textContent;
+    ok('收齊九張：總整理用讀者的數字', !n.contentDocument.getElementById('final').hidden && /115–134/.test(nt) && /到 65/.test(nt) && /先不排強度課/.test(nt) && /一週 3 天、每次 30 分鐘/.test(nt) && !/NaN|undefined/.test(nt), nt.slice(0, 200)); n.remove();
+  } catch (e) { ok('檢查過程沒有中斷', false, String(e)); }
+  finally { document.querySelectorAll('iframe').forEach(f => f.remove()); keep === null ? localStorage.removeItem(KEY) : localStorage.setItem(KEY, keep); keepSeen === null ? localStorage.removeItem(SEEN) : localStorage.setItem(SEEN, keepSeen); }
+  document.getElementById('sum').textContent = bad ? `${bad} 項失敗，共 ${all} 項` : `${all} 項全部通過`;
+})();
+</script>
+</body>
+</html>

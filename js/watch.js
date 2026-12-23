@@ -72,7 +72,7 @@
   };
   const frame = () => {
     if (W && $('story').getBoundingClientRect().bottom > 0) {
-      const p = progress(), k = P.filter(v => p >= v).length, part = k > 0 && k < LAB ? (still.matches ? 1 : clamp((p - P[k - 1]) / (P[k] - P[k - 1]) * 1.6)) : 1;
+      const p = progress(), k = P.filter(v => p >= v).length, part = k > 0 && k < LAB ? (still.matches ? 1 : clamp((p - P[k - 1]) / (P[k] - P[k - 1]) * 3)) : 1;
       if (k !== shown) { caps.forEach((x, i) => x.classList.toggle('on', i === k)); shown = k; }
       const m = [k, part.toFixed(3), page, tapped, W, H, ends[k], box.h].join(); if (m !== mark) { mark = m; draw(k, part); }
     }
@@ -92,7 +92,7 @@
     $('more').hidden = !done; $('more').textContent = task === TASKS.length - 1 ? '再玩一次' : `下一題（${task + 2}/${TASKS.length}）`;
     fit();
   };
-  const turn = d => { page = (page + d + PAGES.length) % PAGES.length; tapped = ''; say(); };
+  const turn = d => { page = (page + d + PAGES.length) % PAGES.length; tapped = ''; say(); if (shown === LAB) draw(LAB, 1); }; // 立刻重畫，馬上點才不會點到上一頁
   $('up').onclick = () => turn(-1); $('down').onclick = () => turn(1);
   const press = e => { const n = e.target.closest('[data-nav]'), b = e.target.closest('[data-id]'); if (n) turn(n.dataset.nav === 'up' ? -1 : 1); else if (b) { tapped = b.dataset.id; say(); } else return; e.preventDefault(); };
   $('watch').onclick = press; $('watch').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') press(e); };
@@ -138,7 +138,8 @@
   $('nextQ').onclick = () => { if (qi === EX().length) { qi = 0; miss = []; } else qi++; ch = -1; exam(); };
   const sheet = () => {
     const m = C.me, b = C.bpm, w = Array.isArray(m.weeks) && m.weeks.some(Boolean) ? m.weeks : null, no = (n, t) => ['還沒填', `到${see(n)}填${t}`];
-    $('sheet').innerHTML = [['最大心率', b(1), m.max ? '下，你填的數字' : '下，用年齡估的'], ['輕鬆跑（區間 2）', `${b(.6)}–${b(.7)}`, '下，大部分時間跑這裡'], ['強度課（區間 4）', `${b(.8)}–${b(.9)}`, '下，每週一到兩次就好'],
+    const got = ['rest', 'bed', 'weeks', 'days'].filter(C.has).length; $('from').textContent = got ? '前面填過的數字都帶過來了，還沒填的可以點回去補。' : '前面的段落還沒填過數字。先填年齡，其他的可以點回去補。';
+    $('sheet').innerHTML = [['最大心率', b(1), m.max ? '下，你填的數字' : C.has('age') ? '下，用年齡估的' : '下，這是小安的'], ['輕鬆跑（區間 2）', `${b(.6)}–${b(.7)}`, '下，大部分時間跑這裡'], ['強度課（區間 4）', ...(C.has('base') && !m.base ? ['先不排', '能連續慢跑 30 分鐘後再加'] : [`${b(.8)}–${b(.9)}`, C.has('base') ? '下，一週一次就夠' : '下，一週一次。還不能連跑 30 分鐘就先不排'])],
       ['平常靜止心率', ...(m.rest ? [m.rest, `下，早上高於 ${m.rest + 5} 要留意`] : no(7, '靜止心率'))], ['平常上床', ...(m.bed ? [m.bed, '在手錶上設成睡眠時間'] : no(6, '作息'))], ['平常起床', ...(m.wake ? [m.wake, '早晨報告會在這時候出現'] : no(6, '作息'))], ['這週跑量', ...(w ? [`${w[3]} 公里`, '下週怎麼加，看第 8 段'] : no(8, '跑量'))], ['每週幾天', ...(m.days ? [`${m.days} 天`, '大部分都跑輕鬆的'] : no(3, '跑步天數'))]
     ].map(([t, v, d]) => `<div><small>${t}</small><b>${v}</b><small>${d}</small></div>`).join('');
   };
@@ -149,5 +150,5 @@
     if (save) C.save({ age: +a.value, max: +m.value || 0 }); sheet(); exam();
   };
   $('age').value = C.me.age; $('max').value = C.me.max || ''; ['age', 'max'].forEach(i => { $(i).oninput = () => read(true); });
-  read(false); C.map($('chap'), 8);
+  C.demo({ age: '年齡' }, () => read(true)); read(false); C.map($('chap'), 8);
 })();

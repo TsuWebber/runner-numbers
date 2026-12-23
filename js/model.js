@@ -2,7 +2,7 @@
 // 穩定心率：用 ACSM 跑步公式估耗氧，再以儲備心率比例換成心率
 // 反應延遲：心率以指數曲線追上目標，上升比下降快
 window.Model = (() => {
-  const runner = { name: '小安', age: 35, max: 185, rest: 62, vo2: 45, start: 85 };
+  const runner = { name: '小安', age: 35, max: 185, rest: 58, vo2: 45, start: 85 };
   const ZONES = [
     { n: 1, from: .5, name: '很輕鬆', color: [185, 199, 200] },
     { n: 2, from: .6, name: '輕鬆', color: [109, 182, 247] },

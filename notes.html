@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我的筆記｜跑者的數字</title>
+<meta name="description" content="九段的重點筆記，看完後整理成一張跑步小抄。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/notes.css">
+</head>
+<body>
+<main>
+<section id="top">
+  <h1>我的筆記</h1>
+  <p id="state" role="status"></p>
+  <div id="dots" aria-hidden="true"></div>
+  <p><a class="go" id="go"></a> <button id="peek" class="ghost">先看總整理</button></p>
+</section>
+
+<section id="final" hidden>
+  <h2 tabindex="-1">總整理：什麼時候看什麼</h2>
+  <p id="whose"></p>
+  <table>
+    <thead><tr><th scope="col">什麼時候</th><th scope="col">看哪個數字</th><th scope="col">怎麼做</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <p>數字和感覺不一樣時，先聽身體的。胸痛、快昏倒或一直不舒服，停下來看醫師。</p>
+  <p><button id="print">列印或存成 PDF</button></p>
+</section>
+
+<section id="all">
+  <h2>九張筆記</h2>
+  <p>先試著回答問題，再翻開看。想不起來，就點回那一段。</p>
+  <div id="folds"></div>
+</section>
+</main>
+<script src="js/common.js"></script>
+<script src="js/notes.js"></script>
+<script src="js/my-notes.js"></script>
+</body>
+</html>

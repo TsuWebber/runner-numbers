@@ -2,7 +2,7 @@
 // 每次跑步累積疲勞、帶來進步；疲勞每天消退兩成。太累時，強度課跑不完，輕鬆跑也變沉重
 window.Plan = (() => {
   const REST = 0, EASY = 1, HARD = 2;
-  const LOAD = [0, 14, 36], LIMIT = [0, 50, 40], KEEP = .8, BASE = 525; // BASE：心率 130 時每公里 8:45
+  const LOAD = [0, 14, 36], LIMIT = [0, 50, 40], KEEP = .8, BASE = 525; // BASE：心率 128 時每公里 8:45，在小安的區間 2（111–130）
   const simulate = (week, weeks = 4) => {
     let fatigue = 0, body = 0, speed = 0; const days = [];
     for (let d = 0; d < weeks * 7; d++) {
