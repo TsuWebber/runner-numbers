@@ -57,13 +57,13 @@
     if ($('story').getBoundingClientRect().bottom > 0 && !document.hidden) {
       const p = progress(), k = P.filter(v => p >= v).length;
       if (k !== shown) { caps.forEach((c, i) => c.classList.toggle('on', i === k)); shown = k; mark = ''; }
-      const lens = ease(clamp((p - .03) / .15)), inside = lens > .55;
+      const lens = ease(clamp((p - .015) / .055)), inside = lens > .55;
       if (lens < 1) { const h = S.draw(dt, 1000 / P3.BASE, .69, still.matches); if (h) thigh = h; }
       if (thigh) {
         $('scene').style.visibility = lens >= 1 ? 'hidden' : ''; $('scene').style.transformOrigin = `${thigh.x}px ${thigh.thigh}px`; $('scene').style.transform = `scale(${1 + lens * 3})`;
         $('muscle').style.clipPath = lens >= 1 ? 'none' : `circle(${lens * Math.hypot(innerWidth, innerHeight)}px at ${thigh.x}px ${thigh.thigh}px)`;
       }
-      $('stage').classList.toggle('in', inside);
+      $('stage').classList.toggle('in', inside); $('stage').classList.toggle('zoom', lens > .1 && lens < .95);
 
       if (going && k === 5) { day += dt * 28 / SEC; if (day >= 28) finish(); }
       const q = res && res.days[Math.min(27, Math.floor(day))], today = going && q ? q.type : 0;
@@ -71,7 +71,7 @@
       const wantHard = k === 3 ? 1 : k === 5 && today === 2 ? 1 : 0, wantGrow = k === 4 ? wk : k === 5 ? (q && day > 0 ? clamp((q.body + q.speed) / 34) : 0) : 0;
       const follow = still.matches ? 1 : 1 - Math.exp(-dt * 6);
       hard += (wantHard - hard) * follow; grow += (wantGrow - grow) * (k === 4 ? 1 : follow);
-      if (lens > 0) Muscle.draw(dt, grow, hard, k === 2, still.matches);
+      if (lens > 0) Muscle.draw(dt, grow, hard, k === 2 ? ['送氧氣進來', '用氧氣產生能量'] : k === 4 ? ['越來越密', '越來越多'] : null, still.matches);
 
       if (k === 2 || k === 1) hud([['配速', M.mmss(P3.BASE), '每公里'], ['心率', '128', '每分鐘']]);
       else if (k === 3) hud([['配速', '5:00', '每公里'], ['心率', '180', '每分鐘']]);

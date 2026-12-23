@@ -82,7 +82,7 @@
     if (W && $('story').getBoundingClientRect().bottom > 0 && !document.hidden) {
       const p = progress(), k = P.filter(v => p >= v).length, part = i => clamp((p - P[i - 1]) / (P[i] - P[i - 1])), lab = k === 6;
       if (k !== shown) { caps.forEach((c, i) => c.classList.toggle('on', i === k)); shown = k; }
-      const want = [0, 35 * part(1), 35 + 34 * part(2), 69 + 276 * part(3), 345 + 30 * part(4), 375 + 105 * clamp(part(5) * 1.8), WAKE - bedAt][k];
+      const want = [0, 19 + 16 * part(1), 35 + 34 * part(2), 69 + 276 * part(3), 345 + 30 * part(4), 375 + 105 * clamp(part(5) * 3), WAKE - bedAt][k];
       cur += (want - cur) * (still.matches ? 1 : 1 - Math.exp(-dt * 12)); if (Math.abs(want - cur) < .5) cur = want;
       const r = N.sleep(cur, lab ? habit : {}), type = k === 0 ? 'wake' : lab || cur >= ALARM ? 'done' : at(FULL, cur), m = [k, cur.toFixed(1), W, H, th, lh, bedY, habit.drink, habit.late].join();
       if (m !== mark) {

@@ -28,7 +28,7 @@
     const cx = x + w - shaft / 2;
     s += `<path d="M${cx} ${y(m) + 4}V${base - 4}" stroke="#5e7779" stroke-width="3"/>`;
     if (grow > .9) {
-      (ghosts || []).forEach(([v, t]) => { s += `<path d="M${cx - 30} ${y(v)}H${x + w + 12}" stroke="#fff" stroke-width="2" stroke-dasharray="4 4"/>` + (wide ? T(x + w + 18, y(v) + 6, t, 'font-size="17" font-weight="700" fill="#fff"') : ''); });
+      (ghosts || []).forEach(([v, t]) => { s += `<path d="M${cx - 30} ${y(v)}H${x + w + 12}" stroke="#fff" stroke-width="2" stroke-dasharray="4 4"/>` + T(x + w + (wide ? 18 : 15), y(v) + 5, t, `font-size="${wide ? 17 : 13}" font-weight="700" fill="#fff"`); });
       const cy = Math.max(y(m) + 10, Math.min(base - 14, y(at)));
       s += `<rect x="${cx - 31}" y="${cy - 15}" width="62" height="30" rx="15" fill="#fff"/><path transform="translate(${cx - 18} ${cy}) scale(.62)" d="M0 9C-14 0-12-10-6-10C-3-10-1-8 0-6C1-8 3-10 6-10C12-10 14 0 0 9Z" fill="#c4124f"/>` + T(cx + 9, cy + 7, Math.round(at), 'font-size="20" font-weight="700" text-anchor="middle" fill="#0b1b1c"');
     }
@@ -67,7 +67,7 @@
     if (W && $('story').getBoundingClientRect().bottom > 0 && !document.hidden) {
       const p = progress(), k = P.filter(v => p >= v).length, part = i => clamp((p - P[i - 1]) / (P[i] - P[i - 1]));
       if (k !== shown) { caps.forEach((c, i) => c.classList.toggle('on', i === k)); shown = k; $('stage').classList.toggle('duo', k === 3); }
-      const grow = ease(clamp((p - .06) / .1)), mine = k === 5;
+      const grow = ease(clamp((p - .015) / .055)), mine = k === 5;
       const wantMax = mine ? roof() : 185, wantHr = [58, 58, 80 + ease(clamp(part(3) * 1.25)) * 98, 150, part(5) < .45 ? 161 : 147, Math.min(lab.hr, roof())][k];
       const f = still.matches ? 1 : 1 - Math.exp(-dt * 8);
       max += (wantMax - max) * f; hr += (wantHr - hr) * f; duo += ((k === 3 ? 1 : 0) - duo) * f;

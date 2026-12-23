@@ -32,7 +32,7 @@ window.Muscle = (() => {
     g.fillStyle = '#2b0714'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, x, y + 1);
   };
 
-  // density：微血管與粒線體成長程度 0–1；hard：強度 0–1；names：是否標名稱
+  // density：微血管與粒線體成長程度 0–1；hard：強度 0–1；names：[微血管, 粒線體] 的說明，不標就給 null
   const draw = (dt, density, hard, names, still) => {
     if (!W) return;
     if (!still) clock += dt * (1 + hard * 1.5);
@@ -69,8 +69,8 @@ window.Muscle = (() => {
     if (x0) { const f = g.createLinearGradient(x0 * .55, 0, x0 * 1.35, 0); f.addColorStop(0, '#2b0714'); f.addColorStop(1, 'rgba(43,7,20,0)'); g.fillStyle = f; g.fillRect(0, 0, x0 * 1.35, H); }
     if (names) {
       const right = live.filter(m => m.x > x0 + (W - x0) * .35).sort((a, b) => b.y - a.y)[0], vx = x0 + (W - x0) * .62;
-      label('微血管：送氧氣進來', vx, gap(vx, 2) - row * .55, vx, gap(vx, 2));
-      if (right) label('粒線體：用氧氣產生能量', right.x, right.y - row * .5, right.x, right.y);
+      label('微血管：' + names[0], vx, gap(vx, 2) - row * .55, vx, gap(vx, 2));
+      if (right) label('粒線體：' + names[1], right.x, right.y - row * .5, right.x, right.y);
     }
   };
   return { size, draw };

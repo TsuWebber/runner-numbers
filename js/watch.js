@@ -23,13 +23,13 @@
     rhr: ['58', '靜止心率', '放鬆時心臟一分鐘跳幾下', '跟自己的平常比。突然高 5 下以上，可能還沒恢復。', 7] };
   const PAGES = [['07:00　早上', ['sleep', 'hrv', 'bb']], ['18:30　跑步中', ['pace', 'hr', 'cad']], ['19:20　跑完', ['rec', 'aer', 'ana']], ['22:00　晚上', ['bb2', 'stress']], ['體能', ['vo2', 'rhr']]];
   const TASKS = [['跑到一半很喘。身體到底多用力？', ['hr']], ['剛跑完強度課。多久後能再練強度課？', ['rec']], ['昨晚翻來翻去，到底睡得怎樣？', ['sleep']], ['這陣子的心跳起伏，跟平常比還好嗎？', ['hrv']], ['練了兩個月，有氧能力變好了嗎？', ['vo2']]];
-  // 故事每一格：接進手錶的東西 [名稱, 第幾段]，以及手錶顯示的數字。數字一開始就在，接線只說明它用了哪些材料
-  const MIX = [null, { t: '跑步中', pills: [['配速', 2], ['心率', 1], ['步頻', 4]], items: ['pace', 'hr', 'cad'], ring: [Z, .7] },
-    { t: '跑完', pills: [['心率', 1], ['強度 × 時間', 5], ['平常練多少', 8]], items: ['aer', 'ana'], ring: [['#a9b7b8', '#9fcdf8', '#52cf7c', '#ffd08f', '#ffa341'], 3.6 / 5] },
-    { t: '跑完', pills: [['這趟的刺激', 5], ['VO2 Max', 8], ['睡眠', 6], ['壓力', 7]], items: ['rec'], ring: [['#ffa341'], .375] },
-    { t: '早上', pills: [['睡多久', 6], ['睡眠階段', 6], ['夜裡的狀態', 7]], items: ['sleep'], ring: [G4, .82] },
-    { t: '早上', pills: [['每晚的 HRV', 7], ['七天平均', 8], ['自己的平常', 7]], items: ['hrv'], ring: [['#ffa341', '#52cf7c', '#ffa341'], .5] },
-    { t: '早上', pills: [['HRV', 7], ['壓力', 7], ['睡眠', 6], ['活動', 5]], items: ['bb'], ring: [G4, .78] }];
+  // 故事每一格：接進手錶的東西 [名稱, 第幾段（0 是前面沒教過）, 它怎麼影響這個數字]，以及手錶顯示的數字。數字一開始就在，接線只說明它用了哪些材料
+  const MIX = [null, { t: '跑步中', pills: [['配速', 2, '跑 1 公里要多久'], ['心率', 1, '身體多用力'], ['步頻', 4, '一分鐘踩幾步']], items: ['pace', 'hr', 'cad'], ring: [Z, .7] },
+    { t: '跑完', pills: [['心率', 1, '撐得越高越久，分數越高'], ['配速', 2, '短時間衝刺，拉高無氧'], ['平常練多少', 8, '練得越習慣，分數越難拿']], items: ['aer', 'ana'], ring: [['#a9b7b8', '#9fcdf8', '#52cf7c', '#ffd08f', '#ffa341'], 3.6 / 5] },
+    { t: '跑完', pills: [['這趟的刺激', 5, '練得越重，時間越長'], ['VO2 Max', 8, '體能越好，同一趟越不累'], ['睡眠', 6, '睡不好，時間變長'], ['壓力', 0, '身體緊繃，時間變長']], items: ['rec'], ring: [['#ffa341'], .375] },
+    { t: '早上', pills: [['睡多久', 6, '跟同年齡的建議比'], ['睡眠階段', 6, '深睡、做夢夠不夠'], ['夜裡的狀態', 7, '常醒、太緊繃會扣分']], items: ['sleep'], ring: [G4, .82] },
+    { t: '早上', pills: [['每晚的 HRV', 7, '睡覺時的心跳起伏'], ['七天平均', 8, '不會被某一晚影響'], ['自己的平常', 7, '只跟自己比']], items: ['hrv'], ring: [['#ffa341', '#52cf7c', '#ffa341'], .5] },
+    { t: '早上', pills: [['睡眠', 6, '睡得好，充最多電'], ['休息', 0, '放鬆時少耗，或充一點'], ['壓力', 0, '身體緊繃，會耗電'], ['活動', 5, '越激烈越久，耗越多']], items: ['bb'], ring: [G4, .78] }];
   let page = 0, task = 0, tapped = '', done = false, shown = -1, mark = '', W = 0, H = 0, wide = true, box = {}, ends = [];
 
   const progress = () => { const r = $('story').getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); };
@@ -53,16 +53,16 @@
       const R = Math.min(w / 2 / 1.12, hh / 2 / 1.04, 250), cx = x + w / 2, cy = y + hh / 2; box.h = hh;
       s = `<path d="M${x} ${cy - R * .62}H${x + w}V${cy + R * .62}H${x}Z" fill="#cf8558"/>` + watch(cx, cy, R, k ? face(PAGES[page][0], PAGES[page][1], true) : tx(0, 14, 58, '07:00') + tx(0, 42, 17, '早安，小安', '#b7c9ca') + tx(0, -44, 17, '12 個數字', '#a5e08c'), k === LAB);
     } else {
-      const m = MIX[k], c = m.pills.length, g = side ? 8 : 18;
-      // 寬的時候放左邊一排，窄的時候放上面兩欄；接線跟著捲動長出來
-      const pw = side ? Math.min(210, w * .34) : (w - g) / 2, rows = side ? c : Math.ceil(c / 2), ph = side ? Math.min(66, (hh - g * (c - 1)) / c) : 38, top = side ? 0 : rows * (ph + 8) + 6;
+      const m = MIX[k], c = m.pills.length, g = 8;
+      // 寬的時候放左邊，窄的時候放上面，都是一排一個；接線跟著捲動長出來
+      const pw = side ? Math.min(210, w * .34) : w, ph = side ? Math.min(66, (hh - g * (c - 1)) / c) : 28, top = side ? 0 : c * (ph + 5) + 8;
       const R = Math.min((side ? w - pw - 40 : w) / 2 / 1.12, (hh - top) / 2 / 1.04, 230), cx = side ? x + pw + 40 + (w - pw - 40) / 2 : x + w / 2, cy = y + top + (hh - top) / 2, y0 = side ? cy - (c * ph + (c - 1) * g * 2) / 2 : y;
       const step = i => clamp(part * (c + .6) - i);
       let lines = '', pills = '';
-      m.pills.forEach(([t, n], i) => {
-        const a = step(i), px = side ? x : x + (i % 2) * (pw + g), py = side ? y0 + i * (ph + g * 2) : y0 + Math.floor(i / 2) * (ph + 8), sx = side || i % 2 === 0 ? px + pw : px, sy = py + ph / 2;
-                lines += `<path d="M${sx} ${sy}${side ? `C${sx + 40} ${sy} ${cx - R - 30} ${cy} ${cx - R * .9} ${cy}` : `H${cx}V${cy - R * .9}`}" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${1 - a}" fill="none" stroke="#0b1b1c" stroke-width="5" opacity="${a ? 1 : 0}"/>`;
-        pills += `<g><rect x="${px}" y="${py}" width="${pw}" height="${ph}" rx="${Math.min(14, ph / 3)}" fill="#fff"/>` + (side ? tx(px + 16, py + ph / 2 - 1, 20, t, '#0b1b1c', 'start') + tx(px + 16, py + ph / 2 + 18, 14, `第 ${n} 段學過`, '#0b1b1c', 'start') : tx(px + 9, py + 25, pw < 150 ? 14 : 16, t, '#0b1b1c', 'start') + tx(px + pw - 8, py + 24, pw < 150 ? 11 : 12, `第 ${n} 段`, '#0b1b1c', 'end')) + '</g>';
+      m.pills.forEach(([t, n, how], i) => {
+        const a = step(i), px = x, py = y0 + i * (ph + (side ? g * 2 : 5)), sx = side ? px + pw : cx, sy = py + ph / 2;
+                lines += `<path d="M${sx} ${sy}${side ? `C${sx + 40} ${sy} ${cx - R - 30} ${cy} ${cx - R * .9} ${cy}` : `V${cy - R * .9}`}" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${1 - a}" fill="none" stroke="#0b1b1c" stroke-width="5" opacity="${a ? 1 : 0}"/>`;
+        pills += `<g><rect x="${px}" y="${py}" width="${pw}" height="${ph}" rx="${Math.min(14, ph / 3)}" fill="#fff"/>` + (side ? tx(px + 14, py + ph / 2 - 4, 20, t, '#0b1b1c', 'start') + (n ? tx(px + pw - 12, py + ph / 2 - 5, 13, `第 ${n} 段`, '#46595a', 'end') : '') + tx(px + 14, py + ph / 2 + 19, 15, how, '#0b1b1c', 'start') : tx(px + 10, py + 19.5, 15, t, '#0b1b1c', 'start') + tx(px + pw - 10, py + 19, 14, how, '#0b1b1c', 'end')) + '</g>';
       });
       box.h = side || !wide ? Math.min(hh, R * 2.6) : hh;
       s = `<svg x="0" y="${y + top}" width="${W}" height="${hh - top}" viewBox="0 ${y + top} ${W} ${hh - top}">${watch(cx, cy, R, '')}</svg>` + lines + `<g transform="translate(${cx} ${cy}) scale(${R / 118})"><circle r="101" fill="#000"/>${ring(m.ring)}${face(m.t, m.items)}</g>` + pills;
@@ -106,7 +106,7 @@
     ['訓練效果', 'Training Effect', `強度 × 時間（${see(5)}）、有氧和無氧（${see(3)}）`, [['沒效果', '0–0.9', '#d5dddd'], ['一點點', '1–1.9', '#b9dafa'], ['維持', '2–2.9', '#8fe0a8'], ['進步', '3–3.9', '#ffd08f'], ['大進步', '4–4.9', '#ffa341'], ['過頭', '5', '#ff8d84']]],
     ['睡眠分數', 'Sleep Score', `睡眠時數和階段（${see(6)}）`, [['差', '不到 60', '#ff8d84'], ['尚可', '60–79', '#ffc27a'], ['良好', '80–89', '#8fe0a8'], ['極佳', '90–100', '#8cc4f8']]],
     ['HRV 狀態', 'HRV Status', `HRV，和自己的平常比（${see(7)}）`, [['不良', '低於同齡', '#ff8d84'], ['偏低', '遠低於平常', '#ffb08a'], ['不平衡', '高或低於平常', '#ffd08f'], ['平衡', '平常範圍內', '#8fe0a8']]],
-    ['Body Battery', '身體能量', `HRV 和壓力（${see(7)}）、睡眠（${see(6)}）、活動（${see(5)}）`, [['很低', '5–25', '#ff8d84'], ['低', '26–50', '#ffc27a'], ['中', '51–75', '#8fe0a8'], ['高', '76–100', '#8cc4f8']]]
+    ['Body Battery', '身體能量', `HRV（${see(7)}）、壓力、睡眠（${see(6)}）、活動（${see(5)}）`, [['很低', '5–25', '#ff8d84'], ['低', '26–50', '#ffc27a'], ['中', '51–75', '#8fe0a8'], ['高', '76–100', '#8cc4f8']]]
   ].map(([t, e, d, s]) => `<div><b>${t}</b>　${e}<p>裡面有：${d}</p>${bar(s)}</div>`).join('');
   $('find').innerHTML = [['現在跑得太用力嗎', '心率和心率區間 Heart Rate Zone', 1], ['腳步是不是太重', '步頻 Cadence', 4], ['這趟練到什麼', '訓練效果 Training Effect', 5], ['什麼時候能再練強度', '恢復時間 Recovery Time', 5], ['昨晚睡得夠嗎', '睡眠分數 Sleep Score', 6], ['今天恢復了沒', 'HRV 狀態、靜止心率 Resting Heart Rate', 7], ['這幾週有沒有進步', 'VO2 Max，加上同心率下的配速', 8]].map(([q, a, n]) => `<div><strong>${q}</strong><span>${a}</span><span>在${see(n)}學過</span></div>`).join('');
 

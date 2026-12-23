@@ -69,7 +69,7 @@
       // 泡泡跟頭同高；左邊放不下就放右邊
       if (head) { const el = $('say'), gapX = 34 * head.s, right = x - gapX - el.offsetWidth < (wide ? textRight + 12 : 16); el.classList.toggle('right', right); el.style.left = (right ? Math.min(x + gapX, W - 8 - el.offsetWidth) : x - gapX) + 'px'; el.style.top = head.y + y - ground + 'px'; }
       const d = lab ? R.days(rpe * min) : 2, load = lab ? rpe * min : LOAD;
-      hud(k === 0 ? [] : [['累的程度', lab ? rpe : 7, '滿分 10'], ['時間', lab ? min : 40, '分鐘'], ['訓練負荷', load, '相乘']].concat(k > 2 ? [['補回來', whole(d), d < 1 ? '天內' : '天左右']] : []));
+      hud(k === 0 ? [] : [['累的程度', lab ? rpe : 7, '滿分 10'], ['時間', lab ? min : 40, '分鐘'], ['訓練負荷', load, `${lab ? rpe : 7} × ${lab ? min : 40}`]].concat(k > 2 ? [['補回來', whole(d), d < 1 ? '天內' : '天左右']] : []));
       const m = [k, moving, W, H, gap].join(); if (moving || m !== mark) { mark = m; draw(k, geo, lab ? labCurve.runs : k > 0 ? [0] : [], span); }
     }
     requestAnimationFrame(frame);

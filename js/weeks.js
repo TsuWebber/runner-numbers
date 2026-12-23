@@ -6,7 +6,7 @@
   const DAYS = [[.05, -.04, -.01], [-.05, .06, -.01], [0, -.05, .05], [-.1, .08, .02]]; // 每次跑步離平均多遠（公里）
   const mmss = s => { s = Math.round(s); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
   const km = v => String(+v.toFixed(1));
-  let grow = .1, shownGrow = .1, cut = false, shown = -1, mark = '', W = 0, H = 0, wide = true, box = null, last = 0;
+  let grow = .1, shownGrow = .1, zoom = 0, dot = 0, cut = false, shown = -1, mark = '', W = 0, H = 0, wide = true, box = null, last = 0;
 
   const progress = () => { const r = $('story').getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); };
   const set = (el, t) => { if (el.textContent !== t) el.textContent = t; };
@@ -45,9 +45,11 @@
     if (box && $('story').getBoundingClientRect().bottom > 0) {
       const p = progress(), k = P.filter(v => p >= v).length, part = (i, a = 1.35) => clamp((p - P[i - 1]) / (P[i] - P[i - 1]) * a);
       if (k !== shown) { caps.forEach((x, i) => x.classList.toggle('on', i === k)); shown = k; }
-      shownGrow = still.matches || Math.abs(grow - shownGrow) < .001 ? grow : shownGrow + (grow - shownGrow) * (1 - Math.exp(-dt * 12));
-      const g = k === LAB ? shownGrow : k === 5 ? .1 + .4 * part(5) : k === 6 ? .5 - .4 * part(6, 1.4) : .1, w4 = G.weeks(g, k === LAB && cut);
-      const min = k === 0 ? 0 : k === 1 ? 30 * part(1, 1.15) : 30, from = k < 2 ? 0 : k === 2 ? NEAR * part(2, 1.6) : NEAR, dots = k === 3 ? clamp(part(3, 3)) : k === 4 ? 1 - clamp(part(4, 6)) : 0;
+      // 進到這一格就自己走到結果，停在哪裡都看得到完整的畫面
+      const go = (v, to, sp) => still.matches || Math.abs(to - v) < .001 ? to : v + (to - v) * (1 - Math.exp(-dt * sp));
+      shownGrow = go(shownGrow, k === LAB ? grow : k > 4 ? .5 : .1, k === LAB ? 12 : 6); zoom = go(zoom, k > 1 ? 1 : 0, 5); dot = go(dot, k === 3 ? 1 : 0, 8);
+      const g = shownGrow, w4 = G.weeks(g, k === LAB && cut);
+      const min = k === 0 ? 0 : k === 1 ? 30 * part(1, 1.15) : 30, from = NEAR * zoom, dots = dot;
       const m = [k, g.toFixed(4), min.toFixed(2), from.toFixed(3), dots.toFixed(2), cut, W, H, box.y].join();
       if (m !== mark) {
         mark = m; draw(k, w4, from, min, dots);
@@ -57,7 +59,7 @@
           [['第 1 週最好', (a.dist + .05).toFixed(2), '公里'], ['第 4 週最差', (b.dist - .1).toFixed(2), '公里']],
           [['第 1 週', km(a.km), '公里'], ['第 4 週', km(b.km), '公里']],
           [['每週多', `${Math.round(g * 100)}%`, '跑量'], ['同心率配速', mmss(b.pace), `第 4 週，${word}`]],
-          [['第 1 週', a.vo2.toFixed(1), 'VO2 Max'], ['第 4 週', b.vo2.toFixed(1), 'VO2 Max']],
+          [['第 1 週', a.vo2.toFixed(1), 'VO2 Max'], ['第 4 週', b.vo2.toFixed(1), '太累，被拉低']],
           [['第 4 週跑量', km(b.km), '公里'], ['同心率配速', mmss(b.pace), word], ['VO2 Max', b.vo2.toFixed(1), `原本 ${a.vo2.toFixed(1)}`]]][k]);
       }
     }

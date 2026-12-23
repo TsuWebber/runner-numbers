@@ -44,7 +44,7 @@
       const add = (y, h, name, r, v, c, gaps) => { heads += T(g, y - h - 8, name) + (k === 2 ? T(W - g, y - h - 8, `這 ${secs} 秒跳了 ${B.beats(r, v, secs).length} 下`, 'text-anchor="end"') : ''); rows += row(g, w, y, h, secs, r, v, c, gaps); };
       if (two) add(y1, rh, k === 4 ? `平常：HRV ${HRV}` : k === 2 ? `平常：${RHR} 下` : `平常：${RHR} 下，HRV ${HRV}`, RHR, HRV, '#fff');
       if (two) add(y2, rh, k === 4 ? `今早：HRV ${hrv}` : k === 2 ? `今早：${rhr} 下` : `今早：${rhr} 下，HRV ${hrv}`, rhr, hrv, '#e8506f');
-      else { const h = Math.min(rh * 1.7, wide ? 190 : 130); add(y2, h, k === 3 ? '每一下間隔幾秒' : k ? `平常：${RHR} 下` : '心跳', RHR, HRV, '#fff', k === 3); if (k === 3) heads += T(W - g, y2 - h - 8, '高：間隔長　矮：間隔短', 'text-anchor="end"'); }
+      else { const h = Math.min(rh * 1.7, wide ? 190 : 130); add(y2, h, k === 3 ? '每一下間隔幾秒' : k ? `平常：${RHR} 下` : '心跳', RHR, HRV, '#fff', k === 3); heads += T(W - g, y2 - h - 8, k === 3 ? '高：間隔長　矮：間隔短' : '一根柱子是一次心跳', 'text-anchor="end"'); }
       heads += T(W - g, floor + u + 10, `${secs} 秒`, 'text-anchor="end"');
     }
     const upper = (k === 5 || two ? y1 - rh : y2 - Math.min(rh * 1.7, wide ? 190 : 130)) - u - 18, from = (wide ? 150 : ends[k]) + 8, room = Math.min(upper - from, wide ? 240 : 170);
@@ -57,9 +57,9 @@
   const frame = ts => {
     const dt = Math.min(.05, (ts - last) / 1000 || 0); last = ts;
     if (W && $('story').getBoundingClientRect().bottom > 0 && !document.hidden) {
-      const p = progress(), k = P.filter(v => p >= v).length, part = i => clamp((p - P[i - 1]) / (P[i] - P[i - 1]) * 1.4), c = CASES[n];
+      const p = progress(), k = P.filter(v => p >= v).length, c = CASES[n];
       if (k !== shown) { caps.forEach((x, i) => x.classList.toggle('on', i === k)); shown = k; }
-      const rhr = k === 6 ? c.rhr : k === 2 ? RHR + Math.round(8 * part(2)) : 66, hrv = k === 6 ? c.hrv : k === 4 ? HRV - Math.round(28 * part(4)) : k === 2 ? HRV : 34, m = [k, rhr, hrv, W, H, floor, rh].join();
+      const rhr = k === 6 ? c.rhr : 66, hrv = k === 6 ? c.hrv : k === 2 ? HRV : 34, m = [k, rhr, hrv, W, H, floor, rh].join();
       if (m !== mark) {
         if (mark.split(',')[0] !== String(k)) clock = 0;
         mark = m; geo = draw(k, rhr, hrv);

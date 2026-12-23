@@ -3,7 +3,7 @@
   const still = matchMedia('(prefers-reduced-motion:reduce)');
   const START = 300, END = 240, GOAL = 60, RATE = 15; // 起跑配速、故事秒數、需維持秒數、互動時的時間倍率
   // 捲動進度 → 故事秒數；每段文字分到相同的捲動距離
-  const P = [.07, .23, .39, .55, .71], T = [0, 30, 70, 130, END];
+  const P = [.07, .23, .39, .55, .71], T = [0, 30, 70, 225, END];
   const story = [M.runner.start];
   for (let t = 1; t <= END; t++) story.push(M.step(story[t - 1], START, 1));
 
