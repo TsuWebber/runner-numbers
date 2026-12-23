@@ -1,0 +1,59 @@
+:root{--sky:#17204a;--deep:#2f6bff;--light:#a8d0ff;--rem:#ffa9c6}
+#stage{grid-template-rows:minmax(0,1fr)}
+#stage #hud,#stage #words{color:#fff}
+#stage .ghost{color:#fff;box-shadow:inset 0 0 0 2px #fff}
+#stage :focus-visible{outline-color:#fff}
+@media(hover:hover){#stage .ghost:hover{background:rgb(255 255 255/.14)}}
+#story{height:1050vh;height:1050svh}
+#bed{position:absolute;inset:0;width:100%;height:100%;font-family:"Barlow Semi Condensed","Noto Sans TC",sans-serif;font-weight:700}
+#hud:empty{display:none}#hud{gap:30px}#hud div{min-width:84px}
+#tip{min-height:5em}
+#to::-webkit-slider-runnable-track{background:#fff}#to::-moz-range-track{background:#fff}
+#to::-webkit-slider-thumb{border-color:#ffd75e;background:var(--sky)}#to::-moz-range-thumb{border-color:#ffd75e;background:var(--sky)}
+#habits{display:flex;flex-wrap:wrap;gap:8px}
+#habits button{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff;padding:0 16px}
+#habits button::before{content:"＋ "}
+#habits button[aria-pressed=true]{background:#fff;color:var(--ink)}
+#habits button[aria-pressed=true]::before{content:"✓ "}
+.deep{background:radial-gradient(#fff 1.6px,transparent 2px) 0 0/12px 12px var(--deep)}
+.light{background:var(--light)}
+.rem{background:repeating-linear-gradient(45deg,#fff 0 3px,transparent 3px 11px) var(--rem)}
+.wake{background:#fff;box-shadow:inset 0 0 0 2px var(--ink)}
+#kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:28px}
+.kind svg{display:block;width:100%;background:var(--sky);border-radius:16px;font-family:"Noto Sans TC",sans-serif;font-weight:700}
+.kind h3{margin:18px 0 8px}
+.kind dl{margin:0;display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px 12px;font-size:16px}
+.kind dt{color:#46595a}.kind dd{margin:0;font-weight:700}
+#nights{display:grid;gap:26px;margin-block:22px 12px}
+.night{display:grid;grid-template-columns:13em minmax(0,1fr) 11.5em;gap:6px 24px;align-items:center}
+.night strong{font-size:19px;line-height:1.35}.night small{display:block;font-size:15px;font-weight:400}
+.night p{margin:0;display:flex;flex-wrap:wrap;gap:0 14px}.night p span{white-space:nowrap}.night p b{font-size:26px;margin-right:6px}
+.lanes{display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:8px}
+.tags{display:grid;grid-template-rows:repeat(3,1fr);font-size:14px;font-weight:700;line-height:24px}
+.strip{position:relative;height:72px;background:linear-gradient(#d3dcdc 1px,transparent 1px) 0 0/100% 24px #eef2f2;border-radius:6px;overflow:hidden}
+.strip i{position:absolute;height:20px;border-radius:3px}
+.strip .light{top:2px}.strip .rem{top:26px}.strip .deep{top:50px}
+.strip .wake{inset-block:0;height:auto;background:#ffd75e;box-shadow:none;border-radius:0}
+.ring{animation:ring 1.2s ease-in-out infinite}.fix{animation:fix 2.5s ease-in-out infinite}
+@keyframes ring{50%{opacity:.25}}@keyframes fix{50%{transform:translateY(-7px);opacity:.45}}
+@media(prefers-reduced-motion:reduce){.ring,.fix{animation:none}}
+#weeks{display:grid;grid-template-columns:1fr 1fr;gap:28px 56px;margin-block:22px}
+.wk strong{font-size:19px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;height:230px;margin-top:10px;background:linear-gradient(#17204a 0 53%,#ffd75e 53%);border-radius:14px;padding:0 10px}
+.days div{position:relative}
+.days i{position:absolute;inset-inline:0;background:var(--light);border:2px solid var(--ink);border-radius:8px}
+.names{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;padding:6px 10px 0;text-align:center;font-weight:700}
+.wk p{margin:6px 0 0}
+#rule{background:#17204a}
+#rule .aside{margin-top:22px;font-size:16px;color:#cfdcff}
+#rule h2,#rule .cols,#rule .aside{max-width:1180px}
+#quiz{background:var(--light)}
+#me input{width:176px}
+#mybed{margin-top:26px;padding:20px 18px;background:#fff;border-radius:16px}
+#two{display:flex;flex-wrap:wrap;gap:12px 64px;margin-top:22px;font-weight:700}
+#two p{margin:0}
+#two b{display:block;font-size:clamp(44px,8vw,92px);line-height:1.05}
+#two small{font-size:16px}
+#sum{margin-top:16px;font-size:19px;font-weight:700}
+@media(max-width:999px){#hud{gap:6px}#hud b{font-size:28px}#hud span,#hud small{font-size:13px}#hud div{min-width:0}#tip{min-height:4.7em}#to{height:40px}#habits button{min-height:44px;font-size:15px;padding:0 12px}}
+@media(max-width:760px){.night{grid-template-columns:minmax(0,1fr)}.night .lanes{grid-column:1/-1;grid-row:2}.night p{grid-column:1/-1}#kinds{grid-template-columns:minmax(0,1fr)}#weeks{grid-template-columns:minmax(0,1fr)}}

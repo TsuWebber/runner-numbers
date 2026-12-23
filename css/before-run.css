@@ -1,0 +1,30 @@
+:root{--sky:#2a5884}
+#stage{grid-template-rows:minmax(0,1fr)}
+#tower{position:absolute;inset:0;width:100%;height:100%;font-family:"Barlow Semi Condensed","Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums}
+#far,#mid,#dash{display:none}
+#body,#shade{transition:opacity .3s}.duo #body,.duo #shade{opacity:0}
+#words{color:#fff}
+#words .ghost{color:#fff;box-shadow:inset 0 0 0 2px #fff}
+#words :focus-visible{outline-color:#fff}
+#say{color:var(--ink);max-width:190px}
+#tip{min-height:5em}
+#lab input[type=range]::-webkit-slider-runnable-track{background:#fff}
+#lab input[type=range]::-moz-range-track{background:#fff}
+#lab input:disabled{opacity:.4;cursor:default}
+#grid{width:100%;border-collapse:separate;border-spacing:4px;margin-block:28px 18px;table-layout:fixed;font-variant-numeric:tabular-nums}
+#grid th{font-size:18px;text-align:left;padding:8px 4px}
+#grid td{padding:14px 16px;border-radius:6px;font-weight:700}
+#grid td b{font-size:26px;line-height:1.1;display:block}
+#grid .over{background:none;box-shadow:inset 0 0 0 2px #cbd8d8;color:#46595a}
+#rule{background:#143350}
+#quiz{background:#ffc94d}
+#mine{margin-top:20px}
+#kind{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+#kind button{background:#fff;color:var(--ink);min-height:50px;font-size:18px}
+#kind button[aria-pressed=true]{background:var(--ink);color:#fff}
+#todo{font-size:20px;font-weight:700}
+@media(max-width:999px){
+ #words{top:22px}.cap h1{margin-bottom:8px}
+ #tip{min-height:4.7em}#lab input[type=range]{height:40px}#lab label{font-size:15px}
+}
+@media(max-width:760px){#grid{border-spacing:3px}#grid td{padding:10px 6px;font-size:14px}#grid td b{font-size:21px}#grid th{font-size:15px}#grid th:first-child{width:58px}}

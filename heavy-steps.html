@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>腳步變重｜跑者的數字</title>
+<meta name="description" content="放慢動作看腳印與彈跳，親手調整步頻，理解步幅、垂直振幅和觸地時間怎麼一起改變。">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/heavy-steps.css">
+</head>
+<body>
+<main>
+<section id="story" aria-label="腳步變重">
+  <div id="stage">
+    <div id="view">
+      <svg id="scene" aria-hidden="true"></svg>
+      <svg id="trace" aria-hidden="true"></svg>
+      <div id="hud"></div>
+      <div id="words">
+        <div class="cap on">
+          <h1>腳步變重</h1>
+          <p>跑了二十分鐘，速度沒變，小安的腿卻越來越沉，每一步都像在跺地。往下捲，用慢動作看看。</p>
+          <button id="skip" class="ghost">略過故事，直接操作</button>
+        </div>
+        <div class="cap"><h2>步頻：一分鐘踩幾步</h2><p>左右腳加起來算。小安累了以後，<strong>步頻</strong>掉到每分鐘 152 步，腳步變得又慢又沉。</p></div>
+        <div class="cap"><h2>步幅：一步跨多遠</h2><p>速度等於步頻乘以<strong>步幅</strong>。速度不變，踩得少，每一步就得跨得更大。看下面的腳印，一步 82 公分。</p></div>
+        <div class="cap"><h2>垂直振幅：彈多高</h2><p>跨得大，身體就彈得高。白線是頭的軌跡，上下的差距就是<strong>垂直振幅</strong>。往上跳的力氣，沒有幫你往前。</p></div>
+        <div class="cap"><h2>觸地時間：腳黏多久</h2><p>腳印發亮，就是腳還踩在地上。小安每一步約 0.3 秒。同樣的速度，<strong>觸地時間</strong>短一點，通常腳步更輕快。</p></div>
+        <div class="cap" id="lab">
+          <h2 id="labT">幫小安調腳步</h2>
+          <p id="tip" aria-live="polite"></p>
+          <label for="cad" id="cadL"></label>
+          <div class="row"><button id="less" aria-label="每分鐘少一步">少</button><input type="range" id="cad" min="140" max="190" step="1" value="152"><button id="more" aria-label="每分鐘多一步">多</button></div>
+        </div>
+      </div>
+    </div>
+    <div id="plot"><svg id="chart" role="img" aria-label="從上方看的腳印，間距就是步幅"></svg></div>
+  </div>
+</section>
+
+<section id="map">
+  <h2>同樣五公尺，踩法差很多</h2>
+  <p>都是每公里 8 分鐘。弧線是身體的彈跳，弧線落地的點是腳印。</p>
+  <div id="rows"></div>
+  <p class="note">由簡化模型算出，用來比較踩法；彈跳高度為了看清楚有放大。小安平常 152 步，換成你，數字會不同。</p>
+</section>
+
+<section id="rule">
+  <h2>覺得重，步子先縮小</h2>
+  <div class="cols">
+    <p><strong>一次只加 5%。</strong>步頻 152，先試 160。速度不變，只是踩得更密。</p>
+    <p><strong>腳落在身體下方。</strong>不要往前跨出去踩，想像踩在自己的影子上。</p>
+    <p><strong>每次練一小段。</strong>跟著節拍跑一分鐘，再照平常跑兩分鐘，重複幾次就好。</p>
+  </div>
+  <p class="aside">不用追「180 步」。那個數字來自對頂尖選手比賽的觀察，他們跑得比我們快很多。身高、腿長和速度不同，適合的步頻也不同。</p>
+</section>
+
+<section id="quiz">
+  <h2>換成你的腳步</h2>
+  <p>下次輕鬆跑時，計時 30 秒，數兩隻腳一共踩了幾步。還沒數過，先用 76 試試。</p>
+  <div id="me">
+    <div><label for="steps">30 秒踩幾步</label><input id="steps" type="number" inputmode="numeric" min="50" max="110" aria-describedby="err"></div>
+    <div><label for="pace">輕鬆跑的配速</label><select id="pace"></select></div>
+  </div>
+  <p id="err" role="status"></p>
+  <div id="two"><p><span>現在的步頻</span><b id="now"></b><small id="nowS"></small></p><p><span>可以試試</span><b id="goal"></b><small id="goalS"></small></p></div>
+  <p id="sum"></p>
+  <p><button id="beat2" aria-pressed="false"></button></p>
+  <p class="how">如果固定一個地方會痛，或痛到改變跑姿，先停下來休息；一直沒好就去看醫師，不要靠調步頻硬撐。</p>
+  <h3>用你的腳步判斷</h3>
+  <p id="ask"></p>
+  <div id="opts"></div>
+  <p id="ans" role="status"></p>
+</section>
+
+<section id="next">
+  <h2>跑完了，這趟練到什麼？</h2>
+  <p><a class="go" href="after-run.html">下一段：跑完</a></p>
+  <ol id="chap"></ol>
+</section>
+</main>
+<script src="js/common.js"></script>
+<script src="js/model.js"></script>
+<script src="js/gait.js"></script>
+<script src="js/runner.js"></script>
+<script src="js/heavy-steps.js"></script>
+</body>
+</html>

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>看懂 Forerunner 165</title>
+<meta name="claude:search" content="Garmin Forerunner 165 跑錶的中文圖解。用一支可切換情境的手錶圖、分段量表、心率區間計算、跑姿對照圖和可搜尋的名詞表，說明健康指標、跑步指標、訓練指標與功能。A visual guide and glossary for Garmin running watch metrics such as Body Battery, HRV, VO2 max and Training Effect.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#071a1b);--ink:light-dark(#0b1b1c,#e9f6f5);--soft:light-dark(#4a5f60,#a3bdbd);--line:light-dark(#cfdcdc,#24403f);--aqua:light-dark(#3fd0c9,#0d5553);--pale:light-dark(#dcf6f4,#0d2829);--pink:light-dark(#c4124f,#ff6f9b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+section,header,footer{padding:clamp(32px,5vw,64px) max(5vw,16px)}
+section>*,header>*,footer>*{max-width:1240px;margin-inline:auto}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.1;font-weight:900;margin-block:0 10px}
+h2{font-size:clamp(26px,3.6vw,38px);line-height:1.2;font-weight:900;margin-block:0 8px}
+h3{font-size:19px;line-height:1.35;margin:0 0 4px}
+p{margin:0 0 12px;max-width:44em}
+section>p,header>p{margin-inline:auto;max-width:1240px}
+small,.note{font-size:14px;color:var(--soft)}
+b.n,.n{font-family:"Barlow Semi Condensed","Noto Sans TC",sans-serif;font-weight:700}
+header{background:var(--aqua)}
+header .note{color:inherit}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 40px;align-items:center}
+.hero svg{width:100%;max-width:540px;display:block;margin:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+button{font:700 16px/1 inherit;font-family:inherit;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+dl{margin:0}dt{font-weight:700;font-size:18px}dd{margin:0 0 14px}
+nav{position:sticky;top:0;z-index:2;background:light-dark(#0b1b1c,#040f10);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+nav div{display:flex;gap:22px;overflow-x:auto;max-width:1240px;margin:auto}
+nav a{flex:none;color:#eef8f7;text-decoration:none;font-weight:700;font-size:15px;line-height:48px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 48px;margin-top:28px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 36px;margin-top:32px}
+.three p,.two p{margin-bottom:0}
+.seg{display:flex;gap:3px;margin:10px 0 6px}
+.seg div{flex:1;font-size:13px;line-height:1.35;text-align:center}
+.seg i{display:block;height:26px;margin-bottom:5px}
+.seg div:first-child i{border-radius:13px 0 0 13px}.seg div:last-child i{border-radius:0 13px 13px 0}
+.seg b{display:block;font-size:14px}
+.flow{display:grid;gap:10px;margin-top:24px}
+.flow div{display:grid;grid-template-columns:1fr 1fr 2fr;gap:4px}
+.flow span{padding:12px 28px 12px 24px;background:var(--pale);clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%,14px 50%)}
+.flow span:first-child{background:light-dark(#0b1b1c,#8ce6e0);color:light-dark(#fff,#071a1b);font-weight:700}
+.flow span:last-child{background:var(--aqua);font-weight:700}
+.run{background:#0b1414;color:#eef8f7;--soft:#a9c2c1;--line:#2b4140;--ink:#eef8f7;--bg:#0b1414;--pale:#16292a;--pink:#ff6f9b}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-block:18px}
+input,select{font:16px inherit;font-family:inherit;min-height:44px;color:var(--ink);accent-color:var(--pink)}
+select,input[type=search]{background:var(--bg);border:2px solid var(--ink);border-radius:8px;padding:0 12px}
+input[type=range]{width:min(320px,100%)}
+.z{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:4px 24px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.z .bar{display:block}
+.z .bar i{display:flex;align-items:center;justify-content:center;height:40px;width:36%;color:#0b1414;font-style:normal;font-size:19px;border-radius:6px}
+.run svg{width:100%;display:block}
+.bat{display:grid;grid-template-columns:9.5em 1fr;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bat i{display:block;height:30px;background:var(--aqua);border-radius:0 6px 6px 0;font-style:normal;padding-left:10px;line-height:30px;white-space:nowrap}
+.no{background:var(--pale)}
+table{width:100%;border-collapse:collapse;margin-top:16px}
+th,td{text-align:start;padding:10px 14px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.gl td:first-child{font-weight:700;width:22%}.gl td:nth-child(2){width:24%;color:var(--soft)}
+a{color:inherit}
+@media(max-width:820px){.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.hero,.two,.three{grid-template-columns:minmax(0,1fr)}.z{grid-template-columns:minmax(0,1fr)}.flow div{grid-template-columns:1fr 1fr}.flow span:last-child{grid-column:1/-1}.flow div{margin-bottom:10px}
+table{font-size:15px}.stack thead{display:none}.stack tr{display:block;padding-block:10px;border-bottom:1px solid var(--line)}.stack td,.gl td:first-child,.gl td:nth-child(2){display:block;border:0;padding:1px 0;width:auto}}
+.n,.seg,.z{font-variant-numeric:tabular-nums}
+::selection{background:var(--pink);color:light-dark(#fff,#071a1b)}
+button{transition:background .15s}
+@media(hover:hover){button:not([aria-pressed=true]):hover{background:color-mix(in srgb,var(--ink) 14%,transparent)}nav a:hover,footer a:hover{text-decoration:underline;text-underline-offset:5px}}
+h1,h2,h3{text-wrap:balance}
+#scr{animation:on .45s cubic-bezier(.16,1,.3,1)}
+@keyframes on{from{opacity:.25;filter:blur(5px)}}
+@media(prefers-reduced-motion:reduce){#scr{animation:none}button{transition:none}}
+#t1 svg{display:block;width:100%;max-width:260px;height:auto;margin-bottom:10px}
+#t4>div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:2px 16px;align-content:start}
+#t4 svg{grid-row:1/3;width:84px;height:84px}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px;margin-top:20px}
+.cmp dl{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:6px 12px;align-items:center;margin-top:10px}
+.cmp dt{font-size:15px;font-weight:400}.cmp dd{margin:0;display:flex;align-items:center;gap:10px}
+.cmp dd i{display:block;height:14px;border-radius:7px}
+#form text{font-size:22px}
+@media(max-width:640px){.cmp{grid-template-columns:minmax(0,1fr)}#form text{font-size:30px}}
+</style>
+</head>
+<body>
+<header>
+<div class="hero">
+ <div>
+  <h1>看懂<br>Forerunner&nbsp;165</h1>
+  <p>手錶一天會給你幾十個數字，其實只在回答五個時刻的問題。選一個時刻，看螢幕上的數字代表什麼。</p>
+  <div class="tabs" id="tabs"></div>
+ </div>
+ <svg id="watch" viewBox="0 0 440 440" role="img" aria-label="Forerunner 165 手錶與五顆實體按鍵"></svg>
+ <dl id="say" aria-live="polite" style="grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:4px 36px"></dl>
+</div>
+<p class="note">螢幕數值為示意。中文譯名可能與你手錶上的顯示略有不同，請以英文對照。</p>
+</header>
+<nav aria-label="章節"><div><a href="#link">指標怎麼來</a><a href="#body">身體狀態</a><a href="#run">跑步中</a><a href="#after">跑完與體能</a><a href="#feature">功能與電力</a><a href="#none">沒有的功能</a><a href="#words">名詞速查</a></div></nav>
+
+<section id="link">
+<h2>所有指標都來自五種感測</h2>
+<p>左邊是硬體，中間是量到的訊號，右邊是演算法推估出來的指標。越靠右越是「估計值」，看趨勢比看單次準。</p>
+<div class="flow" id="flow"></div>
+</section>
+
+<section id="body" style="padding-top:0">
+<h2>身體狀態：今天有多少本錢</h2>
+<p>這四項要整天配戴、戴著睡覺才會準。</p>
+<div class="two" id="g1"></div>
+<div class="three" id="t1"></div>
+<p class="note" style="margin-top:20px">小圖中的個人數值為示意；150 與 75 分鐘是手冊引用的每週建議量。</p>
+</section>
+
+<section id="run" class="run">
+<h2>跑步中：強度看心率，跑姿看動態</h2>
+<p>心率區間是最大心率的百分比。拖動年齡，換算成你的心跳數。</p>
+<div class="ctl"><label for="age">年齡 <b class="n" id="ageN">35</b></label><input type="range" id="age" min="18" max="75" value="35"><span>預估最大心率 <b class="n" id="max" style="font-size:26px"></b> bpm</span></div>
+<div id="zones"></div>
+<p class="note" style="margin-top:12px">以預設公式 220 − 年齡計算，個人差異可能很大。手錶預設會偵測你的最大心率並自動調整區間，也能手動設定。</p>
+
+<h2 style="margin-top:48px">跑步動態：五個跑姿數字</h2>
+<svg id="form" viewBox="0 72 700 256" role="img" aria-label="跑者側面示意圖，標示垂直振幅、步幅與觸地時間"></svg>
+<div class="three" id="t2" style="margin-top:12px"></div>
+<h3 style="margin-top:40px">同樣的跑者，省力和費力差在哪</h3>
+<div class="cmp" id="cmp"></div>
+<p class="note" style="margin-top:12px">兩組數值為示意，用來看方向，不是標準。合適的數字會隨配速與身高改變。</p>
+<h3 style="margin-top:36px">步頻的顏色代表你在跑者中的位置</h3>
+<div class="seg" id="cad"></div>
+<p class="note">單位 spm（每分鐘步數，左右腳合計）。% 為百分位。個子高的人步頻通常略低，不必硬追紫色。</p>
+</section>
+
+<section id="after">
+<h2>跑完：這次練到什麼、要休多久</h2>
+<div id="te"></div>
+<div class="two">
+<div><h3>有氧訓練效果</h3><p>用心率估算對耐力的刺激。穩定中等強度，或超過 180 秒的長間歇，最能拉高。</p></div>
+<div><h3>無氧訓練效果</h3><p>用心率加速度（或功率）估算對高強度能力的刺激。反覆 10 到 120 秒的高強度間歇，最能拉高。</p></div>
+</div>
+<div class="three" id="t3"></div>
+
+<h2 style="margin-top:52px">最大攝氧量：你的引擎有多大</h2>
+<p>VO2 Max 是每公斤體重每分鐘能用掉的氧氣毫升數，越高代表有氧能力越好。選擇性別與年齡，看各等級門檻。</p>
+<div class="ctl"><label for="sex">性別</label><select id="sex"><option value="m">男性</option><option value="f">女性</option></select><label for="band">年齡</label><select id="band"><option value="0">20–29</option><option value="1" selected>30–39</option><option value="2">40–49</option><option value="3">50–59</option><option value="4">60–69</option><option value="5">70–79</option></select></div>
+<div class="seg" id="vo"></div>
+<p class="note">要產生估計值：戶外跑步至少 10 分鐘，心率達最大心率 70% 以上。前幾次可能不準。</p>
+</section>
+
+<section id="feature" style="padding-top:0">
+<h2>功能：訓練、導航、安全與日常</h2>
+<div class="three" id="t4"></div>
+<h3 style="margin-top:44px">電力：GPS 模式決定能跑多久</h3>
+<div id="bat"></div>
+<p class="note">官方最長值，實際依使用方式而定。只當智慧手錶用最長 11 天。All Systems 在高樓或樹林等環境定位較好、較快；UltraTrac 省電，但會降低紀錄品質。</p>
+</section>
+
+<section id="none" class="no">
+<h2>165 沒有的功能，可以這樣替代</h2>
+<p>網路教學常拿高階機型示範，找不到下面這些是正常的。</p>
+<table class="stack"><thead><tr><th>沒有</th><th>它原本做什麼</th><th>在 165 上改看</th></tr></thead><tbody>
+<tr><td><b>訓練準備度</b> Training Readiness</td><td>用一個分數告訴你今天適不適合練</td><td>早上一起看 HRV 狀態、睡眠分數、恢復時間</td></tr>
+<tr><td><b>訓練狀態</b> Training Status</td><td>判斷你在進步、維持或過度訓練</td><td>VO2 Max 數週趨勢，加上 HRV 是否平衡</td></tr>
+<tr><td><b>訓練負荷</b> Training Load</td><td>加總近期訓練量，並分析強度分布</td><td>每週跑量，加上每次的訓練效果</td></tr>
+<tr><td><b>多頻 GPS</b> Multi-band</td><td>在高樓間減少軌跡飄移</td><td>衛星設定改用 All Systems</td></tr>
+<tr><td><b>鐵人三項模式</b> Triathlon</td><td>一次紀錄切換游泳、單車、跑步</td><td>三項分開紀錄</td></tr>
+</tbody></table>
+</section>
+
+<section id="words">
+<h2>名詞速查</h2>
+<div class="ctl"><label for="q">搜尋中文或英文</label><input type="search" id="q" placeholder="例如 HRV、配速" autocomplete="off"><span class="note" id="cnt" aria-live="polite"></span></div>
+<table class="stack gl"><thead><tr><th>名詞</th><th>英文</th><th>一句話</th></tr></thead><tbody id="gl"></tbody></table>
+</section>
+
+<footer style="background:var(--pale)">
+<p class="note">主要依據：<a href="https://www8.garmin.com/manuals/webhelp/GUID-607F08F6-33FC-40BF-9727-84E54043D82D/EN-US/index.html">Garmin Forerunner 165 官方手冊（2025 年 6 月版）</a>。壓力與睡眠分數區間取自 Garmin 支援中心的<a href="https://support.garmin.com/en-US/?faq=WT9BmhjacO4ZpxbCc0EKn9">壓力</a>與<a href="https://support.garmin.com/en-US/?faq=mBRMf4ks7XAQ03qtsbI8J6">睡眠</a>說明。缺少的功能參考 <a href="https://www.androidcentral.com/wearables/garmin-forerunner-165-delivers-absurd-value-for-frugal-serious-runners">Android Central</a> 與 <a href="https://tomsguide.com/wellness/smartwatches/garmin-forerunner-165-vs-forerunner-265-which-running-watch-wins">Tom's Guide</a> 的比較，韌體更新後可能改變。替代看法為本頁整理的建議，不是 Garmin 官方說法。</p>
+<p class="note">手錶不是醫療器材。數值異常且持續，或身體不適時，請找醫師。</p>
+</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),C={gray:'#a9b7b8',blue:'#58a9f5',green:'#52cf7c',orange:'#ffa341',red:'#ff6258',purple:'#b98af7'};
+const M=[
+{t:'早上起床',d:[['睡眠分數 82','滿分 100，落在「良好」。綜合睡眠時數、階段與夜間狀態。'],['HRV 狀態：平衡','七日平均落在你自己的基準內，代表恢復大致正常。'],['Body Battery 78','身體電量充足，適合安排較硬的課表。']]},
+{t:'白天',d:[['Body Battery 54','中等。活動和壓力會耗電，休息和睡眠會充電。'],['壓力 32','低壓力。只在你靜止時量，藍色是休息、橘色是壓力。'],['靜止心率 56','平常大約 56 而今天明顯偏高，常是疲勞或不適的訊號。']]},
+{t:'跑步中',d:[['配速 5:40','跑一公里要 5 分 40 秒，數字越小越快。'],['心率 142，區間 3','外圈白點停在綠色，就是中等強度，講話開始吃力。用它確認有沒有跑太快。'],['步頻 168','每分鐘 168 步，屬於綠色區間。']]},
+{t:'剛跑完',d:[['有氧 3.4','有提升有氧能力的效果。'],['無氧 1.2','只有輕微刺激，輕鬆跑或節奏跑本來就會這樣。'],['恢復時間 28 小時','再過 28 小時才適合下一次高強度訓練，期間仍可輕鬆活動。']]},
+{t:'長期體能',d:[['VO2 Max 46','有氧引擎大小。以數週為單位觀察，單日波動不用在意。'],['完賽時間預測','用 VO2 Max 和訓練紀錄推估目前體能可達到的成績，距離越長越需要足夠跑量支撐。']]}];
+const arc=(f,r=94)=>{const a=(135+270*f)*Math.PI/180;return[220+r*Math.cos(a),220+r*Math.sin(a)]};
+const piece=(a,b,c)=>{const[x,y]=arc(a),[u,v]=arc(b);return`<path d="M${x} ${y}A94 94 0 0 1 ${u} ${v}" fill="none" stroke="${c}" stroke-width="11"/>`};
+const dial=(cs,f)=>{const[x,y]=arc(f);return cs.map((c,i)=>piece(i/5+.006,(i+1)/5-.006,c)).join('')+`<circle cx="${x}" cy="${y}" r="9" fill="#fff" stroke="#000" stroke-width="4"/>`};
+const tx=(x,y,z,t,c='#fff',a='middle')=>`<text x="${x}" y="${y}" font-size="${z}" font-weight="${z>18?700:400}" fill="${c}" text-anchor="${a}">${t}</text>`;
+const G='#b7c9ca',bars=(a,x,y,w,f)=>a.map((v,i)=>`<rect x="${x+i*w}" y="${y-v}" width="${w-3}" height="${v}" rx="2" fill="${f(v,i)}"/>`).join('');
+const cell=(x,y,w,h,p,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="none" stroke="${G}" stroke-width="3"/><rect x="${x+w+3}" y="${y+h*.3}" width="5" height="${h*.4}" rx="2" fill="${G}"/><rect x="${x+5}" y="${y+5}" width="${(w-10)*p}" height="${h-10}" rx="3" fill="${c}"/>`;
+const te=(y,n,v,k)=>tx(150,y,17,n,G,'start')+tx(290,y,26,v,'#fff','end')+[C.gray,'#9fcdf8',C.green,'#ffd08f',C.orange].map((c,i)=>`<rect x="${150+i*28.4}" y="${y+9}" width="26" height="9" fill="${c}"/>`).join('')+`<circle cx="${150+v/5*140}" cy="${y+13.5}" r="8" fill="#fff" stroke="#000" stroke-width="3"/>`;
+const Zc=[C.gray,C.blue,C.green,C.orange,C.red],Vc=[C.red,C.orange,C.green,C.blue,C.purple];
+const S=[
+()=>tx(220,148,17,'07:00',G)+bars([14,30,42,42,24,14,34,40,20,12,28,18,10,22,12],145,202,10,v=>v>32?'#3b7de0':v>18?C.blue:C.purple)+tx(178,250,44,'82')+tx(178,270,16,'睡眠',G)+tx(262,250,44,'78')+tx(262,270,16,'電量',G)+`<circle cx="182" cy="293" r="6" fill="${C.green}"/>`+tx(194,299,16,'HRV 平衡','#fff','start'),
+()=>tx(220,144,17,'14:30',G)+cell(142,158,86,40,.54,C.green)+tx(268,194,46,'54')+bars([8,10,7,18,26,30,22,12,8,20,28,16,10,8,14],145,250,10,v=>v>14?C.orange:C.blue)+tx(182,284,26,'32')+tx(182,302,15,'壓力',G)+tx(258,284,26,'56')+tx(258,302,15,'靜止心率',G),
+()=>dial(Zc,.535)+tx(220,160,17,'5.20 km',G)+tx(220,216,60,'5:40')+tx(220,238,16,'配速 /km',G)+tx(182,271,27,'142')+tx(184,290,15,'心率',C.green)+tx(258,271,27,'168')+tx(256,290,15,'步頻',G),
+()=>te(168,'有氧',3.4)+te(218,'無氧',1.2)+tx(220,281,38,'28h')+tx(220,301,16,'恢復時間',G),
+()=>dial(Vc,.493)+tx(220,160,17,'VO2 Max',G)+tx(220,218,66,'46')+tx(220,240,16,'良好',C.green)+tx(182,271,23,'21:50')+tx(184,290,15,'5K',G)+tx(260,271,23,'45:30')+tx(257,290,15,'10K',G)];
+const btn=(x,y,r)=>`<rect x="${x-9}" y="${y-15}" width="18" height="30" rx="5" fill="#5b6b6d" transform="rotate(${r} ${x} ${y})"/>`;
+const lab=(x,y,a,t,s)=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="18" font-weight="700" fill="var(--ink)">${t}</text><text x="${x}" y="${y+20}" text-anchor="${a}" font-size="16" fill="var(--ink)">${s}</text>`;
+const show=i=>{const m=M[i];
+$('tabs').innerHTML=M.map((x,j)=>`<button id="m${j}" aria-pressed="${i===j}">${x.t}</button>`).join('');
+M.forEach((_,j)=>$('m'+j).onclick=()=>{show(j);$('m'+j).focus()});
+$('watch').innerHTML=`<defs><linearGradient id="s" x1="0" x2="1"><stop stop-color="#2c3a3c"/><stop offset="1" stop-color="#121b1c"/></linearGradient><linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7b8a8c"/><stop offset="1" stop-color="#28363a"/></linearGradient></defs>
+<path d="M150 125L163 0H277L290 125Z M150 315L163 440H277L290 315Z" fill="url(#s)"/><path d="M190 12H250M190 30H250M190 410H250M190 428H250" stroke="#0a1112" stroke-width="5" stroke-linecap="round"/>
+${btn(108,152,30)}${btn(90,220,0)}${btn(108,288,-30)}${btn(332,152,-30)}${btn(332,288,30)}
+<circle cx="220" cy="220" r="128" fill="url(#c)"/><circle cx="220" cy="220" r="116" fill="#1a2426"/><circle cx="220" cy="220" r="106" fill="#000"/>
+<g id="scr" font-family="'Barlow Semi Condensed','Noto Sans TC',sans-serif">${S[i]()}</g>
+${lab(88,128,'end','LIGHT','長按控制')}${lab(72,216,'end','UP','長按選單')}${lab(88,302,'end','DOWN','長按音樂')}${lab(352,128,'start','START','開始／停')}${lab(352,302,'start','BACK','返回／圈')}`;
+$('say').innerHTML=m.d.map(d=>`<div><dt>${d[0]}</dt><dd>${d[1]}</dd></div>`).join('')};
+show(2);
+
+$('flow').innerHTML=[['光學心率','心跳、心跳間隔','心率區間、壓力、HRV 狀態、Body Battery、訓練效果、恢復時間'],['GPS','位置、速度','配速、距離；搭配心率估出 VO2 Max 與完賽預測'],['加速度計','手腕與身體動作','步數、步頻、步幅、觸地時間、垂直振幅、睡眠'],['血氧感測','血液含氧比例','血氧 SpO2、夜間呼吸變化'],['高度與方位','氣壓、方向','累積爬升、樓層、指南針']].map(r=>`<div>${r.map(x=>`<span>${x}</span>`).join('')}</div>`).join('');
+
+const seg=a=>a.map(([b,r,c])=>`<div><i style="background:${c}"></i><b>${b}</b><span class="n">${r}</span></div>`).join('');
+$('g1').innerHTML=[
+['身體能量 Body Battery','像手機電量，5 到 100。綜合 HRV、壓力、睡眠與活動算出。',[['很低','5–25',C.red],['低','26–50',C.orange],['中','51–75',C.green],['高','76–100',C.blue]],'起床時長期充不滿，先檢查睡眠、飲酒與壓力。'],
+['壓力 Stress','靜止時由心跳間隔估算的生理壓力，0 到 100。',[['休息','0–25',C.blue],['低','26–50','#ffd08f'],['中','51–75',C.orange],['高','76–100',C.red]],'量的是身體反應，不是心情。咖啡、感冒、消化也可能拉高。'],
+['睡眠分數 Sleep Score','整晚睡眠的總評，0 到 100。',[['差','<60',C.red],['尚可','60–79',C.orange],['良好','80–89',C.green],['極佳','90–100',C.blue]],'睡眠教練會再依近期睡眠、活動與小睡，建議今晚該睡多久。'],
+['HRV 狀態 HRV Status','睡眠中心跳間隔的變化程度，取七日平均，跟你自己的基準比。',[['不良','遠低於同齡',C.red],['偏低','遠低於基準','#ff9a5c'],['不平衡','高或低於基準',C.orange],['平衡','在基準內',C.green]],'需連續約三週睡眠資料才會出現。不要跟別人比數字。']
+].map(([t,d,s,h])=>`<div><h3>${t}</h3><p>${d}</p><div class="seg">${seg(s)}</div><small>${h}</small></div>`).join('');
+
+const T=(id,a,pic=[])=>$(id).innerHTML=a.map(([t,d],i)=>`<div>${pic[i]||''}<h3>${t}</h3><p>${d}</p></div>`).join('');
+T('t1',[['靜止心率 RHR','完全放鬆時的心跳。體能變好通常會慢慢下降。'],['血氧 SpO2','血液含氧百分比，高海拔時會下降。整天偵測會較耗電。'],['呼吸速率','每分鐘呼吸次數。夜間呼吸變化需開啟睡眠血氧。'],['強度分鐘','每週建議中等強度 150 分鐘，或高強度 75 分鐘。高強度的分鐘數以兩倍計。'],['體能年齡 Fitness Age','用年齡、BMI、靜止心率與高強度活動量，換算你的體能像幾歲。'],['健康快照 Health Snapshot','靜止兩分鐘，一次記錄平均心率、壓力與呼吸等數值。']],(()=>{
+const v=b=>`<svg viewBox="0 0 260 74" aria-hidden="true" font-family="'Barlow Semi Condensed','Noto Sans TC',sans-serif">${b}</svg>`,k='var(--ink)',q='var(--pink)',a='var(--aqua)',l=(x,y,t,z=17,c=k,n='start')=>`<text x="${x}" y="${y}" font-size="${z}" font-weight="700" fill="${c}" text-anchor="${n}">${t}</text>`;
+return[
+v(`<path d="M4 20C50 16 70 34 110 36S170 52 206 54" fill="none" stroke="${q}" stroke-width="5" stroke-linecap="round"/><circle cx="206" cy="54" r="7" fill="${q}"/>`+l(4,48,'62')+l(220,60,'56')),
+v([0,1,2,3,4,5,6,7,8,9].map(i=>`<path d="M${14+i*25} 14c8 13 11 19 11 26a11 11 0 0 1-22 0c0-7 3-13 11-26z" fill="${q}" opacity="${i<9?1:.75}"/>`).join('')+l(4,72,'97%')),
+v(`<path d="M4 40${'c10-34 22-34 32 0s22 24 30 0'.repeat(4)}" fill="none" stroke="${q}" stroke-width="5" stroke-linecap="round"/>`),
+v(`<rect y="4" width="240" height="26" fill="${a}"/><rect y="38" width="120" height="26" fill="${q}"/><rect x="123" y="40" width="115" height="22" fill="none" stroke="${q}" stroke-width="3" stroke-dasharray="6 5"/>`+l(10,23,'中等 150 分')+`<text x="10" y="57" font-size="17" font-weight="700" fill="var(--bg)">高強度 75 分</text>`+l(180,57,'×2',17,k,'middle')),
+v(`<path d="M10 56H250" stroke="${k}" stroke-width="3"/><circle cx="200" cy="56" r="9" fill="${k}"/><circle cx="90" cy="56" r="9" fill="${q}"/><path d="M194 40Q145 8 98 38M98 38l4-14M98 38l15-1" fill="none" stroke="${q}" stroke-width="4" stroke-linecap="round"/>`+l(214,44,'40 歲')+l(30,44,'34 歲')),
+v(`<circle cx="36" cy="37" r="28" fill="none" stroke="${a}" stroke-width="8"/>`+l(36,43,'2 分',17,k,'middle')+l(84,20,'心率 58')+l(84,43,'壓力 21')+l(84,66,'呼吸 14'))]})());
+
+const Z=[[1,'輕鬆、呼吸有節奏','熱身、緩和',C.gray],[2,'舒適、還能聊天','有氧基礎、恢復跑',C.blue],[3,'中等、講話變吃力','提升有氧能力',C.green],[4,'快、有點不舒服','提升閾值與速度',C.orange],[5,'衝刺、撐不久','無氧與爆發力',C.red]];
+const hr=()=>{const a=+$('age').value,x=220-a;$('ageN').textContent=a;$('max').textContent=x;
+$('zones').innerHTML=Z.map(([n,f,b,c],i)=>`<div class="z"><span class="bar"><i class="n" style="margin-left:${i*16}%;background:${c}">${Math.round(x*(.5+i*.1))}–${Math.round(x*(.6+i*.1))}</i></span><span><b>區間 ${n}（${50+i*10}–${60+i*10}%）${b}</b><br><small>${f}</small></span></div>`).join('')};
+$('age').oninput=hr;hr();
+
+const runner=(x,y,o)=>`<g transform="translate(${x} ${y})" opacity="${o}" stroke="#3fd0c9" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="16" cy="-112" r="15" fill="#3fd0c9" stroke="none"/><path d="M8 -82L0 -30" stroke-width="22"/><path d="M8 -80L-18 -62L-32 -78M8 -80L26 -56L48 -68" stroke-width="10"/><path d="M0 -28L30 -8L18 32M0 -28L-14 10L-50 14" stroke-width="13"/></g>`;
+$('form').innerHTML=`<path d="M0 272H700" stroke="#5d7675" stroke-width="3"/>
+<path d="M60 128Q150 60 240 128T420 128T600 128" fill="none" stroke="#ff6f9b" stroke-width="3" stroke-dasharray="7 7"/>
+${runner(150,214,.45)}${runner(330,236,1)}${runner(510,214,.45)}
+<g stroke="#ff6f9b" stroke-width="3"><path d="M612 94V162M602 94H622M602 162H622"/><path d="M170 292H350M170 284V300M350 284V300"/></g>
+<rect x="322" y="266" width="56" height="10" rx="5" fill="#ffa341"/>
+<g fill="#eef8f7" font-weight="700"><text x="628" y="121">垂直</text><text x="628" y="153">振幅</text><text x="260" y="320" text-anchor="middle">步幅</text><text x="390" y="304" fill="#ffa341">觸地時間</text></g>`;
+T('t2',[['步頻 Cadence','每分鐘踏幾步。跨步過大時，稍微提高步頻通常有幫助。'],['步幅 Stride Length','一次落地到下一次落地的距離，單位公尺。速度＝步頻 × 步幅。'],['垂直振幅 Vertical Oscillation','軀幹上下彈跳的幅度，單位公分。彈太高，力氣就花在往上。'],['觸地時間 GCT','每一步腳留在地上的時間，單位毫秒。跑越快通常越短。'],['垂直比例 Vertical Ratio','垂直振幅 ÷ 步幅。例：彈 8 公分、跨 1 公尺＝8%。一般越低越省力。'],['跑步功率 Running Power','施力大小的估計，單位瓦。上坡、逆風時反應比心率快。']]);
+$('cmp').innerHTML=[['省力：往前的多，往上的少',C.green,9,176,7,1.1,230],['費力：彈得高，腳黏在地上',C.orange,24,158,10,.95,290]].map(([t,c,h,cad,vo,st,gc])=>{const w=st*150,n=[0,1,2,3];
+return`<div><h3>${t}</h3><svg viewBox="0 0 500 110" aria-hidden="true"><path d="M0 92H500" stroke="#5d7675" stroke-width="3"/><path d="M0 48${n.map(()=>`q${w/4} ${-h*1.6} ${w/2} 0t${w/2} 0`).join('')}" fill="none" stroke="${c}" stroke-width="6"/>${n.map(i=>`<rect x="${w*(i+.75)-gc/10}" y="86" width="${gc/5}" height="12" rx="6" fill="${c}"/>`).join('')}</svg><dl>${[['步頻',cad+' spm',cad/2.4],['垂直振幅',vo+' cm',vo*6],['觸地時間',gc+' ms',gc/5],['垂直比例',(vo/st).toFixed(1)+'%',vo/st*6]].map(([k,v,p])=>`<dt>${k}</dt><dd><i style="width:${p}%;background:${c}"></i><b class="n">${v}</b></dd>`).join('')}</dl></div>`}).join('');
+$('cad').innerHTML=seg([['<5%','<153',C.red],['5–29%','153–163',C.orange],['30–69%','164–173',C.green],['70–95%','174–183',C.blue],['>95%','>183',C.purple]]);
+$('te').innerHTML=`<h3 style="margin-top:20px">訓練效果 Training Effect：單次訓練的刺激程度，0 到 5</h3><div class="seg">${seg([['無效果','0–0.9',C.gray],['輕微','1–1.9','#9fcdf8'],['維持','2–2.9',C.green],['提升','3–3.9','#ffd08f'],['大幅','4–4.9',C.orange],['過量','5.0',C.red]])}</div><p class="note">不是越高越好。多數輕鬆跑落在 2 上下很正常，5.0 若沒有足夠休息可能有害。</p>`;
+T('t3',[['恢復時間 Recovery Time','倒數到適合下一次高強度訓練的時間，最長 4 天。會隨睡眠、壓力和活動更新。'],['恢復心率 Recovery HR','停下兩分鐘後心率降了多少。140 降到 90，就是 50。通常降越多越好。'],['完賽預測 Race Predictor','依 VO2 Max 與近幾週訓練推估成績，並顯示不同距離。']]);
+
+const V={m:[[41.7,45.4,51.1,55.4],[40.5,44,48.3,54],[38.5,42.4,46.4,52.5],[35.6,39.2,43.4,48.9],[32.3,35.5,39.5,45.7],[29.4,32.3,36.7,42.1]],f:[[36.1,39.5,43.9,49.6],[34.4,37.8,42.4,47.4],[33,36.3,39.7,45.3],[30.1,33,36.7,41.1],[27.5,30,33,37.8],[25.9,28.1,30.9,36.7]]};
+const vo=()=>{const v=V[$('sex').value][+$('band').value];$('vo').innerHTML=seg([['不佳','<'+v[0],C.red],['尚可',v[0]+' 起',C.orange],['良好',v[1]+' 起',C.green],['優秀',v[2]+' 起',C.blue],['卓越',v[3]+' 起',C.purple]])};
+$('sex').oninput=$('band').oninput=vo;vo();
+
+T('t4',[['每日建議課表','依 VO2 Max、恢復時間與訓練習慣，每天建議跑什麼。需先有 VO2 Max。'],['Garmin 教練','設定目標賽事與日期，產生會隨體能調整的訓練計畫。'],['間歇與自訂課表','設定距離或時間、休息和組數，手錶逐段提示。'],['PacePro 配速策略','輸入目標時間，依路線起伏分配每段配速，顯示超前或落後。'],['路線與返回起點','從 Garmin Connect 傳路線到手錶照著跑，也能導航回起點。'],['運動模式','跑步、越野、田徑場、跑步機、超馬、單車、泳池與開放水域、重訓、瑜伽、HIIT 等。'],['安全功能','LiveTrack 分享即時位置；事故偵測與求助會通知緊急聯絡人。都需要手機連線。'],['音樂與支付','Music 版可存歌曲（最多 4 GB）並直連藍牙耳機；Garmin Pay 感應付款。'],['晨間報告','起床後彙整天氣、睡眠、HRV 等資訊，內容與順序可自訂。']],(()=>{
+const v=b=>`<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="39" fill="#5b6b6d"/><circle cx="40" cy="40" r="35" fill="#000"/><g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${b}</g></svg>`,A='#3fd0c9',P='#ff6f9b',R=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="${c}"/>`;
+return[
+v(R(17,42,8,12,C.blue)+R(28,34,8,20,C.green)+R(39,24,8,30,C.orange)+R(50,34,8,20,C.green)+R(61,42,5,12,C.blue)),
+v(`<path d="M20 26H60V58H20ZM20 36H60M30 20V28M50 20V28" stroke="#fff"/><path d="M31 47L38 53L50 42" stroke="${P}"/>`),
+v([0,1,2].map(i=>R(17+i*16,24,8,32,P)+R(26+i*16,44,6,12,C.blue)).join('')),
+v(`<path d="M14 52L28 36L38 44L52 26L66 40" stroke="${A}"/><path d="M28 36V58M52 26V58" stroke="#fff" stroke-width="2" stroke-dasharray="3 5"/>`),
+v(`<path d="M22 56C16 38 38 44 38 32S58 20 60 34S52 50 46 58" stroke="${A}"/><circle cx="22" cy="56" r="5" fill="#fff"/><path d="M46 58l-3-9M46 58l9-4" stroke="${P}"/>`),
+v(`<ellipse cx="40" cy="40" rx="25" ry="16" stroke="${P}"/><ellipse cx="40" cy="40" rx="15" ry="7" stroke="#fff" stroke-width="2"/>`),
+v(`<path d="M40 60C28 45 25 39 25 33a15 15 0 0 1 30 0c0 6-3 12-15 27z" fill="${P}"/><circle cx="40" cy="33" r="6" fill="#000"/>`),
+v(`<path d="M32 54V26L56 21V49" stroke="${A}"/><circle cx="26" cy="54" r="6" fill="${A}"/><circle cx="50" cy="49" r="6" fill="${A}"/>`),
+v(`<path d="M14 52H66" stroke="#fff"/><path d="M26 52a14 14 0 0 1 28 0z" fill="${C.orange}"/><path d="M40 22V30M20 32L26 38M60 32L54 38" stroke="${C.orange}"/>`)]})());
+$('bat').innerHTML=[['UltraTrac',25],['GPS Only',19],['All Systems',17],['GPS＋音樂',7],['All Systems＋音樂',6.5]].map(([n,h])=>`<div class="bat"><span>${n}</span><span><i class="n" style="width:${h*4}%">${h} 小時</i></span></div>`).join('');
+
+const W=`心率|Heart Rate, HR|每分鐘心跳次數，單位 bpm
+最大心率|Max HR|你能達到的最高心跳，心率區間的計算基準
+儲備心率|HRR|最大心率減靜止心率，可作為另一種強度百分比
+靜止心率|Resting HR, RHR|放鬆時的心跳，觀察長期趨勢
+心率變異度|HRV|心跳與心跳之間的時間差異，反映恢復狀況
+身體能量|Body Battery|5–100 的體力電量
+壓力|Stress|0–100 的生理壓力估計
+血氧|Pulse Ox, SpO2|血液含氧百分比
+呼吸速率|Respiration Rate|每分鐘呼吸次數，單位 brpm
+睡眠教練|Sleep Coach|建議今晚需要的睡眠時間
+小睡|Naps|記錄小睡時間與補回的 Body Battery
+強度分鐘|Intensity Minutes|每週中高強度活動時間
+自動辨識活動|Move IQ|自動偵測類似運動的動作，只顯示在時間軸
+最大攝氧量|VO2 Max|有氧能力的估計值
+訓練效果|Training Effect, TE|單次訓練對有氧與無氧能力的刺激，0–5
+主要效益標籤|Primary Benefit|用一個標籤說明這次訓練主要練到什麼，共七種
+運動後過耗氧量|EPOC|運動後身體額外消耗的氧氣，訓練效果的計算基礎
+恢復時間|Recovery Time|距離適合下次高強度訓練的時間
+完賽預測|Race Predictor|依目前體能推估比賽成績
+配速|Pace|每公里所需時間
+平均配速|Average Pace|整趟的平均
+單圈配速|Lap Pace|目前這一圈的平均，比即時配速穩定，適合配速跑
+圈|Lap|分段紀錄，可按 BACK 手動計圈或用 Auto Lap 自動計圈
+計時時間|Timer|只計算按下開始後的時間，暫停不算
+總經過時間|Elapsed Time|包含暫停的全部時間
+移動時間|Moving Time|實際在移動的時間
+步頻|Cadence|每分鐘步數，單位 spm
+步幅|Stride Length|兩次落地之間的距離
+觸地時間|Ground Contact Time, GCT|每步腳在地面的毫秒數
+垂直振幅|Vertical Oscillation|軀幹上下移動的公分數
+垂直比例|Vertical Ratio|垂直振幅除以步幅的百分比
+跑步功率|Running Power|跑步施力的瓦數估計
+功率區間|Power Zone|把功率分級，用法類似心率區間
+累積爬升|Total Ascent|整趟往上爬的總高度
+累積下降|Total Descent|整趟往下的總高度
+游泳效率|SWOLF|一趟秒數加划水次數，越低越好
+划水頻率|Stroke Rate|每分鐘划水次數
+間歇|Interval|快慢或休息交替的訓練
+配速策略|PacePro|依目標與坡度分配每段配速
+小工具頁|Glances|錶面按 UP 或 DOWN 滑出的快速資訊頁
+控制選單|Controls|長按 LIGHT 開啟的快捷功能
+資料欄位|Data Field|運動畫面上的每一格數字，可自訂
+省電定位|UltraTrac|降低記錄頻率以延長電力
+全系統定位|All Systems|同時使用多個衛星系統
+即時追蹤|LiveTrack|讓親友在網頁看到你的位置
+事故偵測|Incident Detection|戶外活動中偵測到事故時通知緊急聯絡人
+手機應用程式|Garmin Connect|查看完整資料、課表與路線的 App
+擴充商店|Connect IQ|下載錶面與小程式
+防水等級|5 ATM|可游泳，不可水肺潛水
+螢幕|AMOLED|會自發光的彩色螢幕，久亮同一畫面可能烙印`.split('\n').map(x=>x.split('|'));
+const find=()=>{const q=$('q').value.trim().toLowerCase(),r=W.filter(w=>w.join(' ').toLowerCase().includes(q));$('cnt').textContent=r.length?`${r.length} 個名詞`:'找不到，換個關鍵字試試';$('gl').innerHTML=r.map(w=>`<tr>${w.map(x=>`<td>${x.replace('<','&lt;')}</td>`).join('')}</tr>`).join('')};
+$('q').oninput=find;find();
+window.claude?.hot?.snapshot(()=>({v:['age','sex','band','q'].map(i=>$(i).value)}));
+const back=d=>{if(d?.v){['age','sex','band','q'].forEach((i,j)=>$(i).value=d.v[j]);hr();vo();find()}};
+window.claude?.hot?.ready?window.claude.hot.ready(back):back(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>

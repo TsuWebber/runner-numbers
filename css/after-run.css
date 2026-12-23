@@ -1,0 +1,32 @@
+:root{--sky:#ffcf4a;--hole:#d6275a;--gain:#0f8a72}
+#stage{grid-template-rows:minmax(0,1fr)}
+#land{position:absolute;inset:0;width:100%;height:100%;font-family:"Barlow Semi Condensed","Noto Sans TC",sans-serif}
+#scene{overflow:visible;pointer-events:none}
+#far,#mid,#dash,#road,#shade{display:none}
+#hud:empty{display:none}#hud{gap:30px}#hud div{min-width:84px}
+#tip{min-height:5em}
+#ctl2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+#gap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:4px}
+#gap button{padding:0;border-radius:12px;min-height:48px;background:#fff;color:var(--ink)}
+#gap button[aria-pressed=true]{background:var(--ink);color:#fff}
+#loads{display:grid;gap:16px;margin-block:28px 22px}
+.load{display:grid;grid-template-columns:15em 5em minmax(0,1fr);gap:4px 24px;align-items:center}
+.load p{margin:0;line-height:1.4}.load strong{display:block;font-size:19px}
+.load>b{font-size:38px;line-height:1}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;position:relative;height:44px;border-radius:8px;overflow:hidden;background:var(--gain)}
+.week i{position:absolute;inset:0 auto 0 0;background:var(--hole)}
+.week span{position:relative;display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px;border-left:2px solid rgb(255 255 255/.35)}
+.week span:first-of-type{border:0}
+#rule{background:#8f1740}
+#rule .aside{margin-top:22px;font-size:16px;color:#ffd9e4}
+#rule h2,#rule .cols,#rule .aside{max-width:1180px}
+#quiz{background:var(--sky)}
+#me select{display:block;height:54px;max-width:100%;margin-top:4px;padding:0 14px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font:700 18px "Barlow Semi Condensed","Noto Sans TC",sans-serif}
+#two{display:flex;flex-wrap:wrap;gap:12px 64px;margin-top:22px;font-weight:700}
+#two p{margin:0}
+#two b{display:block;font-size:clamp(56px,9vw,104px);line-height:1}
+#two small{font-size:16px}
+#sum{margin-top:16px;font-size:19px;font-weight:700}
+@media(max-width:999px){#hud{gap:6px}#hud b{font-size:28px}#hud span,#hud small{font-size:13px}#hud div{min-width:0}#tip{min-height:4.7em}#ctl2 input{height:38px}#ctl2 label{font-size:15px}#gap button{min-height:44px;font-size:15px}}
+@media(max-width:760px){.load{grid-template-columns:minmax(0,1fr) auto}.week{grid-column:1/-1}.week span{font-size:13px}}
+#say.right{transform:translate(0,-50%)}#say.right::after{right:auto;left:-7px;border:8px solid transparent;border-right-color:#fff;border-left:0}

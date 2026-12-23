@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>慢下來｜跑者的數字</title>
+<meta name="description" content="鑽進小安的肌肉，看慢跑時身體在做什麼，再親手安排一週的輕鬆跑與強度課，快轉四週看結果。">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/slow-down.css">
+</head>
+<body>
+<main>
+<section id="story" aria-label="慢下來">
+  <div id="stage">
+    <div id="view">
+      <svg id="scene" aria-hidden="true"></svg>
+      <canvas id="muscle" aria-hidden="true"></canvas>
+      <div id="hud"></div>
+      <div id="words">
+        <div class="cap on">
+          <h1>慢下來</h1>
+          <p>小安放慢了，也不喘了，卻開始懷疑：跑這麼慢，真的有用嗎？往下捲，鑽進他的大腿看看。</p>
+          <button id="skip" class="ghost">略過故事，直接操作</button>
+        </div>
+        <div class="cap"><h2>裡面很忙</h2><p>外表輕鬆，肌肉裡一刻也沒停。血液不斷把氧氣送進來，換成跑步的能量。</p></div>
+        <div class="cap"><h2>慢跑：氧氣夠用</h2><p>主要靠氧氣產生能量，這就是<strong>有氧</strong>。供應跟得上消耗，所以能跑很久，隔天也不太累。</p></div>
+        <div class="cap"><h2>快跑：氧氣不夠</h2><p>需求太高，身體會加開不靠氧氣的方式，這就是<strong>無氧</strong>。紫色閃光就是它：來得快，但撐不久，累得也快。</p></div>
+        <div class="cap"><h2>慢慢跑，身體在施工</h2><p>持續跑上幾週，微血管變密，粒線體變多，同樣的氧氣能做更多事。快跑也有這個效果，但很累，一週做不了幾次。慢跑的本事，是可以常常做。</p></div>
+        <div class="cap" id="lab">
+          <h2 id="labT">幫小安排一週</h2>
+          <p id="tip" aria-live="polite"></p>
+          <div id="week" role="group" aria-label="一週課表，點選切換休息、輕鬆、強度"></div>
+          <button id="run">快轉四週</button>
+        </div>
+      </div>
+    </div>
+    <div id="plot"><svg id="chart" role="img" aria-label="能量來源與四週疲勞變化"></svg></div>
+  </div>
+</section>
+
+<section id="map">
+  <h2>一次強度剛剛好，四次就跑不完</h2>
+  <p>同一個小安，四種排法各跑四週。進步看的是同樣心率 130 時，每公里能快幾秒。</p>
+  <div id="plans"></div>
+  <p class="note">由簡化模型算出，用來比較排法，不是預測你四週會進步多少。</p>
+</section>
+
+<section id="rule">
+  <h2>大部分的跑步，都該輕鬆</h2>
+  <div class="cols">
+    <p><strong>先求常跑。</strong>今天留一點力氣，後天才會想再出門。</p>
+    <p><strong>強度課前後要鬆。</strong>一週一次就夠，前後排輕鬆跑或休息。</p>
+    <p><strong>拿不定主意，選慢的。</strong>太輕鬆的代價很小，太累的代價是接下來幾天都跑不好。</p>
+  </div>
+  <p class="aside">你可能聽過「80/20」：八成輕鬆、兩成強度。它主要來自有經驗的耐力跑者，當方向就好，不用算得那麼精準。</p>
+</section>
+
+<section id="quiz">
+  <h2>換成你的一週</h2>
+  <p>選你做得到的，不是理想中的。</p>
+  <div id="me">
+    <div><label for="days">一週跑幾天</label><select id="days"><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div>
+    <div><label for="mins">每次幾分鐘</label><select id="mins"><option>20</option><option selected>30</option><option>40</option><option>50</option><option>60</option></select></div>
+    <div><label for="base">能連續慢跑 30 分鐘嗎？</label><select id="base"><option value="0" selected>還不行</option><option value="1">可以</option></select></div>
+    <div><label for="age">年齡</label><input id="age" type="number" inputmode="numeric" min="10" max="90"></div>
+  </div>
+  <p id="err" role="status"></p>
+  <div id="mine"></div>
+  <p id="sum"></p>
+  <p class="how">心率用你在「出門前」填的最大心率換算；沒填過就以 220 − 年齡估算。有心臟病史、胸痛或很久沒運動，開始強度課前先問醫師。</p>
+  <h3>用你的一週判斷</h3>
+  <p id="ask"></p>
+  <div id="opts"></div>
+  <p id="ans" role="status"></p>
+</section>
+
+<section id="next">
+  <h2>接下來，看小安的腳步</h2>
+  <p><a class="go" href="heavy-steps.html">下一段：腳步變重</a></p>
+  <ol id="chap"></ol>
+</section>
+</main>
+<script src="js/common.js"></script>
+<script src="js/model.js"></script>
+<script src="js/plan.js"></script>
+<script src="js/runner.js"></script>
+<script src="js/muscle.js"></script>
+<script src="js/slow-down.js"></script>
+</body>
+</html>

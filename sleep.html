@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>睡一覺｜跑者的數字</title>
+<meta name="description" content="親手調整上床時間、喝酒和睡前運動，看懂睡眠時數、深睡、做夢睡眠和規律。">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/sleep.css">
+</head>
+<body>
+<main>
+<section id="story" aria-label="睡一覺">
+  <div id="stage">
+    <div id="view">
+      <svg id="bed" role="img" aria-label="小安躺在床上，床邊三列分別是淺睡、做夢、深睡"></svg>
+      <div id="hud"></div>
+      <div id="words">
+        <div class="cap on">
+          <h1>睡一覺</h1>
+          <p>練完那晚，小安 10 點半就睡了。看起來一動也不動，身體其實忙了一整晚。往下捲，時間會跟著走。</p>
+          <button id="skip" class="ghost">略過故事，直接操作</button>
+        </div>
+        <div class="cap"><h2>淺睡：還叫得醒</h2><p>剛睡著，心跳和呼吸慢慢變慢。有點聲音就會醒，像在門口進進出出。整晚有一半以上是淺睡。</p></div>
+        <div class="cap"><h2>深睡：修身體</h2><p>這時很難叫醒，硬被叫醒會昏昏沉沉。跑步累壞的身體，主要靠這段恢復。大多在<strong>前半夜</strong>。</p></div>
+        <div class="cap"><h2>一輪接一輪</h2><p>淺睡、深睡、做夢輪完一次，大約 90 分鐘，然後從頭再來。慢慢捲，看下面三列：深睡越來越短，做夢越來越長。</p></div>
+        <div class="cap"><h2>做夢：整理大腦</h2><p>眼睛在動，身體卻動不了，夢最清楚。這段幫忙記憶和學習，手錶上常寫成 <strong>REM</strong>。大多在<strong>後半夜</strong>。</p></div>
+        <div class="cap"><h2>前面修身體，後面顧大腦</h2><p>天亮了。回頭看這一晚，深睡集中在前面，做夢集中在後面。所以少睡哪一段，缺的東西就不一樣。</p></div>
+        <div class="cap" id="lab">
+          <h2 id="labT">把缺的睡眠補回來</h2>
+          <p id="tip" aria-live="polite"></p>
+          <label for="to" id="toL"></label><input type="range" id="to" min="-150" max="90" step="15" value="30">
+          <div id="habits" role="group" aria-label="睡前做的事"><button data-h="drink" aria-pressed="true">睡前喝酒</button><button data-h="late" aria-pressed="true">睡前 1 小時強度課</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="map">
+  <h2>三種睡眠，差在哪裡</h2>
+  <div id="kinds"></div>
+  <h3>同一個鬧鐘，四種睡法</h3>
+  <p>小安都是 6 點半起床，黃色是醒著。百分比是跟睡飽的一晚比，剩下多少。</p>
+  <div id="nights"></div>
+  <h3>平均一樣，規律差很多</h3>
+  <p>黃色是白天。兩種作息平均每晚都躺 7.5 小時。但平日少睡、假日狂補，身體等於每個週末都在調時差。</p>
+  <div id="weeks"></div>
+  <p class="note">由簡化模型算出，用來比較差別，不是你的睡眠紀錄。每個人每晚的比例都不同。</p>
+</section>
+
+<section id="rule">
+  <h2>沒睡好，強度課改輕鬆跑</h2>
+  <div class="cols">
+    <p><strong>先固定起床時間。</strong>假日也差不多時間起床，晚上自然會在差不多的時間想睡。</p>
+    <p><strong>強度課排早一點。</strong>離睡覺太近，身體還很興奮，躺著也睡不著。晚上只能跑的話，就輕鬆跑。</p>
+    <p><strong>一晚沒睡好，不用慌。</strong>今天練輕一點，今晚早點睡。連續好幾天都睡不好，才需要減量。</p>
+  </div>
+  <p class="aside">穿戴裝置是用心跳和動作去推算睡眠階段。看時數和規律就好，深睡少了 10 分鐘不必擔心。</p>
+</section>
+
+<section id="quiz">
+  <h2>換成你的睡眠</h2>
+  <p>填平常的時間就好。</p>
+  <div id="me">
+    <div><label for="slp">平日幾點上床</label><input id="slp" type="time" aria-describedby="err"></div>
+    <div><label for="wak">平日幾點起床</label><input id="wak" type="time" aria-describedby="err"></div>
+    <div><label for="off">假日幾點起床</label><input id="off" type="time" aria-describedby="err"></div>
+  </div>
+  <p id="err" role="status"></p>
+  <div id="mybed"></div>
+  <div id="two"><p><span>平日大約睡</span><b id="got"></b><small id="gotS"></small></p><p><span id="lastL"></span><b id="lastBed"></b><small>上床</small></p></div>
+  <p id="sum"></p>
+  <p class="how">假設躺下 15 分鐘後睡著。如果長期睡不好、打呼很大聲，或睡很久白天還是很睏，請看醫師。</p>
+  <h3>用你的作息判斷</h3>
+  <p id="ask"></p>
+  <div id="opts"></div>
+  <p id="ans" role="status"></p>
+</section>
+
+<section id="next">
+  <h2>早上醒來，身體準備好了嗎？</h2>
+  <p>下一段「隔天早上」還沒做好。先回到 <a href="after-run.html">上一段：跑完</a></p>
+  <ol id="chap"></ol>
+</section>
+</main>
+<script src="js/common.js"></script>
+<script src="js/night.js"></script>
+<script src="js/sleep.js"></script>
+</body>
+</html>

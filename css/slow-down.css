@@ -1,0 +1,45 @@
+:root{--sky:rgb(109,182,247);--flesh:#2b0714;--easy:#6db6f7;--hard:#ffa341}
+#view{overflow:hidden}
+#muscle{position:absolute;inset:0;width:100%;height:100%;clip-path:circle(0)}
+.in #hud,.in #words{color:#fff}
+.in #hud{background:rgb(43 7 20/.88);border-radius:14px;padding:10px 16px}
+.in .ghost{color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.in :focus-visible{outline-color:#fff}
+#hud:empty{display:none}
+#plot{background:#17030a}
+#week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:4px 0 16px}
+#week button{display:grid;gap:4px;padding:8px 0;min-height:72px;border-radius:12px;align-content:center;justify-items:center;background:#55323d;color:#fff;font-size:18px}
+#week button span{font-size:14px;font-weight:400}
+#week .t1{background:var(--easy);color:var(--ink)}#week .t2{background:var(--hard);color:var(--ink)}
+#week button:disabled{cursor:default}
+#run{background:#fff;color:var(--flesh);min-height:50px;padding:0 28px;font-size:18px}
+#run:disabled{opacity:.6;cursor:default}
+@media(hover:hover){#run:hover{background:#ffe3e8}#week button:not(.t1,.t2):hover{background:#6d4450}#week .t1:hover{background:#8ac6fb}#week .t2:hover{background:#ffb86c}}
+#tip{min-height:6.6em}
+
+#plans{display:grid;gap:26px;margin-block:30px 24px}
+.plan{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 9em;gap:8px 32px;align-items:center}
+.plan h3{margin:0 0 6px;font-size:21px}
+.dots{display:flex;gap:4px}
+.dots i{width:24px;height:24px;border-radius:6px;background:#e3eaea}
+.dots .t1{background:var(--easy)}.dots .t2{background:var(--hard)}
+.plan .cells{display:grid;grid-template-columns:repeat(28,minmax(0,1fr));gap:2px;align-items:end;height:54px;border-bottom:2px solid var(--ink)}
+.cells i{display:block;border-radius:3px 3px 0 0;height:3px;background:#cbd8d8}
+.cells .t1{height:24px;background:var(--easy)}.cells .t2{height:48px;background:var(--hard)}
+.cells .heavy{background:#b9d9f5}
+.cells .fail{background:none;border:2px dashed #c4124f;border-bottom:0}
+.plan b{font-size:34px;line-height:1}.plan small{display:block;font-size:15px}
+#rule{background:var(--flesh)}
+#rule .aside{margin-top:22px;font-size:16px;color:#f3cfd7}
+#rule h2,#rule .cols,#rule .aside{max-width:1180px}
+#quiz{background:var(--easy)}
+#me select{display:block;width:150px;height:54px;margin-top:4px;padding:0 14px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font:700 22px "Barlow Semi Condensed","Noto Sans TC",sans-serif}
+#mine{grid-template-columns:repeat(7,minmax(0,1fr));margin-top:26px}
+#mine .t1{background:#fff}#mine .t2{background:var(--hard)}
+#sum{font-size:20px;font-weight:700}
+@media(max-width:999px){#tip{min-height:7.8em}#week{gap:4px;margin-bottom:10px}#week button{min-height:60px;padding:4px 0}}
+@media(max-width:760px){
+ .plan{grid-template-columns:minmax(0,1fr) auto}.plan .cells{grid-column:1/-1;grid-row:2}
+ #mine{grid-template-columns:minmax(0,1fr)}
+ #mine div,#mine div:first-child,#mine div:last-child{display:grid;grid-template-columns:4em 1fr auto}
+}

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>跑完｜跑者的數字</title>
+<meta name="description" content="跑完會先變弱再變強。親手調整強度、時間和間隔，看懂訓練負荷、恢復時間與超補償。">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/after-run.css">
+</head>
+<body>
+<main>
+<section id="story" aria-label="跑完">
+  <div id="stage">
+    <div id="view">
+      <svg id="land" role="img" aria-label="地形高低代表當下的能力：跑完往下掉，休息後往上升"></svg>
+      <svg id="scene" aria-hidden="true"></svg>
+      <div id="say" aria-hidden="true"></div>
+      <div id="hud"></div>
+      <div id="words">
+        <div class="cap on">
+          <h1>跑完</h1>
+          <p>小安第一次挑戰快跑，撐完 40 分鐘，心情好得不得了：「明天再來一次！」身體也這麼想嗎？</p>
+          <button id="skip" class="ghost">略過故事，直接操作</button>
+        </div>
+        <div class="cap"><h2>這趟有多重？</h2><p>幫累的程度打分數，滿分 10 分，再乘以分鐘。小安覺得 7 分，跑了 40 分鐘，<strong>訓練負荷</strong>就是 280。這就是身體受到的刺激。</p></div>
+        <div class="cap"><h2>跑完，先變弱</h2><p>能量用掉了，肌肉也有點小損傷，這就是<strong>疲勞</strong>。地形往下陷，代表小安現在的能力比跑步前還低。</p></div>
+        <div class="cap"><h2>休息時，才變強</h2><p>吃飯、睡覺、休息，身體把洞補起來，還多補一點點，叫做<strong>超補償</strong>。變強發生在休息，不是跑步當下。</p></div>
+        <div class="cap"><h2>放太久，又慢慢退回去</h2><p>一直不跑，多補的那一點會慢慢消失。所以重點不只是跑多重，還有<strong>隔多久再跑</strong>。</p></div>
+        <div class="cap" id="lab">
+          <h2 id="labT">幫小安排下一次</h2>
+          <p id="tip" aria-live="polite"></p>
+          <div id="ctl2">
+            <div><label for="rpe" id="rpeL"></label><input type="range" id="rpe" min="2" max="9" step="1" value="7"></div>
+            <div><label for="min" id="minL"></label><input type="range" id="min" min="20" max="80" step="5" value="40"></div>
+          </div>
+          <div id="gap" role="group" aria-label="幾天跑一次"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="map">
+  <h2>越重的，要等越久</h2>
+  <p>紅色是能力還沒回來的時間。同樣跑步，有的隔天就好，有的要等上好幾天。</p>
+  <div id="loads"></div>
+  <p class="note">由簡化模型算出，用來比較輕重，不是你的恢復時間。年齡、睡眠、壓力和訓練經驗都會讓它變長或變短。</p>
+</section>
+
+<section id="rule">
+  <h2>練得越重，休得越久</h2>
+  <div class="cols">
+    <p><strong>跑完就打分數。</strong>累的程度 1 到 10 分，乘以分鐘。每次都記，才看得出這週比上週重多少。</p>
+    <p><strong>重的後面接輕的。</strong>休息、散步或輕鬆跑都可以。連續兩天都很重，洞只會越挖越深。</p>
+    <p><strong>腿還重，就再等一天。</strong>晚一天跑不會退步，硬跑才會。</p>
+  </div>
+  <p class="aside">真實的身體沒有這麼漂亮的一條曲線。能量、肌肉和心肺的恢復速度都不同，所以不用算準「最高點」是哪一天，知道先弱後強的順序就夠了。</p>
+</section>
+
+<section id="quiz">
+  <h2>換成你最近一次跑步</h2>
+  <p>憑印象填就好。</p>
+  <div id="me">
+    <div><label for="mins">跑了幾分鐘</label><input id="mins" type="number" inputmode="numeric" min="5" max="300" aria-describedby="err"></div>
+    <div><label for="feel">有多累</label><select id="feel"></select></div>
+  </div>
+  <p id="err" role="status"></p>
+  <div id="two"><p><span>訓練負荷</span><b id="load"></b><small id="loadS"></small></p><p><span>下次強度課，至少等</span><b id="rest"></b><small>天</small></p></div>
+  <p id="sum"></p>
+  <p class="how">這是粗略估計，腿的感覺比數字準。如果休息好幾天還是很累、睡不好，或固定一處會痛，先停下來，必要時看醫師。</p>
+  <h3>用你的身體判斷</h3>
+  <p id="ask"></p>
+  <div id="opts"></div>
+  <p id="ans" role="status"></p>
+</section>
+
+<section id="next">
+  <h2>今晚，好好睡一覺</h2>
+  <p><a class="go" href="sleep.html">下一段：睡一覺</a></p>
+  <ol id="chap"></ol>
+</section>
+</main>
+<script src="js/common.js"></script>
+<script src="js/recovery.js"></script>
+<script src="js/runner.js"></script>
+<script src="js/after-run.js"></script>
+</body>
+</html>

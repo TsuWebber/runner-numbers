@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>起跑太快｜跑者的數字</title>
+<meta name="description" content="陪小安跑一趟，親手調整配速，理解心率為什麼會慢半拍，以及新手該跑多快。">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+<section id="story" aria-label="起跑太快">
+  <div id="stage">
+    <div id="view">
+      <svg id="scene" aria-hidden="true"></svg>
+      <div id="hud">
+        <div><span>配速</span><b id="pace">0:00</b><small>每公里</small></div>
+        <div><span>心率</span><b id="hr">85</b><small>每分鐘</small></div>
+        <div><span id="zoneN">區間 1</span><b id="zoneT">很輕鬆</b><small id="pct"></small></div>
+      </div>
+      <div id="say" aria-hidden="true"></div>
+      <div id="words">
+        <div class="cap on">
+          <h1>起跑太快</h1>
+          <p>小安第一次晨跑，精神很好。往下捲，時間就會往前走。</p>
+          <button id="skip" class="ghost">略過故事，直接操作</button>
+        </div>
+        <div class="cap"><h2>腿說：很輕鬆</h2><p>小安用每公里 5 分鐘起跑。<strong>配速</strong>是跑一公里要花的時間，數字越小，跑得越快。</p></div>
+        <div class="cap"><h2>心率還在追</h2><p>腿一下就能加速，<strong>心率</strong>卻要一到三分鐘才跟上。下方虛線是這個配速最後會到的心率，現在還差一截。</p></div>
+        <div class="cap"><h2>話講不完了</h2><p>心率超過最大值的九成，呼吸變急，一句話得切成好幾段。這時身體早就超速，只是現在才感覺到。</p></div>
+        <div class="cap"><h2>才四分鐘就想停</h2><p>不是小安體力差，是這個強度本來就只能撐一下子。新手跑不遠，常常只是起跑太快。</p></div>
+        <div class="cap" id="lab">
+          <h2 id="labT">換你帶小安跑</h2>
+          <p id="tip" aria-live="polite"></p>
+          <label for="ctl">調整配速（時間快轉 15 倍）</label>
+          <div class="row"><button id="slow" aria-label="每公里放慢 15 秒">慢</button><input type="range" id="ctl" min="-630" max="-270" step="5" value="-300"><button id="fast" aria-label="每公里加快 15 秒">快</button></div>
+          <div id="hold"><i></i><span></span></div>
+          <button id="again" class="ghost">從喘的時候重來</button>
+        </div>
+      </div>
+    </div>
+    <div id="plot"><svg id="chart" role="img" aria-label="心率隨時間變化，背景為五個心率區間"></svg></div>
+  </div>
+</section>
+
+<section id="map">
+  <h2>慢一點，差很多</h2>
+  <p>同樣是小安，跑穩之後的心率會停在哪裡。光是放慢配速，就能從極限回到輕鬆。</p>
+  <div id="ladder"></div>
+  <p class="note">小安是虛構人物：35 歲、最大心率 185。這些數字由簡化模型算出，用來看關係，不是你的標準。同樣的配速，每個人的心率都不同，天氣熱、上坡或沒睡好時也會更高。</p>
+</section>
+
+<section id="rule">
+  <h2>講不完一句話，就放慢</h2>
+  <div class="cols">
+    <p><strong>起跑先壓住。</strong>前三分鐘心率還沒跟上，手錶上的低心率不代表可以加速。</p>
+    <p><strong>用說話當煞車。</strong>能講完整句子，就是輕鬆跑。沒有手錶也能用。</p>
+    <p><strong>慢到要走也算數。</strong>剛開始時，跑一段、走一段，心率一樣能留在輕鬆的範圍。</p>
+  </div>
+</section>
+
+<section id="quiz">
+  <h2>換成你的數字</h2>
+  <p>小安的心率不是你的。在「出門前」填過的數字會直接帶進來，也可以在這裡改。</p>
+  <div id="me">
+    <div><label for="age">年齡</label><input id="age" type="number" inputmode="numeric" min="10" max="90" value="35"></div>
+    <div><label for="maxhr">最大心率（知道再填）</label><input id="maxhr" type="number" inputmode="numeric" min="120" max="230" aria-describedby="err"></div>
+  </div>
+  <p id="err" role="status"></p>
+  <p id="easy">你的輕鬆跑心率<b></b></p>
+  <div id="mine"></div>
+  <p class="how">沒填最大心率時，用 220 − 年齡估算，和實際值可能差十下以上。跑起來和體感對不上時，先相信「能不能講完整句話」。</p>
+  <h3>用你的數字判斷</h3>
+  <p id="ask"></p>
+  <div id="opts"></div>
+  <p id="ans" role="status"></p>
+</section>
+
+<section id="next">
+  <h2>這麼慢，真的有用嗎？</h2>
+  <p><a class="go" href="slow-down.html">下一段：慢下來</a></p>
+  <ol id="chap"></ol>
+</section>
+</main>
+<script src="js/common.js"></script>
+<script src="js/model.js"></script>
+<script src="js/runner.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
