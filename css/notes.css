@@ -39,6 +39,11 @@ dd{margin:0}dd p{margin:0 0 4px}dd strong{margin-right:.7em}
 #final thead th{border:0;font-size:15px;padding-block:0 8px}
 #final tbody th{font-size:22px;font-weight:900;white-space:nowrap}
 #final td b{display:block;font-family:inherit;font-size:20px}
+#final h3{margin-top:44px;font-size:26px}
+#terms dl{margin:12px 0 0}
+#terms dl div{display:grid;grid-template-columns:11em minmax(0,1.15fr) minmax(0,1fr) 4em;gap:4px 28px;padding:14px 0;border-top:1px solid #46595a;font-size:18px;line-height:1.5;align-items:baseline}
+#terms dt{font-size:21px;font-weight:900}#terms small{display:block;font-size:14px;font-weight:400;color:#b7c9ca}
+#terms dd:nth-of-type(2){font-weight:700}#terms dd:nth-of-type(3){font-size:15px;text-align:end}
 #final button{background:#fff;color:var(--ink)}
 #final :focus-visible{outline-color:#fff}
 #folds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start;margin-top:26px}
@@ -59,6 +64,7 @@ dd{margin:0}dd p{margin:0 0 4px}dd strong{margin-right:.7em}
 .fold.no p{margin:0 0 8px}
 @media(max-width:999px){#folds{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){
+ #terms dl div{grid-template-columns:minmax(0,1fr) auto;font-size:17px}#terms dt{grid-area:1/1}#terms dd:nth-of-type(3){grid-area:1/2}#terms dd:nth-of-type(1),#terms dd:nth-of-type(2){grid-column:1/-1}#terms small{display:inline;margin-left:.6em}
  .card{grid-template-columns:minmax(0,1fr)}.card .art{width:200px}
  .card dl{grid-template-columns:minmax(0,1fr);gap:2px}.card dt{margin-top:12px;font-size:15px}
  #folds{grid-template-columns:minmax(0,1fr)}.fold summary p{min-height:0}
@@ -66,6 +72,7 @@ dd{margin:0}dd p{margin:0 0 4px}dd strong{margin-right:.7em}
 }
 @media print{
  @page{margin:14mm}
+ #terms dl div{font-size:10.5pt;padding:4px 0;grid-template-columns:9em minmax(0,1.15fr) minmax(0,1fr);border-color:#999;break-inside:avoid}#terms dt{font-size:11.5pt;grid-area:auto}#terms dd:nth-of-type(1),#terms dd:nth-of-type(2){grid-column:auto}#terms small{display:block;margin:0;color:#444;font-size:8.5pt}#terms dd:nth-of-type(3){display:none}#final h3{font-size:14pt;margin-top:14px;break-after:avoid}#final tr{break-inside:avoid}
  main:has(#final:not([hidden])) :is(#top,#all),#final button{display:none!important}
  #final{background:#fff;color:#000;padding:0}#final table{font-size:12pt}
  #final th,#final td{border-color:#999}
