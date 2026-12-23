@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>隔天早上｜跑者的數字</title>
+<meta name="description" content="起床先數心跳。看懂靜止心率和 HRV，學會用自己的平常值決定今天練、減量還是休息。">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/morning.css">
+</head>
+<body>
+<main>
+<section id="story" aria-label="隔天早上">
+  <div id="stage">
+    <div id="view">
+      <svg id="beat" role="img" aria-label="每次心跳之間的間隔畫成一排柱子"></svg>
+      <div id="hud"></div>
+      <div id="words">
+        <div class="cap on">
+          <h1>隔天早上</h1>
+          <p>鬧鐘響了，今天排了強度課。小安還沒下床，先閉著眼睛數心跳。身體準備好了嗎？</p>
+          <button id="skip" class="ghost">略過故事，直接操作</button>
+        </div>
+        <div class="cap"><h2>靜止心率：躺著時跳幾下</h2><p>醒來還沒下床，一分鐘跳幾下，就是<strong>靜止心率</strong>。成人大多 60 到 100，常運動的人可能更低。小安平常是 58。</p></div>
+        <div class="cap"><h2>還沒恢復，心跳比較快</h2><p>上面是平常，下面是今早。同樣躺著，今早的心跳卻擠得比較密，一分鐘多跳了好幾下。身體還在忙。</p></div>
+        <div class="cap"><h2>HRV：間隔忽長忽短</h2><p>看每兩下之間隔多久。吸氣時快一點，吐氣時慢一點，所以柱子有高有低。這個起伏就叫 <strong>HRV</strong>（心率變異度）。</p></div>
+        <div class="cap"><h2>越累，反而越整齊</h2><p>直覺會以為整齊比較好，其實相反。放鬆時，心跳能跟著呼吸調整。身體有壓力時，起伏變小，柱子就變平。</p></div>
+        <div class="cap"><h2>同一個數字，意思不同</h2><p>今早 HRV 是 34。對小安來說偏低，對朋友卻很正常。每個人差很多，所以要跟<strong>自己的平常</strong>比。</p></div>
+        <div class="cap" id="lab">
+          <h2 id="labT"></h2>
+          <p id="tip" aria-live="polite"></p>
+          <div id="acts" role="group" aria-label="今天怎麼做"><button data-a="go">照練</button><button data-a="less">減量</button><button data-a="rest">休息</button></div>
+          <button id="more" hidden>下一個早上</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="map">
+  <h2>三件事，數有幾個不對勁</h2>
+  <p>靜止心率比平常高 5 下以上、HRV 低於平常範圍、身體感覺不好。各算一個。</p>
+  <div id="table"></div>
+  <h3>前一天做了什麼，早上看得出來</h3>
+  <p>小安的五個早上。柱子越窄，心跳越快；高低起伏越大，HRV 越高。</p>
+  <div id="days"></div>
+  <p class="note">由簡化模型畫出，柱子的高低差有放大。「高 5 下」和三個訊號的算法是好記的入門規則，不是醫療標準。</p>
+</section>
+
+<section id="rule">
+  <h2>跟自己的平常比，不跟別人比</h2>
+  <div class="cols">
+    <p><strong>每天同一個時間量。</strong>醒來後、下床前，用同一種方法。剛走動、剛喝咖啡再量，就不能比了。</p>
+    <p><strong>先記兩週，找出平常。</strong>沒有平常值，今天的數字高或低都看不出來。</p>
+    <p><strong>一天偏低，不用慌。</strong>數字每天都會跳。連續好幾天不對勁，才需要減量。</p>
+  </div>
+  <p class="aside">沒有裝置也能量靜止心率：手指按在手腕內側，數 60 秒。HRV 就需要裝置，而且手腕量的沒有心電圖準，看趨勢就好。</p>
+</section>
+
+<section id="quiz">
+  <h2>換成你的早上</h2>
+  <p>沒有 HRV 就空著，只看另外兩項。</p>
+  <div id="me">
+    <div><label for="r0">平常靜止心率</label><input id="r0" type="number" inputmode="numeric" min="30" max="120" aria-describedby="err"></div>
+    <div><label for="r1">今早靜止心率</label><input id="r1" type="number" inputmode="numeric" min="30" max="140" aria-describedby="err"></div>
+    <div><label for="h0">平常 HRV</label><input id="h0" type="number" inputmode="numeric" min="5" max="250" aria-describedby="err"></div>
+    <div><label for="h1">今早 HRV</label><input id="h1" type="number" inputmode="numeric" min="5" max="250" aria-describedby="err"></div>
+    <div><label for="feel">身體感覺</label><select id="feel"><option value="ok">還不錯</option><option value="bad">腿重、很累</option><option value="sick">發燒、喉嚨痛或生病</option></select></div>
+  </div>
+  <p id="err" role="status"></p>
+  <svg id="mine2" role="img" aria-label="你的平常和今早的心跳間隔"></svg>
+  <div id="two"><p><span>今天建議</span><b id="act"></b></p></div>
+  <ul id="why"></ul>
+  <p class="how">HRV 比平常低 15% 以上就算偏低，這是簡化的抓法。如果心跳突然比平常快或慢很多，或伴隨胸痛、喘不過氣、頭暈、快昏倒，請立刻就醫。</p>
+  <h3>用你的數字判斷</h3>
+  <p id="ask"></p>
+  <div id="opts"></div>
+  <p id="ans" role="status"></p>
+</section>
+
+<section id="next">
+  <h2>這樣練了四週，有進步嗎？</h2>
+  <p>下一段「四週後」還沒做好。先回到 <a href="sleep.html">上一段：睡一覺</a></p>
+  <ol id="chap"></ol>
+</section>
+</main>
+<script src="js/common.js"></script>
+<script src="js/pulse.js"></script>
+<script src="js/morning.js"></script>
+</body>
+</html>
