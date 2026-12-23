@@ -33,6 +33,11 @@ window.Notes = (() => {
   // 段落頁：在「下一段」前面放這一段的卡
   const next = document.getElementById('next'), here = C.CHAPTERS.findIndex(c => c[2] === (location.pathname.split('/').pop() || 'index.html'));
   if (next && here >= 0) {
+    // 最上面固定一條，隨時能回總整理
+    const bar = document.createElement('nav'); bar.id = 'bar'; bar.setAttribute('aria-label', '課程');
+    bar.innerHTML = `<span>${here + 1}/${LIST.length} ${C.CHAPTERS[here][0]}</span><a href="notes.html#final">總整理</a>`;
+    document.body.prepend(bar);
+    let y = scrollY; addEventListener('scroll', () => { const d = scrollY - y; if (Math.abs(d) > 6) { bar.classList.toggle('show', d < 0); y = scrollY; } }, { passive: true });
     const s = document.createElement('section'); s.id = 'note';
     s.innerHTML = `<h2>這一段的筆記</h2><article class="card" style="--c:${LIST[here].c}">${art(here)}<div id="noteBody"></div></article><p id="noteLink"><span role="status"></span><a href="notes.html">打開我的筆記</a></p>`;
     next.before(s);

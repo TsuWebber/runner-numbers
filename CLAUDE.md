@@ -30,6 +30,7 @@
 - `css/style.css`：共用版面、字級、按鈕、滑桿、`#rule`、`#quiz`、`#chap`。
 
 - `js/notes.js`、`css/notes.css`：九張筆記卡的內容（`LIST`）和代表畫面（`ART`）。每段結尾自動插入一張，看到就收進 localStorage 的 `runner-seen`。規則改了，卡片的話也要跟著改。
+- `#bar`：每段最上面的導覽列（`notes.js` 插入），連到 `notes.html#final`。高度 620 以下不佔空間，往上捲才出現，不然小手機會重疊。
 - `notes.html`、`js/my-notes.js`：「我的筆記」，九張收齊後最上面出現總整理。
 - `tests.html`：自動檢查，改規則、存檔或選擇題後打開它，要全部通過。
 
@@ -69,3 +70,4 @@
 5. 錯誤輸入（空白、超出範圍）要有說明。
 6. console 沒有錯誤，`tests.html` 全部通過。
 7. 測試會改到 `runner-me`，先備份，測完還原。
+8. 測試分頁要放在前景。在背景時動畫會停，檢查結果不準。

@@ -45,6 +45,7 @@
         ok(`第 ${i + 1} 段：沒填之前標明是示範`, d.getElementById('demo') && !d.getElementById('demo').hidden);
         if (i < 8) { const b = d.querySelector('#opts [data-i="1"]'); b.click(); at.push([...b.parentNode.children].indexOf(b)); ok(`第 ${i + 1} 段：選正解會說「對」`, /^對/.test(d.getElementById('ans').textContent), d.getElementById('ans').textContent); }
         ok(`第 ${i + 1} 段：筆記卡先標小安的例子`, /小安的例子/.test(d.getElementById('noteBody')?.innerText || ''));
+        ok(`第 ${i + 1} 段：最上面能回總整理`, d.querySelector('#bar a')?.getAttribute('href') === 'notes.html#final');
         d.querySelector('#demo button').click(); ok(`第 ${i + 1} 段：填完後筆記卡換成你的數字`, /你的數字/.test(d.getElementById('noteBody').innerText)); ok(`第 ${i + 1} 段：按「就用這些」後示範標示會消失`, d.getElementById('demo').hidden, d.getElementById('demo').textContent);
       }
       f.remove();

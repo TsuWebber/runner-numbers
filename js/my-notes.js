@@ -17,11 +17,12 @@
   const lack = [N.own() ? '' : '年齡', C.has('rest') ? '' : '靜止心率'].filter(Boolean);
   $('whose').innerHTML = lack.length ? `${lack.join('和')}還是小安的例子。${N.own() ? '' : '<a href="index.html#me">填年齡</a>　'}${C.has('rest') ? '' : '<a href="morning.html#me">填靜止心率</a>'}` : '心率都是用你填的數字算的。';
   const open = () => { $('final').hidden = false; $('peek').hidden = true; };
-  if (!left.length) open();
+  if (!left.length || location.hash === '#final') open(); // notes.html#final 直接開到總整理
   $('peek').onclick = () => { open(); $('final').querySelector('h2').focus(); $('final').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };
   $('print').onclick = () => window.print();
 
   $('folds').innerHTML = N.LIST.map((n, i) => seen.includes(i)
     ? `<details class="fold" style="--c:${n.c}"><summary>${N.art(i)}<h3>${i + 1}. ${name(i)}</h3><p>${n.q}</p><span></span></summary><div>${N.body(i)}<p style="margin:16px 0 0"><a href="${url(i)}">回去看這一段</a></p></div></details>`
     : `<div class="fold no">${N.art(i)}<h3>${i + 1}. ${name(i)}</h3><p>還沒看</p><a href="${url(i)}">去看這一段</a></div>`).join('');
+  if (location.hash === '#final') $('final').scrollIntoView();
 })();
