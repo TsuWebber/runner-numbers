@@ -64,6 +64,7 @@
       all.onclick = () => navigator.share({ files }).catch(() => {}); // 使用者按取消也會進來，不用處理
       d.querySelector('[data-close]').onclick = () => d.close(); d.onclose = () => d.remove();
       document.body.append(d); d.showModal(); d.scrollTop = 0;
+    } catch (err) { console.error(err); alert('圖片沒有做成功。請重新整理再試一次，還是不行的話，換 Safari 或 Chrome 開。');
     } finally { b.textContent = old; busy = false; }
   };
   document.querySelectorAll('.png').forEach(b => { b.onclick = open; });
