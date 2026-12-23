@@ -10,7 +10,7 @@
 ## 技術
 - 純 HTML／CSS／JavaScript，一般 `<script>`，沒有框架和建置步驟。不要加。
 - 啟動：`python3 -m http.server 4165`，或用 `.claude/launch.json` 的 `runner-numbers`。
-- **推上去之前，改過 JS 或 CSS 就把所有 HTML 裡的 `?v=` 加一**（全部同一個數字）：`sed -i '' 's/?v=2"/?v=3"/' *.html`。GitHub Pages 會讓手機暫存 10 分鐘，不換版號會新頁面配到舊程式，按鈕沒反應（2026-12-23 發生過）。
+- **推上去之前，改過 JS 或 CSS 就把所有 HTML 裡的 `?v=` 加一**（全部同一個數字）：`sed -i '' 's/?v=3"/?v=4"/' *.html`。GitHub Pages 會讓手機暫存 10 分鐘，不換版號會新頁面配到舊程式，按鈕沒反應（2026-12-23 發生過）。
 - 每段一個 `頁名.html`＋`css/頁名.css`＋`js/頁名.js`，計算另外放一個小模型檔。
 
 | 段落 | 頁面 | 模型 | 畫面概念 |
@@ -34,7 +34,7 @@
 - `js/notes.js`、`css/notes.css`：九張筆記卡的內容（`LIST`）和代表畫面（`ART`）。每段結尾自動插入一張，看到就收進 localStorage 的 `runner-seen`。規則改了，卡片的話也要跟著改。
 - `#bar`：每段最上面的導覽列（`notes.js` 插入），連到 `notes.html#final`。高度 620 以下不佔空間，往上捲才出現，不然小手機會重疊。
 - `notes.html`、`js/my-notes.js`：「我的筆記」，九張收齊後最上面出現總整理：先是名詞表（`TERMS`：是什麼、怎麼看），再來是「什麼時候看哪個」。教了新名詞就要加進 `TERMS`，並在 `BENCH` 補上常見數字（新手沒有參考值就不知道高低），來源寫進 HANDOFF.md。
-- `js/pics.js`：把總整理畫成 PNG（canvas，內容來自 `window.Final`），手機按住圖片就能複製或存相簿。使用者要圖片，不要 PDF。
+- `js/pics.js`：總整理帶著走（canvas，內容來自 `window.Final`）。手機是**一張**手機螢幕大小的 PNG 速查圖，按住就能複製，每個名詞一行寫在 `SHORT`，加名詞時要一起加；電腦是 A4 兩頁的 PDF，直接下載。
 - `tests.html`：自動檢查，改規則、存檔或選擇題後打開它，要全部通過。
 
 小安的基準：35 歲、最大心率 185、靜止心率 58、輕鬆跑每公里 8:45（心率 128）。分散在 `model.js`、`plan.js`、`progress.js`、`morning.js`、`watch.js` 和幾段文案，要一起改。

@@ -1,7 +1,7 @@
 (() => {
   const $ = id => document.getElementById(id), C = window.Common, N = window.Notes, b = C.bpm, all = N.LIST.length;
   const seen = N.seen(), left = N.LIST.map((_, i) => i).filter(i => !seen.includes(i)), name = i => C.CHAPTERS[i][0], url = i => C.CHAPTERS[i][2];
-  $('state').textContent = !left.length ? '九段都看完了。總整理在下面，可以存成圖片放在手機裡。' : seen.length ? `收了 ${seen.length} 張，還有 ${left.length} 張。收齊後，這裡會多一張總整理。` : '還沒有筆記。每看完一段，就會自動收一張進來。';
+  $('state').textContent = !left.length ? '九段都看完了。總整理在下面，手機可以存成圖片，電腦可以下載 PDF。' : seen.length ? `收了 ${seen.length} 張，還有 ${left.length} 張。收齊後，這裡會多一張總整理。` : '還沒有筆記。每看完一段，就會自動收一張進來。';
   $('dots').innerHTML = N.LIST.map((n, i) => `<i class="${seen.includes(i) ? 'on' : ''}" style="--c:${n.c}"></i>`).join('');
   $('go').href = left.length ? url(left[0]) : url(0); $('go').textContent = left.length ? `${seen.length ? '接著看' : '從頭開始'}：${name(left[0])}` : '從頭複習';
 

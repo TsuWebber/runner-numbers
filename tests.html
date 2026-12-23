@@ -10,10 +10,10 @@
 <h1 id="sum">檢查中…</h1>
 <p>測試會暫時換掉這個瀏覽器裡的數字，跑完會還原。測試中請先不要操作其他段落的分頁。</p>
 <ol id="log"></ol>
-<script src="js/model.js?v=2"></script>
-<script src="js/pulse.js?v=2"></script>
-<script src="js/progress.js?v=2"></script>
-<script src="js/plan.js?v=2"></script>
+<script src="js/model.js?v=3"></script>
+<script src="js/pulse.js?v=3"></script>
+<script src="js/progress.js?v=3"></script>
+<script src="js/plan.js?v=3"></script>
 <script>
 (async () => {
   const KEY = 'runner-me', keep = localStorage.getItem(KEY), SEEN = 'runner-seen', keepSeen = localStorage.getItem(SEEN), log = document.getElementById('log'); let bad = 0, all = 0;
@@ -71,12 +71,15 @@
     // 5. 筆記
     localStorage.removeItem(KEY); localStorage.removeItem(SEEN);
     let n = await open('notes'); ok('沒看過任何一段：九張都是還沒看，沒有總整理', n.contentDocument.querySelectorAll('.fold.no').length === 9 && n.contentDocument.getElementById('final').hidden); n.contentDocument.getElementById('peek').click(); ok('可以先看總整理', !n.contentDocument.getElementById('final').hidden); n.remove();
-    const q = await open('sleep'); q.style.left = '0'; q.contentDocument.getElementById('note').scrollIntoView(); for (let i = 0; i < 20 && !localStorage.getItem(SEEN); i++) await wait(150); ok('看到筆記卡就會收好', localStorage.getItem(SEEN) === '[5]', localStorage.getItem(SEEN)); q.remove();
+    const q = await open('sleep'); q.style.left = '0'; for (let i = 0; i < 20 && !localStorage.getItem(SEEN); i++) { q.contentDocument.getElementById('note').scrollIntoView({ behavior: 'instant' }); await wait(150); } ok('看到筆記卡就會收好', localStorage.getItem(SEEN) === '[5]', localStorage.getItem(SEEN)); q.remove();
     localStorage.setItem(SEEN, '["x",99,0,0]'); n = await open('notes'); ok('壞掉的紀錄不影響筆記頁', n.contentDocument.querySelectorAll('details').length === 1); n.remove();
     localStorage.setItem(SEEN, '[0,1,2,3,4,5,6,7,8]'); localStorage.setItem(KEY, JSON.stringify({ age: 28, rest: 60, base: 0, days: 5, mins: 60, steps: 88 })); n = await open('notes'); const nt = n.contentDocument.body.textContent;
     ok('收齊九張：總整理用讀者的數字', !n.contentDocument.getElementById('final').hidden && /115–134/.test(nt) && /到 65/.test(nt) && /先不排強度課/.test(nt) && n.contentDocument.querySelectorAll('#terms dt').length === 27 && [...n.contentDocument.querySelectorAll('#terms dl div')].every(x => x.children[2].textContent.trim()) && /一週 3 天、每次 30 分鐘/.test(nt) && !/NaN|undefined/.test(nt), nt.slice(0, 200));
-    n.contentDocument.querySelector('.png').click(); for (let i = 0; i < 40 && !n.contentDocument.querySelector('#pics img'); i++) await wait(150); const im = [...n.contentDocument.querySelectorAll('#pics img')]; await Promise.all(im.map(x => x.decode().catch(() => {})));
-    ok('總整理能存成 8 張 PNG', im.length === 8 && im.every(x => x.src.startsWith('data:image/png') && x.naturalWidth === 1080 && x.naturalHeight > 600), im.map(x => x.naturalHeight)); n.remove();
+    const V = n.contentWindow.Pics, F = n.contentWindow.Final, miss = F.TERMS.flatMap(([, a]) => a.map(x => x[0])).filter(t => !V.SHORT[t]);
+    ok('速查圖每個名詞都有一行', !miss.length, miss);
+    n.contentDocument.querySelector('.png').click(); for (let i = 0; i < 40 && !n.contentDocument.querySelector('#pics img'); i++) await wait(150);
+    const im = n.contentDocument.querySelector('#pics img'); await im?.decode().catch(() => {}); ok('手機：總整理是一張手機大小的 PNG', im?.src.startsWith('data:image/png') && im.naturalWidth === 1620 && im.naturalHeight === 3510, [im?.naturalWidth, im?.naturalHeight]);
+    const pg = V.pages(), pdf = await V.toPdf(pg).text(); ok('電腦：總整理是兩頁的 PDF', pg.length === 2 && pdf.startsWith('%PDF') && pdf.endsWith('%%EOF'), pg.length); n.remove();
   } catch (e) { ok('檢查過程沒有中斷', false, String(e)); }
   finally { document.querySelectorAll('iframe').forEach(f => f.remove()); keep === null ? localStorage.removeItem(KEY) : localStorage.setItem(KEY, keep); keepSeen === null ? localStorage.removeItem(SEEN) : localStorage.setItem(SEEN, keepSeen); }
   document.getElementById('sum').textContent = bad ? `${bad} 項失敗，共 ${all} 項` : `${all} 項全部通過`;
