@@ -47,6 +47,12 @@
 
 第 9 段有查證的部分：訓練效果、恢復時間、HRV 狀態、Body Battery、VO2 Max、早晨報告、按鍵的說法，都對過 [Forerunner 165 官方手冊](https://www8.garmin.com/manuals/webhelp/GUID-607F08F6-33FC-40BF-9727-84E54043D82D/EN-US/index.html)（2025 年 6 月版）。手冊目錄沒有訓練準備度和訓練狀態。韌體更新後可能改變。
 
+名詞表「常見數字」的來源（2026-12-23）：
+- 直接讀過原文：VO2 Max 分級（165 手冊）、步頻和觸地時間（[Garmin 跑步動態](https://www8.garmin.com/manuals/webhelp/GUID-1E5740B3-60A1-4890-B39A-7587060D785A/EN-US/GUID-EE9E7F6F-49BE-4452-82E6-B40371D0AEC1.html)，2025 年 8 月版，**不是 165 那本**）、垂直振幅（[Forerunner 620 手冊](https://www8.garmin.com/manuals/webhelp/forerunner620/EN-US/GUID-2C73735B-C792-412D-AA92-706A8647DD77.html)，較舊）、平均配速和週跑量（[Garmin 跑者統計](https://www.garmin.com/en-ZA/blog/running/trends-in-running-new-data-shows-how-garmin-runners-hit-their-stride/)）、睡眠分數（[Garmin](https://www.garmin.com/en-US/blog/health/how-well-do-you-sleep/)）、靜止心率平均 65（[Quer 2020](https://doi.org/10.1371/journal.pone.0227709)）、各年齡 HRV（[Ultrahuman](https://www.ultrahuman.com/blog/hrv-chart-by-age-528000-ring-users-heart-rate-variability-compared/)，廠商資料，不是 Garmin）。
+- 只看過搜尋摘要：壓力和 Body Battery 的分級（Garmin 手冊）、睡眠階段的比例（[StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK526132/)）。
+- 自己算的或課程示意：步幅（配速除以步頻）、訓練負荷、超補償、同心率配速、小安的恢復時間。
+- 沒有查來源：無氧的「衝 100 到 400 公尺」、「強度課大約練到 3–3.9」、「一週跑 3 到 4 天最多 1 天強度」。
+
 ## 四個角色審查後改了什麼（2026-12-23）
 PM、設計、RD、QA 都是 AI 模擬的角色，不是真人。
 - 跑量：沒跑的週不算進平均，剛開始的人先維持同樣的量。
@@ -62,7 +68,7 @@ PM、設計、RD、QA 都是 AI 模擬的角色，不是真人。
 待確認：
 - [ ] 「差 10 下」「高 20 下」是自訂的保守門檻。查到的教練文章只說高 5 到 10 下可以考慮減量，也提醒不要只看一天就做大決定
 - [ ] 手錶設定步驟沒有在真的 165 上按過，中文選單名稱也沒確認
-- [ ] 名詞表版的總整理，使用者還沒試；列印版只在畫面上套列印樣式看過（約三頁），沒有真的印
+- [ ] 名詞表的常見數字，使用者還沒試；列印版只在畫面上套列印樣式看過（約三到四頁），沒有真的印
 
 ## 已經決定不做的
 - 第 3 段不再加「區間時間」「輕鬆跑佔比」，先維持現狀

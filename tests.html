@@ -74,7 +74,7 @@
     const q = await open('sleep'); q.style.left = '0'; q.contentDocument.getElementById('note').scrollIntoView(); for (let i = 0; i < 20 && !localStorage.getItem(SEEN); i++) await wait(150); ok('看到筆記卡就會收好', localStorage.getItem(SEEN) === '[5]', localStorage.getItem(SEEN)); q.remove();
     localStorage.setItem(SEEN, '["x",99,0,0]'); n = await open('notes'); ok('壞掉的紀錄不影響筆記頁', n.contentDocument.querySelectorAll('details').length === 1); n.remove();
     localStorage.setItem(SEEN, '[0,1,2,3,4,5,6,7,8]'); localStorage.setItem(KEY, JSON.stringify({ age: 28, rest: 60, base: 0, days: 5, mins: 60, steps: 88 })); n = await open('notes'); const nt = n.contentDocument.body.textContent;
-    ok('收齊九張：總整理用讀者的數字', !n.contentDocument.getElementById('final').hidden && /115–134/.test(nt) && /到 65/.test(nt) && /先不排強度課/.test(nt) && n.contentDocument.querySelectorAll('#terms dt').length === 27 && /一週 3 天、每次 30 分鐘/.test(nt) && !/NaN|undefined/.test(nt), nt.slice(0, 200)); n.remove();
+    ok('收齊九張：總整理用讀者的數字', !n.contentDocument.getElementById('final').hidden && /115–134/.test(nt) && /到 65/.test(nt) && /先不排強度課/.test(nt) && n.contentDocument.querySelectorAll('#terms dt').length === 27 && [...n.contentDocument.querySelectorAll('#terms dl div')].every(x => x.children[2].textContent.trim()) && /一週 3 天、每次 30 分鐘/.test(nt) && !/NaN|undefined/.test(nt), nt.slice(0, 200)); n.remove();
   } catch (e) { ok('檢查過程沒有中斷', false, String(e)); }
   finally { document.querySelectorAll('iframe').forEach(f => f.remove()); keep === null ? localStorage.removeItem(KEY) : localStorage.setItem(KEY, keep); keepSeen === null ? localStorage.removeItem(SEEN) : localStorage.setItem(SEEN, keepSeen); }
   document.getElementById('sum').textContent = bad ? `${bad} 項失敗，共 ${all} 項` : `${all} 項全部通過`;
