@@ -9,7 +9,7 @@
   const m = C.me, rest = m.rest || 58, TERMS = [
     ['跑步時', [
       ['心率', 'Heart Rate', '心臟現在一分鐘跳幾下。', '越高，身體越用力。', 2],
-      ['最大心率', 'Max HR', '心臟一分鐘最多能跳幾下，是你的天花板。', `${N.own() ? '你的' : '小安的'}是 ${b(1)}。`, 1],
+      ['最大心率', 'Max HR', '心臟一分鐘最多能跳幾下，是你的天花板。', `${N.own() ? '你的' : `${C.name}的`}是 ${b(1)}。`, 1],
       ['心率區間', 'HR Zones', '把最大心率分成五層，看現在有多用力。', `輕鬆跑在區間 2，也就是 ${b(.6)}–${b(.7)}。`, 1],
       ['配速', 'Pace', '跑 1 公里要幾分鐘。', '數字越小，跑得越快。', 2],
       ['步頻', 'Cadence', '一分鐘踩幾步，兩隻腳一起算。', '覺得腳步重，先試著多 5%。', 4],
@@ -31,7 +31,7 @@
       ['做夢睡眠', 'REM', '眼睛會動、最常做夢，幫忙記憶和學習。', '大多在後半夜，太早起就會少掉。', 6],
       ['睡眠分數', 'Sleep Score', '昨晚睡得如何，滿分 100。', '80 分以上算良好。', 9]]],
     ['早上和平常', [
-      ['靜止心率', 'Resting HR', '放鬆躺著時，心臟一分鐘跳幾下。', `${C.has('rest') ? '你' : '小安'}平常 ${rest}，到 ${rest + 5} 以上要留意。`, 7],
+      ['靜止心率', 'Resting HR', '放鬆躺著時，心臟一分鐘跳幾下。', `${C.has('rest') ? '你' : C.name}平常 ${rest}，到 ${rest + 5} 以上要留意。`, 7],
       ['HRV', '心率變異度', '每次心跳的間隔，忽長忽短的程度。', '比自己的平常低，可能還沒恢復。不要跟別人比。', 7],
       ['HRV 狀態', 'HRV Status', '最近七天的 HRV，跟你自己的平常比。', '「平衡」就是在平常範圍內。', 9],
       ['壓力', 'Stress', '用心跳估身體緊不緊繃，0 到 100。', '量的是身體反應，不是心情。', 9],
@@ -39,7 +39,7 @@
     ['看有沒有進步', [
       ['週跑量', '', '一週總共跑幾公里。', '慢慢加，每週最多一成左右。', 8],
       ['同心率配速', '', '一樣用力時，能跑多快。', '隔四週比一次，變快就是進步。', 8],
-      ['VO2 Max', '', '身體最多能用掉多少氧氣，代表有氧能力。', '越高越好。幾個月看一次，差 1 不用在意。', 8]]]];
+      ['VO2 Max', '', '身體最多能用掉多少氧氣，代表有氧能力。', '越高越好。男女的標準不同，跟自己比。幾個月看一次，差 1 不用在意。', 8]]]];
   $('terms').innerHTML = TERMS.map(([g, a]) => `<h3>${g}</h3><dl>${a.map(([t, en, what, how, n]) => `<div><dt>${t}${en ? `<small>${en}</small>` : ''}</dt><dd>${what}</dd><dd>${how}</dd><dd><a href="${url(n - 1)}">第 ${n} 段</a></dd></div>`).join('')}</dl>`).join('');
 
   // 總整理二：以什麼時候為主
@@ -52,7 +52,7 @@
     ['每個月', '同心率配速、週跑量、VO2 Max', '看四週的方向，不看一天', '跑量想加，每週最多一成左右']
   ].map(([w, n, d, e]) => `<tr><th scope="row">${w}</th><td>${n}</td><td><b>${d}</b>${e}</td></tr>`).join('');
   const lack = [N.own() ? '' : '年齡', C.has('rest') ? '' : '靜止心率'].filter(Boolean);
-  $('whose').innerHTML = lack.length ? `${lack.join('和')}還是小安的例子。${N.own() ? '' : '<a href="index.html#me">填年齡</a>　'}${C.has('rest') ? '' : '<a href="morning.html#me">填靜止心率</a>'}` : '心率都是用你填的數字算的。';
+  $('whose').innerHTML = lack.length ? `${lack.join('和')}還是${C.name}的例子。${N.own() ? '' : '<a href="index.html#me">填年齡</a>　'}${C.has('rest') ? '' : '<a href="morning.html#me">填靜止心率</a>'}` : '心率都是用你填的數字算的。';
   const open = () => { $('final').hidden = false; $('peek').hidden = true; };
   if (!left.length || location.hash === '#final') open(); // notes.html#final 直接開到總整理
   $('peek').onclick = () => { open(); $('final').querySelector('h2').focus(); $('final').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };

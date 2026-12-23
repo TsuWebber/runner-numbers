@@ -22,7 +22,7 @@
     if (h > 1) return `都跑完了，不過一週 ${h} 次強度很接近極限，沒睡好或工作忙就會垮。留一次就好，其他換成輕鬆跑。`;
     return '找到了。大部分輕鬆，留一次強度，每次都跑得完，進步也比全排強度多。繼續往下捲，比較不同排法。';
   };
-  const tip = () => going ? `第 ${Math.min(4, Math.floor(day / 7) + 1)} 週，照你排的課表跑⋯` : res ? verdict(res) : '小安很有鬥志，把四次都排成強度。先按「快轉四週」看看會怎樣，再點日子改成輕鬆或休息。';
+  const tip = () => going ? `第 ${Math.min(4, Math.floor(day / 7) + 1)} 週，照你排的課表跑⋯` : res ? verdict(res) : `${C.name}很有鬥志，把四次都排成強度。先按「快轉四週」看看會怎樣，再點日子改成輕鬆或休息。`;
   const drawWeek = () => { $('week').innerHTML = week.map((t, i) => `<button class="t${t}" data-i="${i}" ${going ? 'disabled' : ''} aria-label="星期${DAYS[i]}，${TYPE[t]}"><span>${DAYS[i]}</span>${TYPE[t][0]}</button>`).join(''); };
   const start = () => { res = P3.simulate(week); day = 0; going = true; seen = true; drawWeek(); $('run').disabled = true; };
   const finish = () => { going = false; day = 28; drawWeek(); $('run').disabled = false; };
@@ -78,7 +78,7 @@
       else if (k === 4) hud([['持續跑了', Math.round(wk * 8) + ' 週', '每週都有跑']]);
       else if (k === 5) hud([[res && !going ? '四週最高疲勞' : '疲勞', q && day > 0 ? level(going ? q.fatigue : res.peak) : '低', '越高越跑不動'], ['心率 128 的配速', M.mmss(P3.BASE - (q && day > 0 ? (q.body + q.speed) * .6 : 0)), '原本 8:45']]);
       else hud([]);
-      if (k === 5) { set($('tip'), tip()); set($('labT'), going ? '四週快轉中' : res ? `四週後，快了 ${res.gain} 秒` : '幫小安排一週'); }
+      if (k === 5) { set($('tip'), tip()); set($('labT'), going ? '四週快轉中' : res ? `四週後，快了 ${res.gain} 秒` : `幫${C.name}排一週`); }
       const m = k === 5 ? ['w', week.join(''), Math.floor(day), !!res, cw, ch].join() : ['e', Math.round(hard * 60), cw, ch].join();
       if (m !== mark) { mark = m; k === 5 ? four(res, day) : energy(hard); }
     }

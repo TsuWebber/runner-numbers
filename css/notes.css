@@ -1,5 +1,7 @@
 #bar{position:fixed;inset:0 0 auto;z-index:20;height:44px;padding-inline:var(--gut);display:flex;justify-content:space-between;align-items:center;background:#fff;color:var(--ink);font-size:16px}
 #bar a{display:flex;align-items:center;height:44px;padding-inline:12px;margin-inline-end:-12px;font-weight:700}
+#bar div{display:flex;gap:8px}
+#whoB{min-height:44px;padding:0 10px;background:none;color:inherit;font-weight:400;text-decoration:underline;text-underline-offset:4px}
 #bar~main #stage{padding-top:44px}
 html:has(#bar){scroll-padding-top:44px}
 /* 矮螢幕：不佔空間，往上捲才出現 */

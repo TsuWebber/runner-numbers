@@ -56,6 +56,13 @@
     localStorage.removeItem(KEY); const a = await open('index'), b = await open('morning');
     type(b, 'r0', 60); type(a, 'age', 28); ok('兩個分頁輪流改，數字都還在', me().rest === 60 && me().age === 28, me()); a.remove(); b.remove();
 
+    // 小安是男生或女生
+    localStorage.removeItem(KEY); let g = await open('index'); ok('第一次進首頁會先選人', !!g.contentDocument.querySelector('#who[open]'));
+    g.contentDocument.querySelector('#who [data-v="f"]')?.click(); await wait(50); ok('選小安：存起來、換樣子、視窗關掉', me().who === 'f' && g.contentDocument.documentElement.classList.contains('her') && !g.contentDocument.getElementById('who') && /小安/.test(g.contentDocument.getElementById('whoB').textContent), me()); g.remove();
+    g = await open('index'); ok('選過就不再問', !g.contentDocument.getElementById('who')); g.remove();
+    g = await open('sleep'); g.contentDocument.getElementById('whoB').click(); g.contentDocument.querySelector('#who [data-v="m"]')?.click(); await wait(900); ok('在別段也能換成小帥，沒有馬尾', me().who === 'm' && !g.contentDocument.documentElement.classList.contains('her'), me()); g.remove();
+    for (const [i, p] of [...PAGES, 'notes'].entries()) { g = await open(p); g.contentDocument.getElementById('peek')?.click(); await wait(100); const d = g.contentDocument.body.cloneNode(true); d.querySelectorAll('script').forEach(x => x.remove()); ok(`選小帥：第 ${i + 1} 頁沒有留下小安`, !/小安/.test(d.innerHTML), d.innerHTML.match(/.{0,20}小安.{0,20}/)?.[0]); g.remove(); }
+
     // 4. 還不能連跑 30 分鐘，不會排太多，也不排強度
     localStorage.setItem(KEY, JSON.stringify({ age: 28, days: 5, mins: 60, base: 0 })); const c = await open('slow-down'), w = c.contentDocument;
     ok('新手 5 天 60 分鐘，改排 3 天 30 分鐘', w.querySelectorAll('#mine .t1').length === 3 && !w.querySelector('#mine .t2') && /90 分鐘/.test(w.getElementById('sum').textContent), w.getElementById('sum').textContent); c.remove();

@@ -15,7 +15,7 @@
   // 跑步的小安：腳底在 (x, y)，h 是身高；step 決定腿的位置，累了會往前彎
   const runner = (x, y, h, step, tired) => {
     const s = h / 100, a = Math.sin(step) * 26, lean = 6 + tired * 26;
-    return `<g transform="translate(${x} ${y}) scale(${s})" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M0-46L${a * .7}-24L${a - 12}${a > 0 ? -3 : -14}M0-46L${-a * .7 + 4}-24L${-a - 12}${a > 0 ? -14 : -3}" stroke="#cf8558" stroke-width="10"/><g transform="rotate(${lean} 0 -46)"><path d="M0-46V-70" stroke="#fff" stroke-width="20"/><path d="M0-70L${-a * .6}-56L${-a * .6 + 14}-52" stroke="#cf8558" stroke-width="8"/><circle cx="3" cy="-90" r="12" fill="#cf8558"/><path d="M-10-89C-12-108 14-108 15-94C8-99-2-98-10-89Z" fill="#23130d"/></g></g>`;
+    return `<g transform="translate(${x} ${y}) scale(${s})" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M0-46L${a * .7}-24L${a - 12}${a > 0 ? -3 : -14}M0-46L${-a * .7 + 4}-24L${-a - 12}${a > 0 ? -14 : -3}" stroke="#cf8558" stroke-width="10"/><g transform="rotate(${lean} 0 -46)"><path d="M0-46V-70" stroke="#fff" stroke-width="20"/><path d="M0-70L${-a * .6}-56L${-a * .6 + 14}-52" stroke="#cf8558" stroke-width="8"/><path class="pony" d="M-6-99C-22-104-30-88-24-73C-20-82-14-86-7-88Z" fill="#23130d"/><circle cx="3" cy="-90" r="12" fill="#cf8558"/><path d="M-10-89C-12-108 14-108 15-94C8-99-2-98-10-89Z" fill="#23130d"/></g></g>`;
   };
   // 週跑量：一格 3 公里，最後一格可以不滿
   const blocks = (x, y, s, v) => Array.from({ length: Math.ceil(v / 3 - .01) }, (_, i) => `<rect x="${(x + i * (s + 2)).toFixed(1)}" y="${y - s}" width="${(s * Math.min(1, v / 3 - i)).toFixed(1)}" height="${s}" rx="2" fill="#43247f"/>`).join('');

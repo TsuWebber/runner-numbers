@@ -17,7 +17,7 @@ window.Scene = (() => {
       <path id="legF" stroke="#cf8558" stroke-width="15"/><path id="shoeF" stroke="#fff" stroke-width="11"/>
       <path id="shorts" stroke="#0b1b1c" stroke-width="24"/><path id="torso" stroke="#fff" stroke-width="30"/><path id="sleeve" stroke="#dfeaea" stroke-width="15"/>
       <path id="armF" stroke="#cf8558" stroke-width="10"/>
-      <g id="head"><path d="M0 6V-8" stroke="#cf8558" stroke-width="12"/><circle cx="4" cy="-24" r="18" fill="#cf8558" stroke="none"/><circle id="flush" cx="11" cy="-19" r="8" fill="#e8304f" stroke="none"/>
+      <g id="head"><path id="pony" class="pony" d="M-10-38C-32-48-46-26-38-2C-33-14-24-20-11-24Z" fill="#23130d" stroke="none"/><path d="M0 6V-8" stroke="#cf8558" stroke-width="12"/><circle cx="4" cy="-24" r="18" fill="#cf8558" stroke="none"/><circle id="flush" cx="11" cy="-19" r="8" fill="#e8304f" stroke="none"/>
         <path d="M-15-22C-20-46 10-54 20-36C10-36 4-33-2-28C-4-20-8-16-13-15Z" fill="#23130d" stroke="none"/><circle cx="14" cy="-26" r="2.4" fill="#23130d" stroke="none"/><ellipse id="mouth" cx="17" cy="-14" rx="3" ry="1" fill="#4a1512" stroke="none"/></g>
       <g id="sweat" fill="#fff" stroke="none"><path d="M0 0c4 6 5 8 5 11a5 5 0 0 1-10 0c0-3 1-5 5-11z"/><path d="M-15 17c3 5 4 6 4 8a4 4 0 0 1-8 0c0-2 1-3 4-8z"/></g>
     </g>`;
@@ -67,6 +67,7 @@ window.Scene = (() => {
     $('armF').setAttribute('d', line(af)); $('armB').setAttribute('d', line(ab));
     $('sleeve').setAttribute('d', line([af[0], [(af[0][0] * .45 + af[1][0] * .55), (af[0][1] * .45 + af[1][1] * .55)]]));
     $('head').setAttribute('transform', `translate(${sh[0]} ${sh[1] - 8})`);
+    $('pony').setAttribute('transform', `rotate(${moving ? 14 + 10 * Math.sin(2 * p - 1) : -28} -11 -32)`);
     $('flush').setAttribute('opacity', Math.max(0, Math.min(.75, (effort - .7) * 3)));
     const pant = still ? .5 : .5 + .5 * Math.sin(performance.now() / (420 - 280 * Math.min(1, Math.max(0, effort - .5) * 2)));
     $('mouth').setAttribute('ry', 1 + Math.max(0, effort - .65) * 14 * pant);
@@ -76,7 +77,8 @@ window.Scene = (() => {
     $('far').setAttribute('transform', `translate(${-(dist * .08) % 700} ${g - 12})`);
     $('mid').setAttribute('transform', `translate(${-(dist * .45) % 700} ${g - 10})`);
     $('dash').setAttribute('transform', `translate(${-dist % 160} ${H - 20})`);
-    return { x: rx, y: g + (hip + sh[1] - 40) * s, s, thigh: g + (hip + 26) * s, p };
+    // back：頭到後面泡泡的距離，有馬尾要多讓一點
+    return { back: document.documentElement.classList.contains('her') ? 52 : 34, x: rx, y: g + (hip + sh[1] - 40) * s, s, thigh: g + (hip + 26) * s, p };
   };
   return { size, draw };
 })();

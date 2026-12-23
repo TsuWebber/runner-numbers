@@ -16,7 +16,7 @@
     if ($('hud').dataset.h !== h) { $('hud').dataset.h = h; $('hud').innerHTML = h; }
   };
   const tip = () => {
-    if (!touched) return '小安現在每分鐘 152 步。速度固定在每公里 8 分鐘，往「多」拖拉，小安會立刻用新的步頻跑。';
+    if (!touched) return `${C.name}現在每分鐘 152 步。速度固定在每公里 8 分鐘，往「多」拖拉，${C.name}會立刻用新的步頻跑。`;
     if (cad < BASE) return '踩得更少，步子跨得更大，彈得更高，腿只會更沉。往另一邊調。';
     if (cad < LO) return `有變輕一點。腳印變密、彈跳變小。再多幾步，加到 5%（${LO} 步）左右。`;
     if (cad <= HI) return `腳步輕了。只多了 ${Math.round((cad / BASE - 1) * 100)}%，彈跳就明顯變小，速度一點也沒少。繼續往下捲，算出你自己的步頻。`;
@@ -60,7 +60,7 @@
       const head = S.draw(dt, 2.08, show > 170 ? .8 : .74, still.matches, { rate: show / 60 * Math.PI * (k === 0 || k === 5 ? 1 : SLOW), step, A: step / (97 * Math.PI) * 57.3 * 1.15, lift });
       if (head) { prints(head, g, k); trace(head, g, lift, k); }
       hud(g, k === 5 ? 4 : k, k === 5 && touched);
-      if (k === 5) { set($('tip'), tip()); set($('labT'), touched && cad >= LO && cad <= HI ? '小安的腳步輕了' : '幫小安調腳步'); }
+      if (k === 5) { set($('tip'), tip()); set($('labT'), touched && cad >= LO && cad <= HI ? `${C.name}的腳步輕了` : `幫${C.name}調腳步`); }
     }
     requestAnimationFrame(frame);
   };
@@ -74,7 +74,7 @@
   requestAnimationFrame(frame);
 
   // 規律：同樣五公尺，不同步頻的腳印與彈跳
-  $('rows').innerHTML = [[140, '跨得大，彈得高'], [152, '小安累的時候'], [163, '多 7%，輕快又不喘'], [185, '腳太忙，容易喘']].map(([c, t]) => {
+  $('rows').innerHTML = [[140, '跨得大，彈得高'], [152, `${C.name}累的時候`], [163, '多 7%，輕快又不喘'], [185, '腳太忙，容易喘']].map(([c, t]) => {
     const g = G.at(c, PACE), st = g.step * 2, h = g.vo * 5.2; let d = 'M0 72', f = '';
     for (let x = 0; x < 1000; x += st) { d += `Q${x + st / 2} ${72 - h * 2} ${x + st} 72`; f += `<ellipse cx="${x}" cy="77" rx="13" ry="5" fill="#0b1b1c"/>`; }
     return `<div class="gait ${c === 163 ? 'best' : ''}"><div><b>${c}</b><small>步/分</small></div><svg viewBox="0 0 1000 84" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="#0c8f82" stroke-width="4" vector-effect="non-scaling-stroke"/>${f}</svg><p><strong>${t}</strong>步幅 ${g.step.toFixed(0)}、彈 ${g.vo.toFixed(1)} 公分<br>觸地 ${g.gct.toFixed(2)} 秒</p></div>`;

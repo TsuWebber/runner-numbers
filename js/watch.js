@@ -51,7 +51,7 @@
     let s = '';
     if (k === 0 || k === LAB) {
       const R = Math.min(w / 2 / 1.12, hh / 2 / 1.04, 250), cx = x + w / 2, cy = y + hh / 2; box.h = hh;
-      s = `<path d="M${x} ${cy - R * .62}H${x + w}V${cy + R * .62}H${x}Z" fill="#cf8558"/>` + watch(cx, cy, R, k ? face(PAGES[page][0], PAGES[page][1], true) : tx(0, 14, 58, '07:00') + tx(0, 42, 17, '早安，小安', '#b7c9ca') + tx(0, -44, 17, '12 個數字', '#a5e08c'), k === LAB);
+      s = `<path d="M${x} ${cy - R * .62}H${x + w}V${cy + R * .62}H${x}Z" fill="#cf8558"/>` + watch(cx, cy, R, k ? face(PAGES[page][0], PAGES[page][1], true) : tx(0, 14, 58, '07:00') + tx(0, 42, 17, `早安，${C.name}`, '#b7c9ca') + tx(0, -44, 17, '12 個數字', '#a5e08c'), k === LAB);
     } else {
       const m = MIX[k], c = m.pills.length, g = 8;
       // 寬的時候放左邊，窄的時候放上面，都是一排一個；接線跟著捲動長出來
@@ -139,7 +139,7 @@
   const sheet = () => {
     const m = C.me, b = C.bpm, w = Array.isArray(m.weeks) && m.weeks.some(Boolean) ? m.weeks : null, no = (n, t) => ['還沒填', `到${see(n)}填${t}`];
     const got = ['rest', 'bed', 'weeks', 'days'].filter(C.has).length; $('from').textContent = got ? '前面填過的數字都帶過來了，還沒填的可以點回去補。' : '前面的段落還沒填過數字。先填年齡，其他的可以點回去補。';
-    $('sheet').innerHTML = [['最大心率', b(1), m.max ? '下，你填的數字' : C.has('age') ? '下，用年齡估的' : '下，這是小安的'], ['輕鬆跑（區間 2）', `${b(.6)}–${b(.7)}`, '下，大部分時間跑這裡'], ['強度課（區間 4）', ...(C.has('base') && !m.base ? ['先不排', '能連續慢跑 30 分鐘後再加'] : [`${b(.8)}–${b(.9)}`, C.has('base') ? '下，一週一次就夠' : '下，一週一次。還不能連跑 30 分鐘就先不排'])],
+    $('sheet').innerHTML = [['最大心率', b(1), m.max ? '下，你填的數字' : C.has('age') ? '下，用年齡估的' : `下，這是${C.name}的`], ['輕鬆跑（區間 2）', `${b(.6)}–${b(.7)}`, '下，大部分時間跑這裡'], ['強度課（區間 4）', ...(C.has('base') && !m.base ? ['先不排', '能連續慢跑 30 分鐘後再加'] : [`${b(.8)}–${b(.9)}`, C.has('base') ? '下，一週一次就夠' : '下，一週一次。還不能連跑 30 分鐘就先不排'])],
       ['平常靜止心率', ...(m.rest ? [m.rest, `下，早上高於 ${m.rest + 5} 要留意`] : no(7, '靜止心率'))], ['平常上床', ...(m.bed ? [m.bed, '在手錶上設成睡眠時間'] : no(6, '作息'))], ['平常起床', ...(m.wake ? [m.wake, '早晨報告會在這時候出現'] : no(6, '作息'))], ['這週跑量', ...(w ? [`${w[3]} 公里`, '下週怎麼加，看第 8 段'] : no(8, '跑量'))], ['每週幾天', ...(m.days ? [`${m.days} 天`, '大部分都跑輕鬆的'] : no(3, '跑步天數'))]
     ].map(([t, v, d]) => `<div><small>${t}</small><b>${v}</b><small>${d}</small></div>`).join('');
   };

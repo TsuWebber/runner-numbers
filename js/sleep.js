@@ -19,7 +19,7 @@
     const r = N.sleep(WAKE - bedAt, habit), at = N.clock(bedAt), slept = N.hm(r.total), rem = pct(r, 'rem'), deep = pct(r, 'deep'), ok = r.total >= 420 && !habit.drink;
     set($('toL'), `上床時間：${at}`); $('to').setAttribute('aria-valuetext', at);
     set($('labT'), ok ? '身體和大腦都顧到了' : '把缺的睡眠補回來');
-    set($('tip'), !touched ? '小安練到很晚，又喝了一杯，12 點半才睡。虛線是睡飽的一晚：深睡還在，做夢幾乎不見了。'
+    set($('tip'), !touched ? `${C.name}練到很晚，又喝了一杯，12 點半才睡。虛線是睡飽的一晚：深睡還在，做夢幾乎不見了。`
       : habit.drink ? `酒把前半夜的做夢壓掉，後半夜又一直醒。做夢只剩 ${rem}%，大腦沒整理完。`
       : ok ? (habit.late ? `睡了 ${slept}，夠了。但剛練完睡不著，得更早上床來補。強度課往前排比較輕鬆。` : `睡了 ${slept}，前面的深睡、後面的做夢都有了。繼續往下捲。`)
       : habit.late ? `剛練完太興奮，躺 50 分鐘才睡著。整晚往後擠，最後面的做夢只剩 ${rem}%。`
@@ -33,7 +33,7 @@
     return `<rect x="${x0 - t * 1.2}" y="${y - t * .3}" width="${t * 1.15}" height="${t * .3}" rx="${t * .14}" fill="#dfe6f5"/>`
       + ln(x0 + L * .45, foot - t * .16, '#cf8558', t * .26) + `<path d="M${foot - t * .13} ${y - t * .16}V${y - t * .62}" stroke="#cf8558" stroke-width="${t * .24}" stroke-linecap="round"/>`
       + ln(x0 + L * .34, x0 + L * .5, '#0b1b1c', t * .4) + ln(x0 + t * .12, x0 + L * .36, '#fff', t * .48) + `<path d="M${x0 + t * .2} ${mid}H${x0 + L * .32}" stroke="#cf8558" stroke-width="${t * .15}" stroke-linecap="round"/>`
-      + `<g transform="translate(${x0 - t * .06} ${mid - 2}) rotate(-90) scale(${t / 66})"><path d="M0 14V-8" stroke="#cf8558" stroke-width="12" stroke-linecap="round"/><circle cx="4" cy="-24" r="18" fill="#cf8558"/><path d="M-15-22C-20-46 10-54 20-36C10-36 4-33-2-28C-4-20-8-16-13-15Z" fill="#23130d"/>${eye}<path d="M19-16V-12" stroke="#4a1512" stroke-width="2.4" stroke-linecap="round"/></g>`;
+      + `<g transform="translate(${x0 - t * .06} ${mid - 2}) rotate(-90) scale(${t / 66})"><path class="pony" d="M-12-34C-24-46-22-60-12-72C-4-64-2-54 2-44Z" fill="#23130d"/><path d="M0 14V-8" stroke="#cf8558" stroke-width="12" stroke-linecap="round"/><circle cx="4" cy="-24" r="18" fill="#cf8558"/><path d="M-15-22C-20-46 10-54 20-36C10-36 4-33-2-28C-4-20-8-16-13-15Z" fill="#23130d"/>${eye}<path d="M19-16V-12" stroke="#4a1512" stroke-width="2.4" stroke-linecap="round"/></g>`;
   };
   // 被子上方的狀態：淺睡聽得到聲音、深睡在修腿、做夢有夢境。h 是上方可用高度
   const doing = (x0, foot, y, t, type, h) => {
@@ -41,7 +41,7 @@
     if (type === 'light') return `<g class="ring" fill="none" stroke="#ffd75e" stroke-width="3" stroke-linecap="round"><path d="M${hx - t * .5} ${top - b * .1}q${t * .5} ${-t * .3} ${t} 0"/><path d="M${hx - t * .36} ${top - b * .3}q${t * .36} ${-t * .22} ${t * .72} 0"/></g>`
       + bubble(x0 + t * .35, top - b * .42, '嗯？誰在關門', b);
     if (type === 'deep') { const a = x0 + (foot - x0) * .5, w = foot - a; return [0, 1, 2, 3, 4].map(i => { const x = a + w * (i + .5) / 5, yy = top - 6 - b * (i % 2 ? .34 : .12), q = Math.max(5, t * .11); return `<path class="fix" style="animation-delay:${-i * .5}s" d="M${x - q} ${yy}h${2 * q}M${x} ${yy - q}v${2 * q}" stroke="#ffd75e" stroke-width="${q * .7}" stroke-linecap="round"/>`; }).join('') + bubble(x0 - t * .9, top - b * .5, '呼…（叫不醒）', b); }
-    if (type === 'rem') { const cx = x0 + t * 1.55, cy = top - b * .52, R = b * .5, s = R / 46; return `<g fill="#fff"><circle cx="${hx + t * .25}" cy="${top - b * .02}" r="${t * .07}"/><circle cx="${hx + t * .6}" cy="${top - b * .16}" r="${t * .11}"/><ellipse cx="${cx}" cy="${cy}" rx="${R * 1.7}" ry="${R * .92}"/></g><g class="dream" stroke-linecap="round" fill="none" transform="translate(${cx} ${cy}) scale(${s})"><path d="M-62 32H62" stroke="#ffa9c6" stroke-width="5"/><path d="M0 4L16 12L10 28M0 4L-10 18L-26 16" stroke="#cf8558" stroke-width="8"/><path d="M4-18L0 4" stroke="#17204a" stroke-width="14"/><path d="M4-14L16-4L24-12M4-14L-10-8L-14 2" stroke="#cf8558" stroke-width="6"/><circle cx="9" cy="-31" r="9" fill="#cf8558"/><path d="M1-34a9 9 0 0 1 15-4" stroke="#23130d" stroke-width="5"/></g>`; }
+    if (type === 'rem') { const cx = x0 + t * 1.55, cy = top - b * .52, R = b * .5, s = R / 46; return `<g fill="#fff"><circle cx="${hx + t * .25}" cy="${top - b * .02}" r="${t * .07}"/><circle cx="${hx + t * .6}" cy="${top - b * .16}" r="${t * .11}"/><ellipse cx="${cx}" cy="${cy}" rx="${R * 1.7}" ry="${R * .92}"/></g><g class="dream" stroke-linecap="round" fill="none" transform="translate(${cx} ${cy}) scale(${s})"><path d="M-62 32H62" stroke="#ffa9c6" stroke-width="5"/><path d="M0 4L16 12L10 28M0 4L-10 18L-26 16" stroke="#cf8558" stroke-width="8"/><path d="M4-18L0 4" stroke="#17204a" stroke-width="14"/><path d="M4-14L16-4L24-12M4-14L-10-8L-14 2" stroke="#cf8558" stroke-width="6"/><path class="pony" d="M1-34C-9-39-14-30-12-21" stroke="#23130d" stroke-width="5"/><circle cx="9" cy="-31" r="9" fill="#cf8558"/><path d="M1-34a9 9 0 0 1 15-4" stroke="#23130d" stroke-width="5"/></g>`; }
     return '';
   };
   const bubble = (x, y, t, b) => { const f = Math.max(14, Math.min(18, b * .24)), w = [...t].length * f + 24; return `<rect x="${x}" y="${y - f * .95}" width="${w}" height="${f * 1.9}" rx="${f * .95}" fill="#fff"/><text x="${x + w / 2}" y="${y + f * .36}" font-size="${f}" text-anchor="middle" fill="#0b1b1c">${t}</text>`; };

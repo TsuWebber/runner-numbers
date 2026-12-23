@@ -28,9 +28,9 @@
   };
   const T = (x, y, t, o = '') => `<text x="${x}" y="${y}" font-size="${u}" fill="#0b1b1c" ${o}>${t}</text>`;
   // 小安上半身，胸口有心臟；cx 中心、y 底部、h 高度
-  const bust = (cx, y, h, sad) => { const s = h / 150; return `<g transform="translate(${cx} ${y}) scale(${s})"><g id="chest"><path d="M-62 0V-34Q-60-66-24-70H24Q60-66 62-34V0Z" fill="#fff"/><path d="M-11-86V-66Q0-56 11-66V-86Z" fill="#a9653f"/></g><circle cx="0" cy="-108" r="27" fill="#cf8558"/><path d="M-29-106C-34-148 34-148 29-106C22-124-14-128-29-106Z" fill="#23130d"/><path d="M-14-106h9M5-106h9" stroke="#23130d" stroke-width="3" stroke-linecap="round"/><path d="M-6-${sad ? 91 : 93}q6 ${sad ? -5 : 5} 12 0" stroke="#4a1512" stroke-width="3" fill="none" stroke-linecap="round"/><g transform="translate(14 -34)"><path id="heart" d="M0 14C-26-4-14-22 0-10C14-22 26-4 0 14Z" fill="#b3123f"/></g></g>`; };
+  const bust = (cx, y, h, sad) => { const s = h / 150; return `<g transform="translate(${cx} ${y}) scale(${s})"><g id="chest"><path d="M-62 0V-34Q-60-66-24-70H24Q60-66 62-34V0Z" fill="#fff"/><path d="M-11-86V-66Q0-56 11-66V-86Z" fill="#a9653f"/></g><path class="pony" d="M14-130C50-146 62-104 44-70C42-90 34-104 16-112Z" fill="#23130d"/><circle cx="0" cy="-108" r="27" fill="#cf8558"/><path d="M-29-106C-34-148 34-148 29-106C22-124-14-128-29-106Z" fill="#23130d"/><path d="M-14-106h9M5-106h9" stroke="#23130d" stroke-width="3" stroke-linecap="round"/><path d="M-6-${sad ? 91 : 93}q6 ${sad ? -5 : 5} 12 0" stroke="#4a1512" stroke-width="3" fill="none" stroke-linecap="round"/><g transform="translate(14 -34)"><path id="heart" d="M0 14C-26-4-14-22 0-10C14-22 26-4 0 14Z" fill="#b3123f"/></g></g>`; };
   // 平常範圍對照：同一個 34，落在兩個人的不同位置
-  const scales = (x, w, y0, gap) => [['小安', LOW, HIGH, '偏低'], ['朋友', 26, 42, '正常']].map(([name, a, b, word], i) => {
+  const scales = (x, w, y0, gap) => [[C.name, LOW, HIGH, '偏低'], ['朋友', 26, 42, '正常']].map(([name, a, b, word], i) => {
     const y = y0 + i * gap, px = v => x + (v - 10) / 80 * w, h = Math.min(30, gap * .32);
     return T(x, y - h - 9, `${name}的平常 ${a} 到 ${b}`) + `<rect x="${x}" y="${y - h}" width="${w}" height="${h}" rx="${h / 2}" fill="#fff" opacity=".6"/><rect x="${px(a)}" y="${y - h}" width="${px(b) - px(a)}" height="${h}" rx="${h / 2}" fill="#0b1b1c"/><circle cx="${px(34)}" cy="${y - h / 2}" r="${h * .62}" fill="#b3123f" stroke="#fff" stroke-width="3"/>` + T(px(34), y + u + 6, `34 ${word}`, 'text-anchor="middle"');
   }).join('');
@@ -85,7 +85,7 @@
   const ask = () => {
     const c = CASES[n], want = B.judge(signs(c)).act;
     set($('labT'), pick ? (pick === want ? '判斷得好' : `建議${ACT[want]}`) : `第 ${n + 1} 個早上：${c.t}`);
-    set($('tip'), pick ? c.say : `小安${c.feel}，今天排了強度課。比一比上下兩排，再看右上的數字，你會叫小安怎麼做？`.replace('右上', wide ? '右上' : '最上面'));
+    set($('tip'), pick ? c.say : `${C.name}${c.feel}，今天排了強度課。比一比上下兩排，再看右上的數字，你會叫${C.name}怎麼做？`.replace('右上', wide ? '右上' : '最上面'));
     $('acts').hidden = !!pick; $('more').hidden = !pick; set($('more'), n === CASES.length - 1 ? '再看一次' : `下一個早上（${n + 2}/${CASES.length}）`);
     fit(); // 標題可能換行，重新讓位
   };

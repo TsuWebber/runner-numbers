@@ -26,6 +26,7 @@
 
 共用檔案：
 - `js/common.js`：讀者的數字（localStorage 的 `runner-me`）和故事地圖 `CHAPTERS`。新段落要在這裡加上網址。
+- 主角：小安（女生，預設）或小帥（男生），存在 `runner-me` 的 `who`（`f`/`m`）。第一次進首頁用 `#who` 視窗問，`#bar` 可以換，換人會重新載入。只換名字和樣子，不影響算法。HTML 一律寫「小安」，`common.js` 會自動換；**JS 裡的文字要用 `C.name`**。畫主角時要加上 `class="pony"` 的馬尾；文案不要用「他」「她」。
 - `js/runner.js`：小安跑步的樣子，`Scene.size()`、`Scene.draw()`。
 - `css/style.css`：共用版面、字級、按鈕、滑桿、`#rule`、`#quiz`、`#chap`。
 

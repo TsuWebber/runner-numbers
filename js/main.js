@@ -20,12 +20,12 @@
   };
   const tip = () => {
     const goal = M.steadyHr(lab.pace), top = M.runner.max * .7, low = M.runner.max * .6, z = M.zone(goal);
-    if (lab.done) return `做到了。你把配速放到每公里 ${M.mmss(lab.won)}，小安又能好好講話。繼續往下捲，看看為什麼差這麼多。`;
-    if (!lab.touched) return '小安快撐不住了。拉動配速，讓心率降到區間 2，並維持一分鐘。';
+    if (lab.done) return `做到了。你把配速放到每公里 ${M.mmss(lab.won)}，${Common.name}又能好好講話。繼續往下捲，看看為什麼差這麼多。`;
+    if (!lab.touched) return `${Common.name}快撐不住了。拉動配速，讓心率降到區間 2，並維持一分鐘。`;
     if (goal >= top) return `再慢一點。照這個配速跑下去，心率會停在 ${Math.round(goal)} 左右，屬於區間 ${z.n}。`;
     if (goal < low) return '太慢了，心率會掉出區間 2。可以稍微快一點。';
     if (lab.hr >= top) return '這個速度可以。腿已經慢下來，心率還在慢慢往下降，等它一下。';
-    return '進到區間 2 了，維持住。小安又能講完整句話。';
+    return `進到區間 2 了，維持住。${Common.name}又能講完整句話。`;
   };
 
   const setPace = v => { lab.pace = Math.min(630, Math.max(270, v)); lab.touched = true; $('ctl').value = -lab.pace; aria(); };
@@ -63,7 +63,7 @@
         const inside = M.zone(lab.hr).n === 2 && lab.touched;
         if (!lab.done) { lab.hold = inside ? lab.hold + d : 0; if (lab.hold >= GOAL) { lab.done = true; lab.won = lab.pace; } }
         const msg = tip(); if ($('tip').textContent !== msg) $('tip').textContent = msg;
-        const title = lab.done ? '小安回來了' : '換你帶小安跑'; if ($('labT').textContent !== title) $('labT').textContent = title;
+        const title = lab.done ? `${Common.name}回來了` : `換你帶${Common.name}跑`; if ($('labT').textContent !== title) $('labT').textContent = title;
         $('hold').firstChild.style.width = Math.min(100, lab.hold / GOAL * 100) + '%';
         $('hold').lastChild.textContent = lab.done ? '已維持一分鐘' : `區間 2 維持 ${Math.floor(lab.hold)} / ${GOAL} 秒`;
       }
@@ -73,7 +73,7 @@
       $('pace').textContent = run ? M.mmss(pace) : '—'; $('hr').textContent = Math.round(hr);
       const calm = hr < M.runner.max * .5; $('zoneN').textContent = calm ? '還沒進區間' : '區間 ' + z.n; $('zoneT').textContent = calm ? '放鬆' : z.name; $('pct').textContent = `最大心率的 ${Math.round(hr / M.runner.max * 100)}%`;
       const say = run ? speech(hr) : ''; if ($('say').textContent !== say) $('say').textContent = say;
-      if (head) { $('say').style.left = head.x - 34 * head.s + 'px'; $('say').style.top = head.y + 'px'; }
+      if (head) { $('say').style.left = head.x - head.back * head.s + 'px'; $('say').style.top = head.y + 'px'; }
       const m = [Math.round(t * 2), pace, cw, ch, run].join(); if (m !== mark) { mark = m; chart(lab ? lab.log : story.map((v, j) => [j, v, START]), run ? t : 0, pace); }
     }
     requestAnimationFrame(frame);
@@ -94,7 +94,7 @@
   const { bpm } = Common;
   const OPTS = ['現在很輕鬆，可以再加快', '先維持這個速度，再過兩分鐘看心率', '心率太低，應該是手錶不準'];
   const reply = () => [
-    `先別急。小安就是這樣開始喘的：一分鐘時心率還沒追上，你看到的 ${bpm(.65)} 會繼續往上爬。`,
+    `先別急。${Common.name}就是這樣開始喘的：一分鐘時心率還沒追上，你看到的 ${bpm(.65)} 會繼續往上爬。`,
     `對，等心率跟上再決定。三分鐘後還在 ${bpm(.7)} 以下，就是真的輕鬆；超過了就放慢。`,
     `不一定。剛起跑時心率偏低很正常，因為它還在追。跑了幾分鐘仍停在 ${bpm(.5)} 以下，再檢查手錶有沒有戴緊。`][pick] || '';
   const mine = () => {

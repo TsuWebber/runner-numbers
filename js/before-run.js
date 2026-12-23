@@ -41,7 +41,7 @@
     let s = '';
     for (let i = 0; i < Math.ceil(W / 90); i++) { const h = (wide ? 90 : 50) + (i * 47 % 5) * (wide ? 26 : 13); s += `<rect x="${i * 90}" y="${base - h}" width="86" height="${h}" fill="#1f4569"/>`; }
     const gap = wide ? 64 : 22, L = wide ? W * .43 : 20, one = wide ? Math.min(350, W * .27) : W - 146, two = wide ? Math.min(310, W * .235) : (W - 40 - gap) / 2, w = one + (two - one) * duo;
-    if (grow > .01) s += tower(L, w, max, hr, duo > .5 ? `小安 35 歲：${max}` : `${mine ? '你的' : '小安的'}最大心率 ${Math.round(max)}`, grow, k, base, ghosts);
+    if (grow > .01) s += tower(L, w, max, hr, duo > .5 ? `${C.name} 35 歲：${max}` : `${mine ? '你的' : `${C.name}的`}最大心率 ${Math.round(max)}`, grow, k, base, ghosts);
     if (duo > .02) {
       const x2 = L + two + gap; s += `<g opacity="${duo}">` + tower(x2, two, FRIEND.max, FRIEND.hr, `阿哲 22 歲：${FRIEND.max}`, 1, k, base) + `<path d="M${L + two - (wide ? 7 : 0)} ${base - (FRIEND.hr - 50) * k}H${x2 + 6}" stroke="#fff" stroke-width="2.5" stroke-dasharray="7 6"/></g>`;
     }
@@ -74,7 +74,7 @@
       if (Math.abs(wantMax - max) < .3) max = wantMax; if (Math.abs(wantHr - hr) < .3) hr = wantHr; if (Math.abs((k === 3 ? 1 : 0) - duo) < .01) duo = k === 3 ? 1 : 0;
       const e = hr / max, fl = floorOf(Math.round(hr), max), head = S.draw(dt, e < .5 ? 0 : 1.7 + (e - .5) * 5.5, e, still.matches);
       const say = k === 0 ? '阿哲：我都用 150 跑，你也試試！' : wide && k !== 3 && k > 1 ? FEEL[Math.min(5, fl)] : ''; set($('say'), say);
-      if (head) { $('say').style.left = head.x - 34 * head.s + 'px'; $('say').style.top = head.y + 'px'; }
+      if (head) { $('say').style.left = head.x - head.back * head.s + 'px'; $('say').style.top = head.y + 'px'; }
       const m = [grow.toFixed(3), max.toFixed(1), hr.toFixed(1), duo.toFixed(2), k, W, H].join(); if (m !== mark) { mark = m; draw(grow, max, hr, k, mine, k === 4 ? [[161, '練習前'], [147, '練習後']] : null); }
     }
     requestAnimationFrame(frame);

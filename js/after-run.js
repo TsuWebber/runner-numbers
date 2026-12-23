@@ -21,7 +21,7 @@
   const often = () => gap === 1 ? '每天都跑' : `每 ${gap} 天跑一次`;
   const tip = () => {
     const load = rpe * min, d = R.days(load), s = state();
-    if (!touched) return '小安想天天這樣跑。看地形，兩週下來只會越陷越深。改一改間隔、強度或時間。';
+    if (!touched) return `${C.name}想天天這樣跑。看地形，兩週下來只會越陷越深。改一改間隔、強度或時間。`;
     if (s === 'soon') return `負荷 ${load}，大約要 ${whole(d)} 天才補得回來。${often()}，每次都從洞裡出發，越跑越弱。`;
     if (s === 'late') return `${often()}，身體早就恢復了，多補的那一點也快退光。每次幾乎都從頭來，進步很慢。`;
     if (gap === 1) return '這麼輕的跑步，隔天再跑也撐得住，能力慢慢往上。不過一週還是留一兩天完全休息。';
@@ -30,7 +30,7 @@
   const drawGap = () => { $('gap').innerHTML = GAPS.map(g => `<button data-g="${g}" aria-pressed="${g === gap}">${g === 1 ? '每天' : g + ' 天'}</button>`).join(''); };
   const change = () => {
     labCurve = curve(rpe * min, gap, 14); set($('rpeL'), `累的程度：${rpe} 分`); set($('minL'), `時間：${min} 分鐘`);
-    set($('tip'), tip()); set($('labT'), touched && state() === 'ok' ? '這樣排，會變強' : '幫小安排下一次');
+    set($('tip'), tip()); set($('labT'), touched && state() === 'ok' ? '這樣排，會變強' : `幫${C.name}排下一次`);
   };
 
   const low = (f, end) => Math.min(H - 60, Math.max(H * f, end + 250 * size + 12));
@@ -67,7 +67,7 @@
       $('scene').style.transform = `translate(${x - rx}px,${y - ground}px)`;
       const say = [, '7 分累！', tired ? '腿好重…' : '', !tired && day > 2 ? '腿輕了，好想跑！' : '', day > 9 ? '好像又回到原點了' : ''][k] || (k === 0 ? '明天再來一次！' : ''); set($('say'), say);
       // 泡泡跟頭同高；左邊放不下就放右邊
-      if (head) { const el = $('say'), gapX = 34 * head.s, right = x - gapX - el.offsetWidth < (wide ? textRight + 12 : 16); el.classList.toggle('right', right); el.style.left = (right ? Math.min(x + gapX, W - 8 - el.offsetWidth) : x - gapX) + 'px'; el.style.top = head.y + y - ground + 'px'; }
+      if (head) { const el = $('say'), gapX = 34 * head.s, backX = head.back * head.s, right = x - backX - el.offsetWidth < (wide ? textRight + 12 : 16); el.classList.toggle('right', right); el.style.left = (right ? Math.min(x + gapX, W - 8 - el.offsetWidth) : x - backX) + 'px'; el.style.top = head.y + y - ground + 'px'; }
       const d = lab ? R.days(rpe * min) : 2, load = lab ? rpe * min : LOAD;
       hud(k === 0 ? [] : [['累的程度', lab ? rpe : 7, '滿分 10'], ['時間', lab ? min : 40, '分鐘'], ['訓練負荷', load, `${lab ? rpe : 7} × ${lab ? min : 40}`]].concat(k > 2 ? [['補回來', whole(d), d < 1 ? '天內' : '天左右']] : []));
       const m = [k, moving, W, H, gap].join(); if (moving || m !== mark) { mark = m; draw(k, geo, lab ? labCurve.runs : k > 0 ? [0] : [], span); }
