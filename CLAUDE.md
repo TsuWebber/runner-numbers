@@ -21,6 +21,7 @@
 | 5. 跑完 | `after-run.html`、`js/after-run.js` | `js/recovery.js` | 超補償變成走過的地形 |
 | 6. 睡一覺 | `sleep.html`、`js/sleep.js` | `js/night.js` | 捲動一整晚，床邊三列是三種睡眠 |
 | 7. 隔天早上 | `morning.html`、`js/morning.js` | `js/pulse.js` | 每次心跳的間隔是一根柱子 |
+| 8. 四週後 | `four-weeks.html`、`js/weeks.js` | `js/progress.js` | 四個星期的小安用同樣心率賽跑 |
 
 共用檔案：
 - `js/common.js`：讀者的數字（localStorage 的 `runner-me`）和故事地圖 `CHAPTERS`。新段落要在這裡加上網址。

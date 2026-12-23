@@ -1,0 +1,28 @@
+:root{--sky:#cdbcf5;--lane:#43247f;--go:#dcf763}
+#story{height:1100vh;height:1100svh}
+#stage{grid-template-rows:minmax(0,1fr)}
+#track,#mine2{font-family:"Barlow Semi Condensed","Noto Sans TC",sans-serif;font-weight:700}
+#track{position:absolute;inset:0;width:100%;height:100%}
+#hud:empty{display:none}#hud{gap:30px}#hud div{min-width:84px}
+#tip{min-height:5em}
+#cut{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+#cut::before{content:"＋ "}#cut[aria-pressed=true]{background:var(--ink);color:#fff}#cut[aria-pressed=true]::before{content:"✓ "}
+#plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 32px;margin-block:26px 56px}
+#plans svg{display:block;width:100%;height:150px}
+#plans strong{display:block;font-size:19px;line-height:1.35;margin-top:10px}
+#plans b{display:block;white-space:nowrap;font-size:clamp(24px,2.6vw,34px);line-height:1.2}
+#plans p{margin:0;line-height:1.5}
+#table{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-block:20px 16px}
+#table div{padding:20px 22px;border-radius:16px;background:var(--sky)}
+#table b{display:block;font-size:26px;line-height:1.2}#table span{font-weight:700}#table p{margin:8px 0 0}
+#rule{background:var(--lane)}
+#rule .aside{margin-top:26px;font-size:16px;color:#e6dcff}
+#quiz{background:var(--sky)}
+#me input{width:120px}
+#mine2{display:block;width:100%;height:220px;margin-top:24px}
+#two{margin-top:20px;font-weight:700}#two p{margin:0}
+#two b{display:block;font-size:clamp(48px,9vw,100px);line-height:1.1}
+#why{font-size:18px;font-weight:700}
+@media(max-width:999px){#hud{gap:6px}#hud b{font-size:28px}#hud span,#hud small{font-size:13px}#hud div{min-width:0}#tip{min-height:4.7em}#grow{height:40px}#cut{min-height:44px}}
+@media(max-width:760px){#plans{grid-template-columns:repeat(2,minmax(0,1fr))}#table{grid-template-columns:minmax(0,1fr)}#me input{width:104px}}
+@media(min-width:560px) and (max-width:999px){#tip{min-height:3.1em}#ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}}
