@@ -69,6 +69,7 @@ PM、設計、RD、QA 都是 AI 模擬的角色，不是真人。
 - [ ] 「差 10 下」「高 20 下」是自訂的保守門檻。查到的教練文章只說高 5 到 10 下可以考慮減量，也提醒不要只看一天就做大決定
 - [ ] 手錶設定步驟沒有在真的 165 上按過，中文選單名稱也沒確認
 - [ ] 名詞表的常見數字，使用者還沒試
+- [ ] 分享到 Threads／IG（2026-12-24 使用者要求），還沒在真的手機上試。Threads 依據[官方 Web Intents](https://developers.facebook.com/documentation/threads/threads-web-intents)；IG 官方只開放 App 傳圖（[Sharing to Stories](https://developers.facebook.com/documentation/instagram-platform/sharing-to-stories)），網頁只能走分享選單
 - [ ] 總整理：手機存一張速查圖、電腦下載兩頁 PDF（2026-12-24 使用者要求，取代 8 張圖），還沒在真的手機上按過。PDF 每頁是一張圖，文字不能選取
 
 ## 已經決定不做的

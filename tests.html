@@ -10,10 +10,10 @@
 <h1 id="sum">檢查中…</h1>
 <p>測試會暫時換掉這個瀏覽器裡的數字，跑完會還原。測試中請先不要操作其他段落的分頁。</p>
 <ol id="log"></ol>
-<script src="js/model.js?v=3"></script>
-<script src="js/pulse.js?v=3"></script>
-<script src="js/progress.js?v=3"></script>
-<script src="js/plan.js?v=3"></script>
+<script src="js/model.js?v=4"></script>
+<script src="js/pulse.js?v=4"></script>
+<script src="js/progress.js?v=4"></script>
+<script src="js/plan.js?v=4"></script>
 <script>
 (async () => {
   const KEY = 'runner-me', keep = localStorage.getItem(KEY), SEEN = 'runner-seen', keepSeen = localStorage.getItem(SEEN), log = document.getElementById('log'); let bad = 0, all = 0;
@@ -79,6 +79,9 @@
     ok('速查圖每個名詞都有一行', !miss.length, miss);
     n.contentDocument.querySelector('.png').click(); for (let i = 0; i < 40 && !n.contentDocument.querySelector('#pics img'); i++) await wait(150);
     const im = n.contentDocument.querySelector('#pics img'); await im?.decode().catch(() => {}); ok('手機：總整理是一張手機大小的 PNG', im?.src.startsWith('data:image/png') && im.naturalWidth === 1620 && im.naturalHeight === 3510, [im?.naturalWidth, im?.naturalHeight]);
+    const th = new URL(n.contentDocument.querySelector('.threads').href); ok('Threads 分享帶文字和網址', th.host === 'www.threads.com' && th.searchParams.get('text').length > 10 && th.searchParams.get('url') === 'https://tsuwebber.github.io/runner-numbers/', th.href);
+    n.contentDocument.querySelector('[data-close]').click(); n.contentDocument.querySelector('.ig').click(); for (let i = 0; i < 40 && !n.contentDocument.querySelector('#pics img[width="1080"]'); i++) await wait(150);
+    const st = n.contentDocument.querySelector('#pics img[width="1080"]'); ok('IG 分享是 1080×1920 的限時動態圖', st?.height !== undefined && st.getAttribute('height') === '1920', st?.getAttribute('height'));
     const pg = V.pages(), pdf = await V.toPdf(pg).text(); ok('電腦：總整理是兩頁的 PDF', pg.length === 2 && pdf.startsWith('%PDF') && pdf.endsWith('%%EOF'), pg.length); n.remove();
   } catch (e) { ok('檢查過程沒有中斷', false, String(e)); }
   finally { document.querySelectorAll('iframe').forEach(f => f.remove()); keep === null ? localStorage.removeItem(KEY) : localStorage.setItem(KEY, keep); keepSeen === null ? localStorage.removeItem(SEEN) : localStorage.setItem(SEEN, keepSeen); }

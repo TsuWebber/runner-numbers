@@ -99,25 +99,29 @@
   };
 
   // 先等這些字的字型下載好，不然圖上會變成別的字型；網路太慢就用裝置內建的
-  const fonts = () => {
-    const all = [...new Set(JSON.stringify([TERMS, BENCH, WHEN, SHORT]) + '跑者的數字總整理亮色是先記住常見用來抓感覺就好不及格線胸痛快昏倒或一直舒服停下看醫師什麼時候哪個')].join('');
+  const fonts = (more = '') => {
+    const all = [...new Set(JSON.stringify([TERMS, BENCH, WHEN, SHORT]) + '跑者的數字總整理亮色是先記住常見用來抓感覺就好不及格線胸痛快昏倒或一直舒服停下看醫師什麼時候哪個' + more)].join('');
     return Promise.race([Promise.all([...[400, 700, 900].map(w => document.fonts.load(`${w} 34px "Noto Sans TC"`, all)), document.fonts.load('700 34px "Barlow Semi Condensed"', all)]).catch(() => {}), new Promise(r => setTimeout(r, 5000))]);
   };
-  const show = () => {
-    const c = phone(), url = c.toDataURL('image/png'), files = [new File([bytes(url)], '跑者的數字.png', { type: 'image/png' })], d = document.createElement('dialog'); d.id = 'pics'; d.setAttribute('aria-labelledby', 'picsT');
-    d.innerHTML = `<header><h2 id="picsT" tabindex="-1" autofocus>按住圖片，就能複製或存到相簿</h2><div><button data-share hidden>分享或儲存</button><button data-close>關閉</button></div></header><img src="${url}" width="${c.width}" height="${c.height}" alt="跑者的數字速查圖：27 個名詞和常見數字">`;
-    const s = d.querySelector('[data-share]'); s.hidden = !navigator.canShare?.({ files }); s.onclick = () => navigator.share({ files }).catch(() => {}); // 使用者按取消也會進來，不用處理
-    d.querySelector('[data-close]').onclick = () => d.close(); d.onclose = () => d.remove(); document.body.append(d); d.showModal(); d.scrollTop = 0;
+  // 圖片視窗：按住圖片就能複製；裝置支援時多一顆分享，不支援就改成下載
+  const dialog = (c, { file, title, alt, share, copy, help }) => {
+    const url = c.toDataURL('image/png'), files = [new File([bytes(url)], file, { type: 'image/png' })], ok = matchMedia('(pointer:coarse)').matches && !!navigator.canShare?.({ files }), d = document.createElement('dialog'); d.id = 'pics'; d.setAttribute('aria-labelledby', 'picsT');
+    d.innerHTML = `<header><h2 id="picsT" tabindex="-1" autofocus>${title}</h2>${help ? `<p>${help(ok)}</p>` : ''}<div>${ok ? `<button data-share>${share}</button>` : `<a class="save" download="${file}" href="${url}">下載圖片</a>`}${copy ? '<button data-copy>複製網址</button>' : ''}<button data-close>關閉</button></div></header><img src="${url}" width="${c.width}" height="${c.height}" alt="${alt}">`;
+    const on = (k, f) => { const b = d.querySelector(`[data-${k}]`); if (b) b.onclick = () => f(b); };
+    on('share', () => navigator.share({ files, title: '' }).catch(() => {})); // 按取消也會進來，不用處理。title 留空，IG 才比較會出現限時動態
+    on('copy', b => navigator.clipboard.writeText(copy).then(() => { b.textContent = '已複製'; }, () => prompt('複製這個網址', copy)));
+    on('close', () => d.close()); d.onclose = () => d.remove(); document.body.append(d); d.showModal(); d.scrollTop = 0;
   };
+  const show = () => dialog(phone(), { file: '跑者的數字.png', title: '按住圖片，就能複製或存到相簿', alt: '跑者的數字速查圖：27 個名詞和常見數字', share: '分享或儲存' });
   const save = () => { const a = document.createElement('a'), u = URL.createObjectURL(toPdf(pages())); a.href = u; a.download = '跑者的數字.pdf'; a.click(); setTimeout(() => URL.revokeObjectURL(u), 60000); };
 
   let busy = false;
   const run = (work, wait) => async e => {
     if (busy) return; busy = true; const b = e.currentTarget, old = b.textContent; b.textContent = wait;
-    try { await fonts(); work(); } catch (err) { console.error(err); alert('沒有做成功。請重新整理再試一次，還是不行的話，換 Safari 或 Chrome 開。'); }
+    try { await fonts(); await work(); } catch (err) { console.error(err); alert('沒有做成功。請重新整理再試一次，還是不行的話，換 Safari 或 Chrome 開。'); }
     finally { b.textContent = old; busy = false; }
   };
   document.querySelectorAll('.png').forEach(b => { b.onclick = run(show, '正在做圖…'); });
   document.querySelectorAll('.pdf').forEach(b => { b.onclick = run(save, '正在做 PDF…'); });
-  window.Pics = { SHORT, fonts, phone, pages, toPdf }; // 給 tests.html 檢查用
+  window.Pics = { SHORT, fonts, phone, pages, toPdf, sheet, put, dialog, run }; // 給 share.js 和 tests.html 用
 })();
