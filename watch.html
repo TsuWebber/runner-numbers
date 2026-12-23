@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>戴上手錶｜跑者的數字</title>
+<meta name="description" content="打開 Forerunner 165，把手錶上的數字和分數對回前面學過的東西，再用五個情境驗收。">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/watch.css">
+</head>
+<body>
+<main>
+<section id="story" aria-label="戴上手錶">
+  <div id="stage">
+    <div id="view">
+      <svg id="watch" role="group" aria-label="模擬的 Forerunner 165"></svg>
+      <div id="words">
+        <div class="cap on">
+          <h1>戴上手錶</h1>
+          <p>小安買了 Forerunner 165。一打開滿滿都是數字，不過這些你幾乎都學過了。</p>
+          <button id="skip" class="ghost">略過故事，直接操作</button>
+        </div>
+        <div class="cap"><h2>跑步中：三個老朋友</h2><p>配速、心率、步頻，手錶直接量給你看。外圈的白點是心率區間，現在停在區間 4，正在跑強度課。</p></div>
+        <div class="cap"><h2>訓練效果：這趟練到什麼</h2><p>把心率、強度和時間合起來，給 0 到 5 分。有氧 3.6 代表有進步的效果，無氧 1.4 代表只有一點點。</p></div>
+        <div class="cap"><h2>恢復時間：多久後再練強度</h2><p>36 小時不是不能動，是建議隔這麼久再跑下一次強度課。睡眠和壓力都會讓它變短或變長。</p></div>
+        <div class="cap"><h2>睡眠分數：昨晚睡得如何</h2><p>睡多久、各階段夠不夠、夜裡穩不穩，合成滿分 100 的分數。80 分以上算良好。</p></div>
+        <div class="cap"><h2>HRV 狀態：跟自己比</h2><p>手錶不只看昨晚，而是拿七天的平均，跟你自己的平常比。落在範圍內，就顯示「平衡」。</p></div>
+        <div class="cap"><h2>Body Battery：還剩多少電</h2><p>像手機電量，5 到 100。睡覺和放鬆會充電，跑步和壓力會耗電。這是合進最多東西的分數。</p></div>
+        <div class="cap" id="lab">
+          <h2 id="labT"></h2>
+          <p id="tip" aria-live="polite"></p>
+          <div id="nav"><button id="up">▲ 上一頁</button><button id="down">▼ 下一頁</button><button id="more" hidden></button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="map">
+  <h2>四個分數，拆開來都是學過的</h2>
+  <p>分數越綜合，越適合快速看一眼。想知道為什麼，就回頭看裡面的數字。</p>
+  <div id="scores"></div>
+  <h3>想知道什麼，就看哪個數字</h3>
+  <div id="find"></div>
+  <p class="note">手錶畫面和數值都是示意，排列方式和真的手錶不同，中文名稱也可能不一樣，請對照英文。165 的手冊裡沒有「訓練準備度」和「訓練狀態」，在網路教學看到找不到是正常的，用<a href="morning.html">第 7 段</a>的三件事來判斷就好。</p>
+</section>
+
+<section id="rule">
+  <h2>分數幫你快速看，決定還是看身體</h2>
+  <div class="cols">
+    <p><strong>先問感覺，再看分數。</strong>腿很重、喉嚨痛，分數再高也不要硬練。</p>
+    <p><strong>先填對最大心率。</strong>區間、恢復時間和 VO2 Max 都靠它推估。一開始填錯，後面全部跟著偏。</p>
+    <p><strong>戴著睡，連續三週。</strong>HRV 狀態要累積三週的睡眠資料才會出現，剛買來看不到很正常。</p>
+  </div>
+  <p class="aside">分數都是從手腕的心跳和動作推估的，不是醫療檢查。身體持續不舒服，請看醫師。</p>
+</section>
+
+<section id="quiz">
+  <h2>你的手錶設定單</h2>
+  <p>前面填過的數字都帶過來了。照著設定，手錶的分數才是你的。</p>
+  <div id="me">
+    <div><label for="age">年齡</label><input id="age" type="number" inputmode="numeric" min="10" max="90" aria-describedby="err"></div>
+    <div><label for="max">最大心率</label><input id="max" type="number" inputmode="numeric" min="120" max="230" aria-describedby="err"></div>
+  </div>
+  <p id="err" role="status"></p>
+  <div id="sheet"></div>
+  <p class="how">最大心率可以空著，先用 220 減年齡估算。這只是起點，手錶之後也能自動偵測。</p>
+  <h3 id="examT"></h3>
+  <p id="ask"></p>
+  <div id="opts"></div>
+  <p id="ans" role="status"></p>
+  <button id="nextQ" hidden></button>
+</section>
+
+<section id="next">
+  <h2>換你去跑了</h2>
+  <p>忘記哪個數字，隨時回來看。</p>
+  <p><a class="go" href="index.html">回到第一段：出門前</a></p>
+  <ol id="chap"></ol>
+</section>
+</main>
+<script src="js/common.js"></script>
+<script src="js/watch.js"></script>
+</body>
+</html>
