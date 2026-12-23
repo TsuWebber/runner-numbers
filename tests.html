@@ -58,7 +58,7 @@
 
     // 小安是男生或女生
     localStorage.removeItem(KEY); let g = await open('index'); ok('第一次進首頁會先選人', !!g.contentDocument.querySelector('#who[open]'));
-    g.contentDocument.querySelector('#who [data-v="f"]')?.click(); await wait(50); ok('選小安：存起來、換樣子、視窗關掉', me().who === 'f' && g.contentDocument.documentElement.classList.contains('her') && !g.contentDocument.getElementById('who') && /小安/.test(g.contentDocument.getElementById('whoB').textContent), me()); g.remove();
+    g.contentDocument.querySelector('#who [data-v="f"]')?.click(); for (let i = 0; i < 40 && g.contentDocument.getElementById('who'); i++) await wait(50); ok('選小安：存起來、換樣子、視窗關掉', me().who === 'f' && g.contentDocument.documentElement.classList.contains('her') && !g.contentDocument.getElementById('who') && /小安/.test(g.contentDocument.getElementById('whoB').textContent), me()); g.remove();
     g = await open('index'); ok('選過就不再問', !g.contentDocument.getElementById('who')); g.remove();
     g = await open('sleep'); g.contentDocument.getElementById('whoB').click(); g.contentDocument.querySelector('#who [data-v="m"]')?.click(); await wait(900); ok('在別段也能換成小帥，沒有馬尾', me().who === 'm' && !g.contentDocument.documentElement.classList.contains('her'), me()); g.remove();
     for (const [i, p] of [...PAGES, 'notes'].entries()) { g = await open(p); g.contentDocument.getElementById('peek')?.click(); await wait(100); const d = g.contentDocument.body.cloneNode(true); d.querySelectorAll('script').forEach(x => x.remove()); ok(`選小帥：第 ${i + 1} 頁沒有留下小安`, !/小安/.test(d.innerHTML), d.innerHTML.match(/.{0,20}小安.{0,20}/)?.[0]); g.remove(); }
@@ -74,7 +74,9 @@
     const q = await open('sleep'); q.style.left = '0'; q.contentDocument.getElementById('note').scrollIntoView(); for (let i = 0; i < 20 && !localStorage.getItem(SEEN); i++) await wait(150); ok('看到筆記卡就會收好', localStorage.getItem(SEEN) === '[5]', localStorage.getItem(SEEN)); q.remove();
     localStorage.setItem(SEEN, '["x",99,0,0]'); n = await open('notes'); ok('壞掉的紀錄不影響筆記頁', n.contentDocument.querySelectorAll('details').length === 1); n.remove();
     localStorage.setItem(SEEN, '[0,1,2,3,4,5,6,7,8]'); localStorage.setItem(KEY, JSON.stringify({ age: 28, rest: 60, base: 0, days: 5, mins: 60, steps: 88 })); n = await open('notes'); const nt = n.contentDocument.body.textContent;
-    ok('收齊九張：總整理用讀者的數字', !n.contentDocument.getElementById('final').hidden && /115–134/.test(nt) && /到 65/.test(nt) && /先不排強度課/.test(nt) && n.contentDocument.querySelectorAll('#terms dt').length === 27 && [...n.contentDocument.querySelectorAll('#terms dl div')].every(x => x.children[2].textContent.trim()) && /一週 3 天、每次 30 分鐘/.test(nt) && !/NaN|undefined/.test(nt), nt.slice(0, 200)); n.remove();
+    ok('收齊九張：總整理用讀者的數字', !n.contentDocument.getElementById('final').hidden && /115–134/.test(nt) && /到 65/.test(nt) && /先不排強度課/.test(nt) && n.contentDocument.querySelectorAll('#terms dt').length === 27 && [...n.contentDocument.querySelectorAll('#terms dl div')].every(x => x.children[2].textContent.trim()) && /一週 3 天、每次 30 分鐘/.test(nt) && !/NaN|undefined/.test(nt), nt.slice(0, 200));
+    n.contentDocument.querySelector('.png').click(); for (let i = 0; i < 40 && !n.contentDocument.querySelector('#pics img'); i++) await wait(150); const im = [...n.contentDocument.querySelectorAll('#pics img')]; await Promise.all(im.map(x => x.decode().catch(() => {})));
+    ok('總整理能存成 8 張 PNG', im.length === 8 && im.every(x => x.src.startsWith('data:image/png') && x.naturalWidth === 1080 && x.naturalHeight > 600), im.map(x => x.naturalHeight)); n.remove();
   } catch (e) { ok('檢查過程沒有中斷', false, String(e)); }
   finally { document.querySelectorAll('iframe').forEach(f => f.remove()); keep === null ? localStorage.removeItem(KEY) : localStorage.setItem(KEY, keep); keepSeen === null ? localStorage.removeItem(SEEN) : localStorage.setItem(SEEN, keepSeen); }
   document.getElementById('sum').textContent = bad ? `${bad} 項失敗，共 ${all} 項` : `${all} 項全部通過`;

@@ -33,6 +33,7 @@
 - `js/notes.js`、`css/notes.css`：九張筆記卡的內容（`LIST`）和代表畫面（`ART`）。每段結尾自動插入一張，看到就收進 localStorage 的 `runner-seen`。規則改了，卡片的話也要跟著改。
 - `#bar`：每段最上面的導覽列（`notes.js` 插入），連到 `notes.html#final`。高度 620 以下不佔空間，往上捲才出現，不然小手機會重疊。
 - `notes.html`、`js/my-notes.js`：「我的筆記」，九張收齊後最上面出現總整理：先是名詞表（`TERMS`：是什麼、怎麼看），再來是「什麼時候看哪個」。教了新名詞就要加進 `TERMS`，並在 `BENCH` 補上常見數字（新手沒有參考值就不知道高低），來源寫進 HANDOFF.md。
+- `js/pics.js`：把總整理畫成 PNG（canvas，內容來自 `window.Final`），手機按住圖片就能複製或存相簿。使用者要圖片，不要 PDF。
 - `tests.html`：自動檢查，改規則、存檔或選擇題後打開它，要全部通過。
 
 小安的基準：35 歲、最大心率 185、靜止心率 58、輕鬆跑每公里 8:45（心率 128）。分散在 `model.js`、`plan.js`、`progress.js`、`morning.js`、`watch.js` 和幾段文案，要一起改。
