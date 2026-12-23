@@ -23,8 +23,8 @@
     rhr: ['58', '靜止心率', '放鬆時心臟一分鐘跳幾下', '跟自己的平常比。突然高 5 下以上，可能還沒恢復。', 7] };
   const PAGES = [['07:00　早上', ['sleep', 'hrv', 'bb']], ['18:30　跑步中', ['pace', 'hr', 'cad']], ['19:20　跑完', ['rec', 'aer', 'ana']], ['22:00　晚上', ['bb2', 'stress']], ['體能', ['vo2', 'rhr']]];
   const TASKS = [['跑到一半很喘。身體到底多用力？', ['hr']], ['剛跑完強度課。多久後能再練強度課？', ['rec']], ['昨晚翻來翻去，到底睡得怎樣？', ['sleep']], ['這陣子的心跳起伏，跟平常比還好嗎？', ['hrv']], ['練了兩個月，有氧能力變好了嗎？', ['vo2']]];
-  // 故事每一格：接進手錶的東西 [名稱, 第幾段]，以及接完才出現的數字
-  const MIX = [null, { t: '跑步中', pills: [['配速', 2], ['心率', 1], ['步頻', 4]], items: ['pace', 'hr', 'cad'], ring: [Z, .7], each: true },
+  // 故事每一格：接進手錶的東西 [名稱, 第幾段]，以及手錶顯示的數字。數字一開始就在，接線只說明它用了哪些材料
+  const MIX = [null, { t: '跑步中', pills: [['配速', 2], ['心率', 1], ['步頻', 4]], items: ['pace', 'hr', 'cad'], ring: [Z, .7] },
     { t: '跑完', pills: [['心率', 1], ['強度 × 時間', 5], ['平常練多少', 8]], items: ['aer', 'ana'], ring: [['#a9b7b8', '#9fcdf8', '#52cf7c', '#ffd08f', '#ffa341'], 3.6 / 5] },
     { t: '跑完', pills: [['這趟的刺激', 5], ['VO2 Max', 8], ['睡眠', 6], ['壓力', 7]], items: ['rec'], ring: [['#ffa341'], .375] },
     { t: '早上', pills: [['睡多久', 6], ['睡眠階段', 6], ['夜裡的狀態', 7]], items: ['sleep'], ring: [G4, .82] },
@@ -35,11 +35,11 @@
   const progress = () => { const r = $('story').getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); };
   const tx = (x, y, s, t, c = '#fff', a = 'middle') => `<text x="${x}" y="${y}" font-size="${s}" fill="${c}" text-anchor="${a}">${t}</text>`;
   const at = f => { const a = (135 + 270 * f) * Math.PI / 180; return [92 * Math.cos(a), 92 * Math.sin(a)]; };
-  const ring = ([cs, f], on) => cs.map((c, i) => { const [x, y] = at(i / cs.length + .008), [u, v] = at((i + 1) / cs.length - .008); return `<path d="M${x} ${y}A92 92 0 ${270 / cs.length > 180 ? 1 : 0} 1 ${u} ${v}" fill="none" stroke="${c}" stroke-width="9"/>`; }).join('') + (on ? `<circle cx="${at(f)[0]}" cy="${at(f)[1]}" r="8" fill="#fff" stroke="#000" stroke-width="4"/>` : '');
+  const ring = ([cs, f]) => cs.map((c, i) => { const [x, y] = at(i / cs.length + .008), [u, v] = at((i + 1) / cs.length - .008); return `<path d="M${x} ${y}A92 92 0 ${270 / cs.length > 180 ? 1 : 0} 1 ${u} ${v}" fill="none" stroke="${c}" stroke-width="9"/>`; }).join('') + `<circle cx="${at(f)[0]}" cy="${at(f)[1]}" r="8" fill="#fff" stroke="#000" stroke-width="4"/>`;
   // 錶面座標以圓心為 0，半徑 100
-  const face = (title, ids, tap, ok) => tx(0, -58, 15, title, '#b7c9ca') + ids.map((id, i) => {
-    const big = i === 0, two = ids.length === 3, x = big ? 0 : two ? (i === 1 ? -39 : 39) : 0, y = big ? -11 : 43, s = big ? 48 : 26, on = ok(i), w = big ? 120 : 74, [v, n] = I[id], short = n.replace('訓練效果', '');
-    const body = tx(x, y, id === 'hrv' ? s * .86 : s, on ? v : '－') + tx(x, y + (big ? 18 : 14), big ? 16 : 12.5, short, '#b7c9ca');
+  const face = (title, ids, tap) => tx(0, -58, 15, title, '#b7c9ca') + ids.map((id, i) => {
+    const big = i === 0, two = ids.length === 3, x = big ? 0 : two ? (i === 1 ? -39 : 39) : 0, y = big ? -11 : 43, s = big ? 48 : 26, w = big ? 120 : 74, [v, n] = I[id], short = n.replace('訓練效果', '');
+    const body = tx(x, y, id === 'hrv' ? s * .86 : s, v) + tx(x, y + (big ? 18 : 14), big ? 16 : 12.5, short, '#b7c9ca');
     return tap ? `<g role="button" tabindex="0" data-id="${id}" aria-label="${n} ${v}"><rect class="ring" x="${x - w / 2}" y="${y - s * .86}" width="${w}" height="${s * .86 + (big ? 23 : 19)}" rx="9" fill="#000" fill-opacity="0" stroke="${tapped === id ? '#dcf763' : '#ffffff55'}" stroke-width="2.5"/>${body}</g>` : body;
   }).join('');
   const watch = (cx, cy, R, inner, live) => {
@@ -51,28 +51,28 @@
     let s = '';
     if (k === 0 || k === LAB) {
       const R = Math.min(w / 2 / 1.12, hh / 2 / 1.04, 250), cx = x + w / 2, cy = y + hh / 2; box.h = hh;
-      s = `<path d="M${x} ${cy - R * .62}H${x + w}V${cy + R * .62}H${x}Z" fill="#cf8558"/>` + watch(cx, cy, R, k ? face(PAGES[page][0], PAGES[page][1], true, () => true) : tx(0, 14, 58, '07:00') + tx(0, 42, 17, '早安，小安', '#b7c9ca') + tx(0, -44, 17, '12 個數字', '#a5e08c'), k === LAB);
+      s = `<path d="M${x} ${cy - R * .62}H${x + w}V${cy + R * .62}H${x}Z" fill="#cf8558"/>` + watch(cx, cy, R, k ? face(PAGES[page][0], PAGES[page][1], true) : tx(0, 14, 58, '07:00') + tx(0, 42, 17, '早安，小安', '#b7c9ca') + tx(0, -44, 17, '12 個數字', '#a5e08c'), k === LAB);
     } else {
       const m = MIX[k], c = m.pills.length, g = side ? 8 : 18;
       // 寬的時候放左邊一排，窄的時候放上面兩欄；接線跟著捲動長出來
       const pw = side ? Math.min(210, w * .34) : (w - g) / 2, rows = side ? c : Math.ceil(c / 2), ph = side ? Math.min(66, (hh - g * (c - 1)) / c) : 38, top = side ? 0 : rows * (ph + 8) + 6;
       const R = Math.min((side ? w - pw - 40 : w) / 2 / 1.12, (hh - top) / 2 / 1.04, 230), cx = side ? x + pw + 40 + (w - pw - 40) / 2 : x + w / 2, cy = y + top + (hh - top) / 2, y0 = side ? cy - (c * ph + (c - 1) * g * 2) / 2 : y;
-      const step = i => clamp(part * (c + .6) - i), all = part * (c + .6) >= c;
+      const step = i => clamp(part * (c + .6) - i);
       let lines = '', pills = '';
       m.pills.forEach(([t, n], i) => {
         const a = step(i), px = side ? x : x + (i % 2) * (pw + g), py = side ? y0 + i * (ph + g * 2) : y0 + Math.floor(i / 2) * (ph + 8), sx = side || i % 2 === 0 ? px + pw : px, sy = py + ph / 2;
                 lines += `<path d="M${sx} ${sy}${side ? `C${sx + 40} ${sy} ${cx - R - 30} ${cy} ${cx - R * .9} ${cy}` : `H${cx}V${cy - R * .9}`}" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${1 - a}" fill="none" stroke="#0b1b1c" stroke-width="5" opacity="${a ? 1 : 0}"/>`;
-        pills += `<g opacity="${.45 + .55 * a}"><rect x="${px}" y="${py}" width="${pw}" height="${ph}" rx="${Math.min(14, ph / 3)}" fill="${a ? '#fff' : '#ffffff99'}"/>` + (side ? tx(px + 16, py + ph / 2 - 1, 20, t, '#0b1b1c', 'start') + tx(px + 16, py + ph / 2 + 18, 14, `第 ${n} 段學過`, '#0b1b1c', 'start') : tx(px + 9, py + 25, pw < 150 ? 14 : 16, t, '#0b1b1c', 'start') + tx(px + pw - 8, py + 24, pw < 150 ? 11 : 12, `第 ${n} 段`, '#0b1b1c', 'end')) + '</g>';
+        pills += `<g><rect x="${px}" y="${py}" width="${pw}" height="${ph}" rx="${Math.min(14, ph / 3)}" fill="#fff"/>` + (side ? tx(px + 16, py + ph / 2 - 1, 20, t, '#0b1b1c', 'start') + tx(px + 16, py + ph / 2 + 18, 14, `第 ${n} 段學過`, '#0b1b1c', 'start') : tx(px + 9, py + 25, pw < 150 ? 14 : 16, t, '#0b1b1c', 'start') + tx(px + pw - 8, py + 24, pw < 150 ? 11 : 12, `第 ${n} 段`, '#0b1b1c', 'end')) + '</g>';
       });
       box.h = side || !wide ? Math.min(hh, R * 2.6) : hh;
-      s = `<svg x="0" y="${y + top}" width="${W}" height="${hh - top}" viewBox="0 ${y + top} ${W} ${hh - top}">${watch(cx, cy, R, '')}</svg>` + lines + `<g transform="translate(${cx} ${cy}) scale(${R / 118})"><circle r="101" fill="#000"/>${ring(m.ring, all)}${face(m.t, m.items, false, i => m.each ? step(i) >= 1 : all)}</g>` + pills;
+      s = `<svg x="0" y="${y + top}" width="${W}" height="${hh - top}" viewBox="0 ${y + top} ${W} ${hh - top}">${watch(cx, cy, R, '')}</svg>` + lines + `<g transform="translate(${cx} ${cy}) scale(${R / 118})"><circle r="101" fill="#000"/>${ring(m.ring)}${face(m.t, m.items)}</g>` + pills;
       box.h = h;
     }
     const f = document.activeElement?.dataset?.id; $('watch').innerHTML = s; if (f) $('watch').querySelector(`[data-id="${f}"]`)?.focus({ preventScroll: true });
   };
   const frame = () => {
     if (W && $('story').getBoundingClientRect().bottom > 0) {
-      const p = progress(), k = P.filter(v => p >= v).length, part = k > 0 && k < LAB ? (still.matches ? 1 : clamp((p - P[k - 1]) / (P[k] - P[k - 1]) * 3)) : 1;
+      const p = progress(), k = P.filter(v => p >= v).length, part = k > 0 && k < LAB ? (still.matches ? 1 : clamp((p - P[k - 1]) / (P[k] - P[k - 1]) * 8)) : 1;
       if (k !== shown) { caps.forEach((x, i) => x.classList.toggle('on', i === k)); shown = k; }
       const m = [k, part.toFixed(3), page, tapped, W, H, ends[k], box.h].join(); if (m !== mark) { mark = m; draw(k, part); }
     }
