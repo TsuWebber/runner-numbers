@@ -1,0 +1,75 @@
+/* 天空顏色會漸變；山和樹的顏色跟著天空算，所以要在 #hero 重寫一次 */
+@property --sky{syntax:"<color>";inherits:true;initial-value:#a9c3d6}
+#hero{--hill:color-mix(in srgb,var(--sky) 80%,var(--ink));--leaf:color-mix(in srgb,var(--sky) 52%,var(--ink));--leaf2:color-mix(in srgb,var(--sky) 40%,var(--ink));--sky:#a9c3d6;transition:--sky .9s;background:var(--sky)}
+#show{position:relative;height:clamp(540px,100svh - 150px,700px);overflow:hidden}
+#mast,#pitch{position:relative;z-index:1}
+#mast{display:flex;justify-content:space-between;align-items:center;min-height:68px;padding-inline:var(--gut);font-weight:700}
+#mast>div{display:flex;gap:8px}
+#pick{display:flex;padding:3px;border-radius:25px;background:rgb(255 255 255/.45)}
+#pick button{min-height:44px;padding:0 16px;background:none;color:var(--ink)}
+#pick button[aria-pressed=true]{background:var(--ink);color:#fff}
+#stop{display:grid;place-items:center;width:50px;min-height:50px;padding:0;border-radius:50%;background:rgb(255 255 255/.45);color:var(--ink)}
+#stop svg{width:20px;fill:currentColor}#stop .off,#stop[aria-pressed=true] .on{display:none}#stop[aria-pressed=true] .off{display:inline}
+#pitch{width:max-content;max-width:calc(100% - var(--gut)*2);margin-left:var(--gut);padding-top:clamp(12px,5svh,56px)}
+#pitch h1{margin-bottom:18px;font-size:clamp(36px,5.5vw,84px);line-height:1.14;letter-spacing:-.01em;white-space:nowrap}
+#pitch p{font-size:clamp(17px,1.5vw,20px);font-weight:700}#pitch p:last-child{margin:0}
+#pitch .go{padding:16px 30px;border-radius:30px;font-size:18px}
+#big{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;fill:#fff;text-anchor:middle;transform-box:fill-box}
+#hero #say{right:auto;padding:12px 18px;font-size:clamp(16px,1.6vw,21px);line-height:1.4;transform:translate(0,-50%);transform-origin:0 50%}
+#hero #say::after{right:auto;left:-7px;border:8px solid transparent;border-right-color:#fff;border-left:0}
+#stops{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0 var(--gut);background:var(--ink)}
+#stops a{display:flex;align-items:center;gap:10px;min-height:64px;padding:8px 4px;border-top:4px solid #46595a;color:#fff;font-size:18px;font-weight:700;line-height:1.25;text-decoration:none;transition:border-color .5s,color .5s}
+#stops i{display:flex;align-items:center;gap:6px;font:700 26px/1 "Barlow Semi Condensed",sans-serif}#stops i::after{width:13px;height:13px}
+#stops .on{border-color:var(--sky);color:var(--sky)}
+#stops :focus-visible{outline-color:#fff}
+@media(hover:hover){#stop:hover,#pick button:hover:not([aria-pressed=true]){background:#fff}#stops a:hover{text-decoration:underline}}
+@media(prefers-reduced-motion:reduce){#hero,#stops a{transition:none}#stop{display:none}}
+#moments,#cheat,footer{padding:clamp(26px,3vw,40px) var(--gut)}
+#moments>*,#cheat>*,footer>*{max-width:1180px;margin-inline:auto}
+#moments h2{font-size:clamp(24px,2.6vw,32px)}
+#cards{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:18px;margin-bottom:0;padding:0}
+#cards li{scroll-margin-top:16px;display:grid;grid-template-rows:subgrid;grid-row:span 3;gap:14px;padding:18px 14px 14px;border-radius:18px;background:var(--c)}
+#cards h3,#extra h3{margin:0 0 6px;font-size:22px}
+#cards i{display:block;font:700 34px/1 "Barlow Semi Condensed",sans-serif;margin-bottom:6px}
+#cards p,#extra p{margin:0;font-size:16px;line-height:1.5;text-wrap:balance}
+#cards .readout{padding:14px;border-radius:12px}
+#cards .readout dl{display:grid;gap:8px}
+#cards .readout dl div{flex-direction:row;justify-content:space-between;align-items:baseline;gap:6px}
+#cards .readout dt{order:-1;color:#b7c9ca}
+#cards .readout dd{font-size:25px}
+#moments nav{display:grid;gap:6px;align-content:start}
+#moments nav a{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:46px;padding:4px 14px;border-radius:12px;background:#fff;font-weight:700;line-height:1.3;text-decoration:none}
+#moments nav small{margin-left:auto;font-size:14px;font-weight:400}
+@media(hover:hover){#moments nav a:hover{background:var(--ink);color:#fff}}
+#extra{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 24px;align-items:center;margin-top:12px;padding:16px 14px 16px 18px;border:2px solid var(--ink);border-radius:18px}
+#extra h3{font-size:19px;margin-bottom:2px}
+#extra nav a{background:#e6eded}
+#moments .note{margin:12px auto 0}
+#cheat{background:var(--ink);color:#fff}
+#cheat :focus-visible{outline-color:#fff}
+#cheatL{list-style:none;margin-block:20px 24px;padding:0}#cheatL:empty{display:none}
+#cheatL li{display:grid;grid-template-columns:9em minmax(0,1.5fr) minmax(0,1fr);gap:6px 28px;padding:16px 0;border-top:1px solid #46595a}
+#cheatL li>b{display:flex;align-items:center;align-self:start;gap:10px;font-family:inherit;font-size:18px}#cheatL li>b::before{content:"";width:14px;height:14px;border-radius:3px;background:var(--c)}
+#cheatL strong{display:block;font-size:19px;font-weight:900;line-height:1.45}#cheatL span{font-size:16px}
+#cheatL p{margin:0;font-weight:700}#cheatL small{display:block;font-size:14px;font-weight:400;color:#b7c9ca}
+#cheatGo{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-bottom:0;font-weight:700}
+#cheat .go{background:#fff;color:var(--ink)}#cheat .go:hover{background:#dbe8e8}#cheat .pill{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}#cheat .pill:hover{background:rgb(255 255 255/.14)}
+footer p{margin-block:0 6px;font-size:15px;color:#46595a;max-width:none}
+/* 中間寬度：一個時刻一列；手機：疊起來 */
+@media(max-width:1099px){
+ #cards{grid-template-columns:minmax(0,1fr)}
+ #cards li{grid-template-rows:none;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,.8fr);grid-row:auto;gap:18px;align-items:center;padding:16px}
+ #cards i{display:inline;margin:0 .4em 0 0;font-size:26px}
+}
+@media(max-width:760px){
+ #cards li{grid-template-columns:minmax(0,1fr);gap:12px;align-items:stretch}
+ #cards .readout{padding:10px 14px}
+ #cards .readout dl{display:flex;justify-content:space-between;gap:10px}
+ #cards .readout dl div{flex-direction:column-reverse;gap:0;align-items:flex-start}#cards .readout dt{order:0;font-size:14px}
+ #extra{grid-template-columns:minmax(0,1fr)}
+ #cheatL li{grid-template-columns:minmax(0,1fr)}
+ #show{height:clamp(520px,100svh - 200px,620px)}
+ #pitch{padding-top:4px}#pitch h1{margin-bottom:10px;font-size:min(10.6vw,56px)}#pitch p{margin-bottom:10px}#pitch .go{padding:12px 24px}
+ #hero #say{padding:8px 13px}
+ #stops{padding-inline:8px;gap:4px}#stops a{flex-direction:column;align-items:center;gap:4px;padding:8px 0 10px;font-size:14px;text-align:center;text-wrap:balance}#stops i{font-size:20px}
+}

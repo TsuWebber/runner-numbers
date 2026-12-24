@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>四週後｜跑者的數字</title>
-<meta name="description" content="練了四週有進步嗎？用同樣的心率比一比，看懂週跑量、同心率下的配速和 VO2 Max。">
+<meta name="description" content="VO2 Max 只多了 1，這個月白練了嗎？用同樣的心率比一比，看懂週跑量、同心率配速和 VO2 Max。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="四週後｜跑者的數字">
-<meta property="og:description" content="練了四週有進步嗎？用同樣的心率比一比，看懂週跑量、同心率下的配速和 VO2 Max。">
+<meta property="og:description" content="VO2 Max 只多了 1，這個月白練了嗎？用同樣的心率比一比，看懂週跑量、同心率配速和 VO2 Max。">
 <meta property="og:url" content="https://runner-numbers.github.io/four-weeks.html">
 <meta property="og:image" content="https://runner-numbers.github.io/og.png">
 <meta property="og:image:width" content="1200">
@@ -15,12 +15,39 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Noto+Sans+TC:wght@400;700;900&display=swap">
-<link rel="stylesheet" href="css/style.css?v=6">
-<link rel="stylesheet" href="css/weeks.css?v=6">
-<link rel="stylesheet" href="css/notes.css?v=6">
+<link rel="stylesheet" href="css/style.css?v=7">
+<link rel="stylesheet" href="css/weeks.css?v=7">
+<link rel="stylesheet" href="css/notes.css?v=7">
 </head>
 <body>
 <main>
+<section class="moment" aria-label="跑一個月後">
+  <div>
+    <div>
+      <h1>VO2 Max 只多了 1，這個月白練了嗎？</h1>
+      <div class="readout">
+        <p>小安第 4 週的數字（示意）</p>
+        <dl>
+          <div><dt>VO2 Max</dt><dd>46</dd></div>
+          <div><dt>同心率配速</dt><dd>8:29</dd></div>
+          <div><dt>週跑量</dt><dd>16<small>公里</small></dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="guess">
+      <h2>先猜猜看，小安有進步嗎？</h2>
+      <div class="opts" id="guess"></div>
+      <p id="guessA" role="status"></p>
+      <dl class="why" id="guessW" hidden>
+        <div><dt>VO2 Max 46</dt><dd>第 1 週是 45。手錶推估的，差 1 是正常起伏，幾個月看一次就好。</dd></div>
+        <div><dt>同心率配速 8:29</dt><dd>心率都是 128。第 1 週跑 1 公里要 8:45，現在快了 16 秒。</dd></div>
+        <div><dt>週跑量 16 公里</dt><dd>第 1 週是 12 公里，每週比上週多一成左右。</dd></div>
+      </dl>
+      <p><a class="go" href="#story">往下看，讓四個星期的小安比一場</a></p>
+    </div>
+  </div>
+</section>
+
 <section id="story" aria-label="四週後">
   <div id="stage">
     <div id="view">
@@ -28,7 +55,7 @@
       <div id="hud"></div>
       <div id="words">
         <div class="cap on">
-          <h1>四週後</h1>
+          <h2>四週後</h2>
           <p>小安練了四週，跑起來好像差不多。到底有沒有進步？讓四個星期的小安比一場。</p>
           <button id="skip" class="ghost">略過故事，直接操作</button>
         </div>
@@ -42,7 +69,7 @@
           <h2 id="labT"></h2>
           <p id="tip" aria-live="polite"></p>
           <div id="ctl"><div><label for="grow" id="growL"></label><input type="range" id="grow" min="-20" max="50" step="5" value="10"></div>
-          <button id="cut" aria-pressed="false">第 4 週減量</button></div>
+          <button id="cut" class="tick" aria-pressed="false">第 4 週減量</button></div>
         </div>
       </div>
     </div>
@@ -93,14 +120,14 @@
 </section>
 
 <section id="next">
-  <h2>這些數字，手錶上在哪裡？</h2>
-  <p><a class="go" href="watch.html">最後一段：戴上手錶</a></p>
+  <h2>五個時刻都看完了</h2>
+  <p><a class="go" href="watch.html">附錄：設定手錶</a></p>
   <ol id="chap"></ol>
 </section>
 </main>
-<script src="js/common.js?v=6"></script>
-<script src="js/progress.js?v=6"></script>
-<script src="js/weeks.js?v=6"></script>
-<script src="js/notes.js?v=6"></script>
+<script src="js/common.js?v=7"></script>
+<script src="js/progress.js?v=7"></script>
+<script src="js/weeks.js?v=7"></script>
+<script src="js/notes.js?v=7"></script>
 </body>
 </html>

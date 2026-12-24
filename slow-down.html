@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>慢下來｜跑者的數字</title>
-<meta name="description" content="鑽進小安的肌肉，看慢跑時身體在做什麼，再親手安排一週的輕鬆跑與強度課，快轉四週看結果。">
+<meta name="description" content="跑得這麼慢，真的有練到嗎？看慢跑時身體在做什麼，再安排你自己的一週。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="慢下來｜跑者的數字">
-<meta property="og:description" content="鑽進小安的肌肉，看慢跑時身體在做什麼，再親手安排一週的輕鬆跑與強度課，快轉四週看結果。">
+<meta property="og:description" content="跑得這麼慢，真的有練到嗎？看慢跑時身體在做什麼，再安排你自己的一週。">
 <meta property="og:url" content="https://runner-numbers.github.io/slow-down.html">
 <meta property="og:image" content="https://runner-numbers.github.io/og.png">
 <meta property="og:image:width" content="1200">
@@ -15,12 +15,39 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Noto+Sans+TC:wght@400;700;900&display=swap">
-<link rel="stylesheet" href="css/style.css?v=6">
-<link rel="stylesheet" href="css/slow-down.css?v=6">
-<link rel="stylesheet" href="css/notes.css?v=6">
+<link rel="stylesheet" href="css/style.css?v=7">
+<link rel="stylesheet" href="css/slow-down.css?v=7">
+<link rel="stylesheet" href="css/notes.css?v=7">
 </head>
 <body>
 <main>
+<section class="moment" aria-label="跑步中">
+  <div>
+    <div>
+      <h1>跑得這麼慢，真的有練到嗎？</h1>
+      <div class="readout">
+        <p>小安輕鬆跑的時候，手錶上的畫面（示意）</p>
+        <dl>
+          <div><dt>配速</dt><dd>8:45</dd></div>
+          <div><dt>心率</dt><dd>128<small>下</small></dd></div>
+          <div><dt>心率區間</dt><dd>2</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="guess">
+      <h2>先猜猜看，接下來幾週該怎麼練？</h2>
+      <div class="opts" id="guess"></div>
+      <p id="guessA" role="status"></p>
+      <dl class="why" id="guessW" hidden>
+        <div><dt>配速 8:45</dt><dd>跑 1 公里要 8 分 45 秒，慢到可以聊天。</dd></div>
+        <div><dt>心率 128 下</dt><dd>大約是小安最大心率的 69%。</dd></div>
+        <div><dt>心率區間 2</dt><dd>60% 到 70% 是區間 2，輕鬆跑就停在這裡。</dd></div>
+      </dl>
+      <p><a class="go" href="#story">往下看，慢跑時身體在做什麼</a></p>
+    </div>
+  </div>
+</section>
+
 <section id="story" aria-label="慢下來">
   <div id="stage">
     <div id="view">
@@ -29,7 +56,7 @@
       <div id="hud"></div>
       <div id="words">
         <div class="cap on">
-          <h1>慢下來</h1>
+          <h2>慢下來</h2>
           <p>小安放慢了，也不喘了，卻開始懷疑：跑這麼慢，真的有用嗎？往下捲，鑽進大腿看看。</p>
           <button id="skip" class="ghost">略過故事，直接操作</button>
         </div>
@@ -91,12 +118,12 @@
   <ol id="chap"></ol>
 </section>
 </main>
-<script src="js/common.js?v=6"></script>
-<script src="js/model.js?v=6"></script>
-<script src="js/plan.js?v=6"></script>
-<script src="js/runner.js?v=6"></script>
-<script src="js/muscle.js?v=6"></script>
-<script src="js/slow-down.js?v=6"></script>
-<script src="js/notes.js?v=6"></script>
+<script src="js/common.js?v=7"></script>
+<script src="js/model.js?v=7"></script>
+<script src="js/plan.js?v=7"></script>
+<script src="js/runner.js?v=7"></script>
+<script src="js/muscle.js?v=7"></script>
+<script src="js/slow-down.js?v=7"></script>
+<script src="js/notes.js?v=7"></script>
 </body>
 </html>

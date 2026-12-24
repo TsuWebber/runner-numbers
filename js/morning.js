@@ -125,4 +125,9 @@
   C.options($('opts'), OPTS, [2, 0, 1]);
   $('opts').onclick = e => { const b = e.target.closest('button'); if (!b) return; choice = +b.dataset.i; [...$('opts').children].forEach(x => x.setAttribute('aria-pressed', x === b)); $('ans').textContent = reply(); };
   C.demo({ rest: '靜止心率' }, () => read(true)); read(false); C.map($('chap'), 6);
+
+  // 開場的猜題：[選項, 回饋]，正解固定寫在第二個，顯示順序另外排
+  C.guess([['照練，計畫就是計畫', '有兩個數字不對勁了。硬練只會更累，今天先減量，別練強度課。'],
+    ['先減量，強度課改天', '對。靜止心率和 HRV 都離開平常的範圍，今天跑少一點、輕鬆一點。'],
+    ['問朋友，朋友平常也是 66 就照練', '66 對朋友可能很正常，對小安卻多了 8 下。要跟自己的平常比，不跟別人比。']], [2, 1, 0]);
 })();

@@ -31,17 +31,18 @@ window.Notes = (() => {
     週跑量: '一週內跑步的總距離，單位是公里。',
     同心率配速: '心率維持在同一個數字時，跑出來的配速。',
     'VO2 Max': '最大攝氧量：全力運動時，每公斤體重每分鐘最多能使用幾毫升的氧氣。手錶顯示的是推估值。' };
+  // line 是決策口訣，but 是例外提醒，會自動放進筆記卡上面的口訣卡
   // words 只列名詞，定義從 DEF 拿。q 是翻開前的提問；mine 回傳 [是不是讀者自己的, 內容]
   const LIST = [
-    { c: '#d3dde6', q: '為什麼不能照抄朋友的心率？', line: '每個人的最大心率不同，所以同一個心率，累的程度也不同。', words: ['最大心率', '心率區間'], mine: () => [own(), `最大心率 ${b(1)}，輕鬆跑 ${b(.6)}–${b(.7)}`], watch: '心率、心率區間' },
-    { c: '#ffb3a8', q: '剛起跑心率很低，可以加速嗎？', line: '心率會慢幾分鐘才跟上。講不完一句話，就放慢。', words: ['配速', '體感'], mine: () => [own(), `心率超過 ${b(.7)} 就放慢，用走的也可以`], watch: '配速、心率' },
-    { c: '#ffc3cc', q: '跑這麼慢，真的有用嗎？', line: '大部分輕鬆，才能常常跑。強度課一週一次就夠。', words: ['有氧', '無氧', '強度課'], mine: () => { const m = C.me, can = m.base === 1, d = can ? m.days : Math.min(3, m.days); return C.has('days') ? [true, `一週 ${d} 天、每次 ${can ? m.mins : Math.min(30, m.mins || 30)} 分鐘，${can && d > 2 ? '其中一次強度' : '全部輕鬆'}`] : [false, '一週 4 天，三次輕鬆、一次強度']; }, watch: '心率區間，大多停在區間 2' },
-    { c: '#8fe3d8', q: '腳步很重的時候，先調什麼？', line: '速度不變，步子縮小一點，腳就輕了。', words: ['步頻', '步幅'], mine: () => { const s = C.cadence(C.me.steps || 76); return [C.has('steps'), s.odd ? '填的步數偏低，回去檢查是不是只數了一隻腳' : s.fast ? `現在每分鐘 ${s.now} 步，不用再加` : `現在每分鐘 ${s.now} 步，可以試 ${s.goal} 步`]; }, watch: '步頻' },
-    { c: '#ffd970', q: '是跑步的時候變強，還是休息的時候？', line: '跑完先變弱，休息才變強。練得越重，休得越久。', words: ['訓練負荷', '超補償', '恢復時間'], mine: () => { const f = C.me.lastFeel || 7, m = C.me.lastMin || 40; return [C.has('lastMin'), `最近一次：${f} 分累 × ${m} 分鐘，負荷 ${f * m}`]; }, watch: '恢復時間' },
-    { c: '#a8d0ff', q: '昨晚沒睡好，今天的強度課怎麼辦？', line: '改成輕鬆跑或休息，今晚早點睡。先固定起床時間。', words: ['深睡', '做夢睡眠', '淺睡'], mine: () => [C.has('bed'), `${C.me.bed || '23:30'} 上床，${C.me.wake || '07:00'} 起床`], watch: '睡眠時數和規律' },
-    { c: '#ffc2a3', q: '早上哪三件事，決定今天怎麼練？', line: '靜止心率、HRV、身體感覺。腿很重，就不練強度課。', words: ['靜止心率', 'HRV'], mine: () => { const r = C.me.rest || 58; return [C.has('rest'), `平常 ${r} 下，早上到 ${r + 5} 下以上要留意`]; }, watch: '靜止心率、HRV' },
-    { c: '#cdbcf5', q: '今天跑比較慢，是退步了嗎？', line: '看四週的方向，不看一天的好壞。', words: ['週跑量', '同心率配速', 'VO2 Max'], mine: () => [C.has('weeks'), `最近四週：${(C.me.weeks || [12, 13, 14, 16]).join('、')} 公里`], watch: '週跑量、VO2 Max' },
-    { c: '#a5e08c', q: '分數和身體感覺不一樣，聽誰的？', line: '分數幫你快速看，決定還是看身體。', words: ['訓練效果', '睡眠分數', 'HRV 狀態', 'Body Battery'], mine: () => [own(), `手錶上的最大心率填 ${b(1)}`], watch: '早晨報告、跑步畫面、恢復時間' }];
+    { c: '#d3dde6', q: '為什麼不能照抄朋友的心率？', line: '別抄朋友的心率：用自己的最大心率，算自己的區間。', but: '跟感覺對不上，就信身體。能輕鬆講完整句話，就是輕鬆跑。', words: ['最大心率', '心率區間'], mine: () => [own(), `最大心率 ${b(1)}，輕鬆跑 ${b(.6)}–${b(.7)}`], watch: '心率、心率區間' },
+    { c: '#ffb3a8', q: '剛起跑心率很低，可以加速嗎？', line: '剛起跑心率低，別加速。講不完一句話，就放慢。', but: '慢到要用走的也算數，跑一段、走一段都可以。', words: ['配速', '體感'], mine: () => [own(), `心率超過 ${b(.7)} 就放慢，用走的也可以`], watch: '配速、心率' },
+    { c: '#ffc3cc', q: '跑這麼慢，真的有用嗎？', line: '大部分輕鬆，才能常常跑。強度課一週一次就夠。', but: '還不能連續慢跑 30 分鐘，就先不排強度課。', words: ['有氧', '無氧', '強度課'], mine: () => { const m = C.me, can = m.base === 1, d = can ? m.days : Math.min(3, m.days); return C.has('days') ? [true, `一週 ${d} 天、每次 ${can ? m.mins : Math.min(30, m.mins || 30)} 分鐘，${can && d > 2 ? '其中一次強度' : '全部輕鬆'}`] : [false, '一週 4 天，三次輕鬆、一次強度']; }, watch: '心率區間，大多停在區間 2' },
+    { c: '#8fe3d8', q: '腳步很重的時候，先調什麼？', line: '腳步重，速度不變，步子縮小，步頻先加 5%。', but: '每分鐘已經 170 步以上，就不用再加。', words: ['步頻', '步幅'], mine: () => { const s = C.cadence(C.me.steps || 76); return [C.has('steps'), s.odd ? '填的步數偏低，回去檢查是不是只數了一隻腳' : s.fast ? `現在每分鐘 ${s.now} 步，不用再加` : `現在每分鐘 ${s.now} 步，可以試 ${s.goal} 步`]; }, watch: '步頻' },
+    { c: '#ffd970', q: '是跑步的時候變強，還是休息的時候？', line: '恢復時間還沒歸零：可以輕鬆跑，先別練強度課。', but: '腿還很重，就算歸零了，也再等一天。', words: ['訓練效果', '恢復時間', '訓練負荷', '超補償'], mine: () => { const f = C.me.lastFeel || 7, m = C.me.lastMin || 40; return [C.has('lastMin'), `最近一次：${f} 分累 × ${m} 分鐘，負荷 ${f * m}`]; }, watch: '訓練效果、恢復時間' },
+    { c: '#a8d0ff', q: '昨晚沒睡好，今天的強度課怎麼辦？', line: '昨晚沒睡好：強度課改成輕鬆跑或休息，今晚早點睡。', but: '連續好幾天都睡不好，就把這週的量也減少。', words: ['睡眠分數', '深睡', '做夢睡眠', '淺睡'], mine: () => [C.has('bed'), `${C.me.bed || '23:30'} 上床，${C.me.wake || '07:00'} 起床`], watch: '睡眠分數、睡眠時數' },
+    { c: '#ffc2a3', q: '早上哪三件事，決定今天怎麼練？', line: '靜止心率、HRV、身體感覺：兩個不對勁，就減量。', but: '腿很重，只有這一項也要減量。生病就休息。', words: ['靜止心率', 'HRV', 'HRV 狀態', '壓力', 'Body Battery'], mine: () => { const r = C.me.rest || 58; return [C.has('rest'), `平常 ${r} 下，早上到 ${r + 5} 下以上要留意`]; }, watch: '靜止心率、HRV 狀態、Body Battery' },
+    { c: '#cdbcf5', q: '今天跑比較慢，是退步了嗎？', line: '看四週的方向：同樣心率跑得更快，就是進步。', but: '整個人都很累時會變慢，先輕鬆一週再看。', words: ['週跑量', '同心率配速', 'VO2 Max'], mine: () => [C.has('weeks'), `最近四週：${(C.me.weeks || [12, 13, 14, 16]).join('、')} 公里`], watch: '週跑量、VO2 Max' },
+    { c: '#a5e08c', q: '剛買手錶，最先要設定什麼？', line: '先填對最大心率，再設心率區間和睡眠時間。', but: '跑一陣子後，好幾次出現更高的心率，就往上調。', words: ['最大心率', '心率區間'], mine: () => [own(), `手錶上的最大心率填 ${b(1)}`], watch: '使用者設定檔、睡眠模式' }];
   // 每段的代表畫面，一看就想起來
   const K = '#0b1b1c', bars = (a, f) => a.map(f).join('');
   const ART = [
@@ -58,24 +59,23 @@ window.Notes = (() => {
 
   const seen = () => { try { const a = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(a) ? [...new Set(a.filter(i => Number.isInteger(i) && i >= 0 && i < LIST.length))] : []; } catch { return []; } };
   const mark = i => { const a = seen(); if (!a.includes(i)) { try { localStorage.setItem(KEY, JSON.stringify([...a, i])); } catch {} } };
-  const body = i => { const n = LIST[i], [ok, t] = n.mine(); return `<p class="line">${n.line}</p><dl><dt>學到的詞</dt><dd class="words">${n.words.map(w => `<p><strong>${w}</strong>${DEF[w]}</p>`).join('')}</dd><dt>${ok ? '你的數字' : `${C.name}的例子`}</dt><dd class="own">${t}</dd><dt>手錶上看</dt><dd>${n.watch}</dd></dl>`; };
+  const body = (i, line = true) => { const n = LIST[i], [ok, t] = n.mine(); return `${line ? `<p class="line">${n.line}</p>${n.but ? `<p class="but">${n.but}</p>` : ''}` : ''}<dl><dt>學到的詞</dt><dd class="words">${n.words.map(w => `<p><strong>${w}</strong>${DEF[w]}</p>`).join('')}</dd><dt>${ok ? '你的數字' : `${C.name}的例子`}</dt><dd class="own">${t}</dd><dt>手錶上看</dt><dd>${n.watch}</dd></dl>`; };
 
   // 段落頁：在「下一段」前面放這一段的卡
   const next = document.getElementById('next'), here = C.CHAPTERS.findIndex(c => c[2] === (location.pathname.split('/').pop() || 'index.html'));
   if (next && here >= 0) {
     // 最上面固定一條，隨時能回總整理
     const bar = document.createElement('nav'); bar.id = 'bar'; bar.setAttribute('aria-label', '課程');
-    bar.innerHTML = `<span>${here + 1}/${LIST.length} ${C.CHAPTERS[here][0]}</span><div><button id="whoB"></button><a href="notes.html#final">總整理</a></div>`;
+    bar.innerHTML = `<span><a href="index.html">首頁</a>${here + 1}/${LIST.length} ${C.CHAPTERS[here][0]}</span><a href="notes.html#final">總整理</a>`;
     document.body.prepend(bar);
-    const whoB = document.getElementById('whoB'), name = () => { whoB.textContent = `${C.name}（換人）`; whoB.setAttribute('aria-label', `${whoB.textContent}，按一下選男生或女生`); };
-    name(); addEventListener('me-change', name); whoB.onclick = C.askWho;
     let y = scrollY; addEventListener('scroll', () => { const d = scrollY - y; if (Math.abs(d) > 6) { bar.classList.toggle('show', d < 0); y = scrollY; } }, { passive: true });
     const s = document.createElement('section'); s.id = 'note';
-    s.innerHTML = `<h2>這一段的筆記</h2><article class="card" style="--c:${LIST[here].c}">${art(here)}<div id="noteBody"></div></article><p id="noteLink"><span role="status"></span><a href="notes.html">打開我的筆記</a></p>`;
+    const L = LIST[here];
+    s.innerHTML = `${L.but ? `<h2>下次看到，這樣決定</h2><div class="take"><p>${L.line}</p><p><b>例外</b>${L.but}</p></div><h3>這一段的筆記</h3>` : '<h2>這一段的筆記</h2>'}<article class="card" style="--c:${LIST[here].c}">${art(here)}<div id="noteBody"></div></article><p id="noteLink" role="status"></p>`;
     next.before(s);
-    const draw = () => { document.getElementById('noteBody').innerHTML = body(here); }, count = () => { const n = seen().length; s.querySelector('[role=status]').textContent = seen().includes(here) ? `已收進筆記，共 ${n} 張，還有 ${LIST.length - n} 張。`.replace('，還有 0 張', '，全部收齊了') : '看到這裡就會自動收好。'; };
+    const draw = () => { document.getElementById('noteBody').innerHTML = body(here, !L.but); }, count = () => { const n = seen().length; s.querySelector('[role=status]').textContent = seen().includes(here) ? `已收進筆記，共 ${n} 張，還有 ${LIST.length - n} 張。`.replace('，還有 0 張', '，全部收齊了') : '看到這裡就會自動收好。'; };
     draw(); count(); addEventListener('me-change', draw);
-    const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { mark(here); count(); io.disconnect(); } }, { threshold: .35 }); io.observe(s.querySelector('.card'));
+    const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { mark(here); count(); io.disconnect(); } }, { threshold: .35 }); io.observe(s.querySelector('.take') || s.querySelector('.card'));
   }
   return { LIST, DEF, art, body, seen, own };
 })();

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>睡一覺｜跑者的數字</title>
-<meta name="description" content="親手調整上床時間、喝酒和睡前運動，看懂睡眠時數、深睡、做夢睡眠和規律。">
+<meta name="description" content="睡眠分數 58，今天的強度課還要練嗎？看懂睡眠時數、深睡、做夢睡眠和規律。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="睡一覺｜跑者的數字">
-<meta property="og:description" content="親手調整上床時間、喝酒和睡前運動，看懂睡眠時數、深睡、做夢睡眠和規律。">
+<meta property="og:description" content="睡眠分數 58，今天的強度課還要練嗎？看懂睡眠時數、深睡、做夢睡眠和規律。">
 <meta property="og:url" content="https://runner-numbers.github.io/sleep.html">
 <meta property="og:image" content="https://runner-numbers.github.io/og.png">
 <meta property="og:image:width" content="1200">
@@ -15,12 +15,39 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Noto+Sans+TC:wght@400;700;900&display=swap">
-<link rel="stylesheet" href="css/style.css?v=6">
-<link rel="stylesheet" href="css/sleep.css?v=6">
-<link rel="stylesheet" href="css/notes.css?v=6">
+<link rel="stylesheet" href="css/style.css?v=7">
+<link rel="stylesheet" href="css/sleep.css?v=7">
+<link rel="stylesheet" href="css/notes.css?v=7">
 </head>
 <body>
 <main>
+<section class="moment dark" aria-label="隔天睡醒">
+  <div>
+    <div>
+      <h1>睡眠分數 58，今天的強度課還要練嗎？</h1>
+      <div class="readout">
+        <p>小安前一晚太晚睡，早上手錶上的紀錄（示意）</p>
+        <dl>
+          <div><dt>睡眠分數</dt><dd>58<small>分</small></dd></div>
+          <div><dt>睡眠時數</dt><dd>5:20</dd></div>
+          <div><dt>深睡</dt><dd>45<small>分鐘</small></dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="guess">
+      <h2>先猜猜看，今天該怎麼練？</h2>
+      <div class="opts" id="guess"></div>
+      <p id="guessA" role="status"></p>
+      <dl class="why" id="guessW" hidden>
+        <div><dt>睡眠分數 58 分</dt><dd>滿分 100 分。不到 60 分算不好，80 分以上算良好。</dd></div>
+        <div><dt>睡眠時數 5:20</dt><dd>睡了 5 小時 20 分。成人建議至少睡 7 小時。</dd></div>
+        <div><dt>深睡 45 分鐘</dt><dd>手錶用心跳和動作推算的，差十幾分鐘不用擔心。</dd></div>
+      </dl>
+      <p><a class="go" href="#story">往下看，少睡的那幾個小時少了什麼</a></p>
+    </div>
+  </div>
+</section>
+
 <section id="story" aria-label="睡一覺">
   <div id="stage">
     <div id="view">
@@ -28,7 +55,7 @@
       <div id="hud"></div>
       <div id="words">
         <div class="cap on">
-          <h1>睡一覺</h1>
+          <h2>睡一覺</h2>
           <p>練完那晚，小安 10 點半就睡了。看起來一動也不動，身體其實忙了一整晚。往下捲，時間會跟著走。</p>
           <button id="skip" class="ghost">略過故事，直接操作</button>
         </div>
@@ -41,7 +68,7 @@
           <h2 id="labT">把缺的睡眠補回來</h2>
           <p id="tip" aria-live="polite"></p>
           <label for="to" id="toL"></label><input type="range" id="to" min="-150" max="90" step="15" value="30">
-          <div id="habits" role="group" aria-label="睡前做的事"><button data-h="drink" aria-pressed="true">睡前喝酒</button><button data-h="late" aria-pressed="true">睡前 1 小時強度課</button></div>
+          <div id="habits" role="group" aria-label="睡前做的事"><button class="tick" data-h="drink" aria-pressed="true">睡前喝酒</button><button class="tick" data-h="late" aria-pressed="true">睡前 1 小時強度課</button></div>
         </div>
       </div>
     </div>
@@ -95,9 +122,9 @@
   <ol id="chap"></ol>
 </section>
 </main>
-<script src="js/common.js?v=6"></script>
-<script src="js/night.js?v=6"></script>
-<script src="js/sleep.js?v=6"></script>
-<script src="js/notes.js?v=6"></script>
+<script src="js/common.js?v=7"></script>
+<script src="js/night.js?v=7"></script>
+<script src="js/sleep.js?v=7"></script>
+<script src="js/notes.js?v=7"></script>
 </body>
 </html>

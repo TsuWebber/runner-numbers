@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>腳步變重｜跑者的數字</title>
-<meta name="description" content="放慢動作看腳印與彈跳，親手調整步頻，理解步幅、垂直振幅和觸地時間怎麼一起改變。">
+<meta name="description" content="步頻只有 152，要拉到 180 嗎？親手調整步頻，看步幅、垂直振幅和觸地時間怎麼一起改變。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="腳步變重｜跑者的數字">
-<meta property="og:description" content="放慢動作看腳印與彈跳，親手調整步頻，理解步幅、垂直振幅和觸地時間怎麼一起改變。">
+<meta property="og:description" content="步頻只有 152，要拉到 180 嗎？親手調整步頻，看步幅、垂直振幅和觸地時間怎麼一起改變。">
 <meta property="og:url" content="https://runner-numbers.github.io/heavy-steps.html">
 <meta property="og:image" content="https://runner-numbers.github.io/og.png">
 <meta property="og:image:width" content="1200">
@@ -15,12 +15,39 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Noto+Sans+TC:wght@400;700;900&display=swap">
-<link rel="stylesheet" href="css/style.css?v=6">
-<link rel="stylesheet" href="css/heavy-steps.css?v=6">
-<link rel="stylesheet" href="css/notes.css?v=6">
+<link rel="stylesheet" href="css/style.css?v=7">
+<link rel="stylesheet" href="css/heavy-steps.css?v=7">
+<link rel="stylesheet" href="css/notes.css?v=7">
 </head>
 <body>
 <main>
+<section class="moment" aria-label="跑步中">
+  <div>
+    <div>
+      <h1>步頻只有 152，要拉到 180 嗎？</h1>
+      <div class="readout">
+        <p>小安跑了 20 分鐘，腿很沉的時候（示意）</p>
+        <dl>
+          <div><dt>步頻</dt><dd>152<small>步</small></dd></div>
+          <div><dt>步幅</dt><dd>82<small>公分</small></dd></div>
+          <div><dt>觸地時間</dt><dd>300<small>毫秒</small></dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="guess">
+      <h2>先猜猜看，腿很沉，先調什麼？</h2>
+      <div class="opts" id="guess"></div>
+      <p id="guessA" role="status"></p>
+      <dl class="why" id="guessW" hidden>
+        <div><dt>步頻 152 步</dt><dd>每分鐘踩 152 步，左右腳一起算。</dd></div>
+        <div><dt>步幅 82 公分</dt><dd>每一步往前 82 公分。</dd></div>
+        <div><dt>觸地時間 300 毫秒</dt><dd>每一步，腳踩在地上 0.3 秒。</dd></div>
+      </dl>
+      <p><a class="go" href="#story">往下看，用慢動作看腳步</a></p>
+    </div>
+  </div>
+</section>
+
 <section id="story" aria-label="腳步變重">
   <div id="stage">
     <div id="view">
@@ -29,7 +56,7 @@
       <div id="hud"></div>
       <div id="words">
         <div class="cap on">
-          <h1>腳步變重</h1>
+          <h2>腳步變重</h2>
           <p>跑了二十分鐘，速度沒變，小安的腿卻越來越沉，每一步都像在跺地。往下捲，用慢動作看看。</p>
           <button id="skip" class="ghost">略過故事，直接操作</button>
         </div>
@@ -41,7 +68,7 @@
           <h2 id="labT">幫小安調腳步</h2>
           <p id="tip" aria-live="polite"></p>
           <label for="cad" id="cadL"></label>
-          <div class="row"><button id="less" aria-label="每分鐘少一步">少</button><input type="range" id="cad" min="140" max="190" step="1" value="152"><button id="more" aria-label="每分鐘多一步">多</button></div>
+          <div class="row"><span aria-hidden="true">少</span><input type="range" id="cad" min="140" max="190" step="1" value="152"><span aria-hidden="true">多</span></div>
         </div>
       </div>
     </div>
@@ -90,11 +117,11 @@
   <ol id="chap"></ol>
 </section>
 </main>
-<script src="js/common.js?v=6"></script>
-<script src="js/model.js?v=6"></script>
-<script src="js/gait.js?v=6"></script>
-<script src="js/runner.js?v=6"></script>
-<script src="js/heavy-steps.js?v=6"></script>
-<script src="js/notes.js?v=6"></script>
+<script src="js/common.js?v=7"></script>
+<script src="js/model.js?v=7"></script>
+<script src="js/gait.js?v=7"></script>
+<script src="js/runner.js?v=7"></script>
+<script src="js/heavy-steps.js?v=7"></script>
+<script src="js/notes.js?v=7"></script>
 </body>
 </html>

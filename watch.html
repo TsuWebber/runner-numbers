@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>戴上手錶｜跑者的數字</title>
-<meta name="description" content="打開 Forerunner 165，把手錶上的數字和分數對回前面學過的東西，再用五個情境驗收。">
+<title>設定手錶｜跑者的數字</title>
+<meta name="description" content="買了 Forerunner 165，要先設定什麼？照著五個步驟，把最大心率、心率區間和睡眠時間填成你自己的。">
 <meta property="og:type" content="website">
-<meta property="og:title" content="戴上手錶｜跑者的數字">
-<meta property="og:description" content="打開 Forerunner 165，把手錶上的數字和分數對回前面學過的東西，再用五個情境驗收。">
+<meta property="og:title" content="設定手錶｜跑者的數字">
+<meta property="og:description" content="買了 Forerunner 165，要先設定什麼？照著五個步驟，把最大心率、心率區間和睡眠時間填成你自己的。">
 <meta property="og:url" content="https://runner-numbers.github.io/watch.html">
 <meta property="og:image" content="https://runner-numbers.github.io/og.png">
 <meta property="og:image:width" content="1200">
@@ -15,92 +15,55 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Noto+Sans+TC:wght@400;700;900&display=swap">
-<link rel="stylesheet" href="css/style.css?v=6">
-<link rel="stylesheet" href="css/watch.css?v=6">
-<link rel="stylesheet" href="css/notes.css?v=6">
+<link rel="stylesheet" href="css/style.css?v=7">
+<link rel="stylesheet" href="css/watch.css?v=7">
+<link rel="stylesheet" href="css/notes.css?v=7">
 </head>
 <body>
 <main>
-<section id="story" aria-label="戴上手錶">
-  <div id="stage">
-    <div id="view">
-      <svg id="watch" role="group" aria-label="模擬的 Forerunner 165"></svg>
-      <div id="words">
-        <div class="cap on">
-          <h1>戴上手錶</h1>
-          <p>小安買了 Forerunner 165。一打開滿滿都是數字，不過這些你幾乎都學過了。</p>
-          <button id="skip" class="ghost">略過故事，直接操作</button>
-        </div>
-        <div class="cap"><h2>跑步中：三個老朋友</h2><p>配速、心率、步頻，手錶直接量給你看。外圈的白點是心率區間，現在停在區間 4，正在跑強度課。</p></div>
-        <div class="cap"><h2>訓練效果：這趟練到什麼</h2><p>滿分 5 分，越高代表刺激越大。有氧 3.6：耐力有進步。無氧 1.4：衝刺只練到一點點。白色卡片是算分用的材料。</p></div>
-        <div class="cap"><h2>恢復時間：多久後再練強度</h2><p>建議隔 36 小時再跑強度課，這段時間可以輕鬆跑。新出現的<strong>壓力</strong>，是用心跳起伏估身體緊不緊繃，不是量心情。</p></div>
-        <div class="cap"><h2>睡眠分數：昨晚睡得如何</h2><p>睡多久、各階段夠不夠、夜裡穩不穩，合成滿分 100 的分數。80 分以上算良好。</p></div>
-        <div class="cap"><h2>HRV 狀態：跟自己比</h2><p>手錶不只看昨晚，而是拿七天的平均，跟你自己的平常比。落在範圍內，就顯示「平衡」。</p></div>
-        <div class="cap"><h2>Body Battery：還剩多少電</h2><p>像手機電量，5 到 100。睡覺和放鬆會充電，跑步和壓力會耗電。這是合進最多東西的分數。</p></div>
-        <div class="cap" id="lab">
-          <h2 id="labT"></h2>
-          <p id="tip" aria-live="polite"></p>
-          <div id="nav"><button id="up">▲ 上一頁</button><button id="down">▼ 下一頁</button><button id="more" hidden></button></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="map">
-  <h2>四個分數，拆開來都是學過的</h2>
-  <p>分數越綜合，越適合快速看一眼。想知道為什麼，就回頭看裡面的數字。</p>
-  <div id="scores"></div>
-  <h3>想知道什麼，就看哪個數字</h3>
-  <div id="find"></div>
-  <p class="note">手錶畫面和數值都是示意，排列方式和真的手錶不同，中文名稱也可能不一樣，請對照英文。165 的手冊裡沒有「訓練準備度」和「訓練狀態」，在網路教學看到找不到是正常的，用<a href="morning.html">第 7 段</a>的三件事來判斷就好。</p>
-</section>
-
-<section id="rule">
-  <h2>分數幫你快速看，決定還是看身體</h2>
-  <div class="cols">
-    <p><strong>先問感覺，再看分數。</strong>腿很重、喉嚨痛，分數再高也不要硬練。</p>
-    <p><strong>先填對最大心率。</strong>區間、恢復時間和 VO2 Max 都靠它推估。一開始填錯，後面全部跟著偏。</p>
-    <p><strong>戴著睡，連續三週。</strong>HRV 狀態要累積三週的睡眠資料才會出現，剛買來看不到很正常。</p>
-  </div>
-  <p class="aside">分數都是從手腕的心跳和動作推估的，不是醫療檢查。身體持續不舒服，請看醫師。</p>
-</section>
-
-<section id="quiz">
-  <h2>你的手錶設定單</h2>
-  <p id="from"></p>
+<section id="setup">
+  <h1>剛買手錶，先把設定調對</h1>
+  <p>手錶的心率區間和恢復時間都靠最大心率推估，一開始填錯，後面全部跟著偏。以 Forerunner 165 為例，前三步一定要做。</p>
   <div id="me">
     <div><label for="age">年齡</label><input id="age" type="number" inputmode="numeric" min="10" max="90" aria-describedby="err"></div>
     <div><label for="max">最大心率</label><input id="max" type="number" inputmode="numeric" min="120" max="230" aria-describedby="err"></div>
   </div>
   <p id="err" role="status"></p>
-  <div id="sheet"></div>
-  <p class="how">最大心率可以空著，先用 220 減年齡估算。這只是起點，手錶之後也能自動偵測。</p>
-  <h3>在 165 上這樣設</h3>
-  <ol id="setup">
-    <li><b>填最大心率</b>在錶面按住 UP（左側中間），依序選 <span>User Profile</span> → <span>Heart Rate &amp; Power Zones</span> → <span>Heart Rate</span> → <span>Max. Heart Rate</span>。</li>
-    <li><b>讓區間和這裡一樣</b>同一個選單選 <span>Zones</span> → <span>Based On</span> → <span>%Max. HR</span>。</li>
-    <li><b>填睡眠時間</b>按住 UP，選 <span>System</span> → <span>Sleep Mode</span> → <span>Schedule</span>，填平常上床和起床的時間。</li>
-    <li><b>提醒自己跑一段、走一段</b>按 START 選跑步，先不要開始計時。按住 UP 進活動設定，選 <span>Alerts</span> → <span>Add New</span> → <span>Run/Walk</span>。</li>
-    <li><b>跑步時看心率</b>跑步中按 UP 或 DOWN 換畫面。想改每一頁放哪些數字，用手機 Garmin Connect 裡的手錶設定。</li>
+  <p class="how">最大心率可以空著，先用 220 減年齡估算。</p>
+  <ol id="steps">
+    <li><div><h2>填最大心率</h2><p>在錶面按住 UP（左側中間），依序選 <span>User Profile</span> → <span>Heart Rate &amp; Power Zones</span> → <span>Heart Rate</span> → <span>Max. Heart Rate</span>。</p></div><div class="val" id="vMax"></div></li>
+    <li><div><h2>讓心率區間跟這裡一樣</h2><p>同一個選單選 <span>Zones</span> → <span>Based On</span> → <span>%Max. HR</span>。</p></div><div class="val" id="vZone"></div></li>
+    <li><div><h2>填睡眠時間</h2><p>按住 UP，選 <span>System</span> → <span>Sleep Mode</span> → <span>Schedule</span>，填平常上床和起床的時間。</p></div><div class="val" id="vBed"></div></li>
+    <li><div><h2>提醒自己跑一段、走一段</h2><p>按 START 選跑步，先不要開始計時。按住 UP 進活動設定，選 <span>Alerts</span> → <span>Add New</span> → <span>Run/Walk</span>。</p></div><div class="val"><small>適合誰</small><b>還不能連續跑</b><small>30 分鐘的人，其他人可以跳過</small></div></li>
+    <li><div><h2>選跑步時要看的數字</h2><p>跑步中按 UP 或 DOWN 換畫面。想改每一頁放哪些數字，用手機 Garmin Connect 裡的手錶設定。</p></div><div class="val"><small>第一頁放</small><b>心率、配速</b><small>步頻放第二頁就好</small></div></li>
   </ol>
   <p class="how">步驟依官方英文手冊（2025 年 6 月版），中文選單的名稱和更新後的位置可能不同。</p>
-  <h3 id="examT"></h3>
-  <p id="ask"></p>
-  <div id="opts"></div>
-  <p id="ans" role="status"></p>
-  <button id="nextQ" hidden></button>
+</section>
+
+<section id="rule">
+  <h2>戴著睡三週，數字才會到齊</h2>
+  <div class="cols">
+    <p><strong>HRV 狀態要等三週。</strong>它要先累積你自己的睡眠資料，剛買來看不到很正常。</p>
+    <p><strong>找不到，不一定是你漏看。</strong>165 的手冊裡沒有「訓練準備度」和「訓練狀態」，網路教學說的可能是別款手錶。</p>
+    <p><strong>分數和感覺不同，聽身體的。</strong>分數是從手腕的心跳和動作推估的，不是醫療檢查。身體持續不舒服，請看醫師。</p>
+  </div>
+</section>
+
+<section id="map">
+  <h2>想知道什麼，就看哪個數字</h2>
+  <p>左邊是你的疑問，中間是手錶上的名稱，右邊回去看怎麼用。</p>
+  <div id="find"></div>
 </section>
 
 <section id="next">
-  <h2>換你去跑了</h2>
-  <p>九段的重點，都整理成一張可以帶走的小抄。</p>
+  <h2>設定好了，換你去跑</h2>
+  <p>跑步時會用到的重點，都整理成一張可以帶走的小抄。</p>
   <p><a class="go" href="notes.html#final">看我的總整理</a></p>
   <ol id="chap"></ol>
 </section>
 </main>
-<script src="js/common.js?v=6"></script>
-<script src="js/watch.js?v=6"></script>
-<script src="js/notes.js?v=6"></script>
+<script src="js/common.js?v=7"></script>
+<script src="js/watch.js?v=7"></script>
+<script src="js/notes.js?v=7"></script>
 </body>
 </html>

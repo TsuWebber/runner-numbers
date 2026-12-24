@@ -144,4 +144,9 @@
   C.options($('opts'), OPTS, [0, 1, 2]);
   $('opts').onclick = e => { const b = e.target.closest('button'); if (!b) return; pick = +b.dataset.i; [...$('opts').children].forEach(x => x.setAttribute('aria-pressed', x === b)); $('ans').textContent = reply(); };
   C.demo({ bed: '作息' }, read); mine(); C.map($('chap'), 5);
+
+  // 開場的猜題：[選項, 回饋]，正解固定寫在第二個，顯示順序另外排
+  C.guess([['照練，睡不好是小事', '睡太少，身體還沒恢復完，硬練效果差，也更累。今天改成輕鬆跑或休息。'],
+    ['改成輕鬆跑或休息，今晚早點睡', '對。一晚沒睡好不用慌，強度課往後移就好。'],
+    ['今天休息，明天練兩倍補回來', '休息可以，但不用加倍補。一次練太重，要等更久才恢復。']], [1, 2, 0]);
 })();

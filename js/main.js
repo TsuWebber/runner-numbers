@@ -82,9 +82,6 @@
   const fit = () => { S.size(); cw = $('chart').clientWidth; ch = $('chart').clientHeight; mark = ''; };
   new ResizeObserver(fit).observe($('stage')); fit();
   $('ctl').oninput = e => { if (lab) setPace(-e.target.value); };
-  $('slow').onclick = () => lab && setPace(lab.pace + 15);
-  $('fast').onclick = () => lab && setPace(lab.pace - 15);
-  $('again').onclick = reset;
   $('skip').onclick = () => { const s = $('story'); scrollTo({ top: s.offsetTop + (s.offsetHeight - innerHeight) * .8 }); };
   requestAnimationFrame(frame);
 
@@ -119,4 +116,9 @@
 
   Common.map($('chap'), 1);
   window.__lab = () => lab;
+
+  // 開場的猜題：[選項, 回饋]，正解固定寫在第二個，顯示順序另外排
+  Common.guess([['再快一點，心率還很低', '先不要。心率比腿慢，要一到三分鐘才跟上。現在加速，等一下會更喘。'],
+    ['先放慢，心率還沒跟上', '對。剛起跑的低心率不能當作可以加速。先放慢，過幾分鐘再看。'],
+    ['維持 5:00，感覺很輕鬆', '現在輕鬆，是因為心率還沒跟上。維持 5:00，心率會繼續往上，不到四分鐘就想停。']], [1, 0, 2]);
 })();

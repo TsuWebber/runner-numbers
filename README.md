@@ -12,7 +12,7 @@
 python3 -m http.server 4165
 ```
 
-打開 http://localhost:4165 就會看到第 1 段。
+打開 http://localhost:4165 就會看到首頁，從五個時刻選一個開始。
 
 ## 文件
 

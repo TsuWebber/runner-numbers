@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>起跑太快｜跑者的數字</title>
-<meta name="description" content="陪小安跑一趟，親手調整配速，理解心率為什麼會慢半拍，以及新手該跑多快。">
+<meta name="description" content="剛起跑心率才 126，可以再快一點嗎？親手調整配速，看懂心率為什麼會慢半拍。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="起跑太快｜跑者的數字">
-<meta property="og:description" content="陪小安跑一趟，親手調整配速，理解心率為什麼會慢半拍，以及新手該跑多快。">
+<meta property="og:description" content="剛起跑心率才 126，可以再快一點嗎？親手調整配速，看懂心率為什麼會慢半拍。">
 <meta property="og:url" content="https://runner-numbers.github.io/too-fast.html">
 <meta property="og:image" content="https://runner-numbers.github.io/og.png">
 <meta property="og:image:width" content="1200">
@@ -15,11 +15,38 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Noto+Sans+TC:wght@400;700;900&display=swap">
-<link rel="stylesheet" href="css/style.css?v=6">
-<link rel="stylesheet" href="css/notes.css?v=6">
+<link rel="stylesheet" href="css/style.css?v=7">
+<link rel="stylesheet" href="css/notes.css?v=7">
 </head>
 <body>
 <main>
+<section class="moment" aria-label="跑步中">
+  <div>
+    <div>
+      <h1>心率才 126，可以再跑快一點嗎？</h1>
+      <div class="readout">
+        <p>小安起跑 20 秒，手錶上的畫面（示意）</p>
+        <dl>
+          <div><dt>配速</dt><dd>5:00</dd></div>
+          <div><dt>心率</dt><dd>126<small>下</small></dd></div>
+          <div><dt>心率區間</dt><dd>2</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="guess">
+      <h2>先猜猜看，現在該怎麼跑？</h2>
+      <div class="opts" id="guess"></div>
+      <p id="guessA" role="status"></p>
+      <dl class="why" id="guessW" hidden>
+        <div><dt>配速 5:00</dt><dd>跑 1 公里要 5 分鐘。對剛開始跑的小安來說很快。</dd></div>
+        <div><dt>心率 126 下</dt><dd>現在每分鐘跳 126 下，還在往上爬，不是最後的數字。</dd></div>
+        <div><dt>心率區間 2</dt><dd>看起來是輕鬆的強度，但心率要一到三分鐘才跟得上。</dd></div>
+      </dl>
+      <p><a class="go" href="#story">往下看，接下來四分鐘會怎樣</a></p>
+    </div>
+  </div>
+</section>
+
 <section id="story" aria-label="起跑太快">
   <div id="stage">
     <div id="view">
@@ -32,7 +59,7 @@
       <div id="say" aria-hidden="true"></div>
       <div id="words">
         <div class="cap on">
-          <h1>起跑太快</h1>
+          <h2>起跑太快</h2>
           <p>小安第一次晨跑，精神很好。往下捲，時間就會往前走。</p>
           <button id="skip" class="ghost">略過故事，直接操作</button>
         </div>
@@ -44,9 +71,8 @@
           <h2 id="labT">換你帶小安跑</h2>
           <p id="tip" aria-live="polite"></p>
           <label for="ctl">調整配速（時間快轉 15 倍）</label>
-          <div class="row"><button id="slow" aria-label="每公里放慢 15 秒">慢</button><input type="range" id="ctl" min="-630" max="-270" step="5" value="-300"><button id="fast" aria-label="每公里加快 15 秒">快</button></div>
+          <div class="row"><span aria-hidden="true">慢</span><input type="range" id="ctl" min="-630" max="-270" step="5" value="-300"><span aria-hidden="true">快</span></div>
           <div id="hold"><i></i><span></span></div>
-          <button id="again" class="ghost">從喘的時候重來</button>
         </div>
       </div>
     </div>
@@ -93,10 +119,10 @@
   <ol id="chap"></ol>
 </section>
 </main>
-<script src="js/common.js?v=6"></script>
-<script src="js/model.js?v=6"></script>
-<script src="js/runner.js?v=6"></script>
-<script src="js/main.js?v=6"></script>
-<script src="js/notes.js?v=6"></script>
+<script src="js/common.js?v=7"></script>
+<script src="js/model.js?v=7"></script>
+<script src="js/runner.js?v=7"></script>
+<script src="js/main.js?v=7"></script>
+<script src="js/notes.js?v=7"></script>
 </body>
 </html>

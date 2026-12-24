@@ -6,9 +6,8 @@
 #hud:empty{display:none}#hud{gap:30px}#hud div{min-width:84px}
 #tip{min-height:5em}
 #ctl2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-#gap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:4px}
-#gap button{padding:0;border-radius:12px;min-height:48px;background:#fff;color:var(--ink)}
-#gap button[aria-pressed=true]{background:var(--ink);color:#fff}
+#gap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:4px}
+#gap button{padding:0}
 #loads{display:grid;gap:16px;margin-block:28px 22px}
 .load{display:grid;grid-template-columns:15em 5em minmax(0,1fr);gap:4px 24px;align-items:center}
 .load p{margin:0;line-height:1.4}.load strong{display:block;font-size:19px}

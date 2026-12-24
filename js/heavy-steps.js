@@ -69,7 +69,7 @@
   new ResizeObserver(fit).observe($('stage')); fit();
   const setCad = v => { cad = Math.min(190, Math.max(140, v)); touched = true; $('cad').value = cad; $('cadL').textContent = `步頻：每分鐘 ${cad} 步`; };
   $('cadL').textContent = `步頻：每分鐘 ${cad} 步`;
-  $('cad').oninput = e => setCad(+e.target.value); $('less').onclick = () => setCad(cad - 1); $('more').onclick = () => setCad(cad + 1);
+  $('cad').oninput = e => setCad(+e.target.value);
   $('skip').onclick = () => { const s = $('story'); scrollTo({ top: s.offsetTop + (s.offsetHeight - innerHeight) * .85 }); };
   requestAnimationFrame(frame);
 
@@ -108,4 +108,9 @@
   $('opts').onclick = e => { const b = e.target.closest('button'); if (!b) return; pick = +b.dataset.i; [...$('opts').children].forEach(x => x.setAttribute('aria-pressed', x === b)); $('ans').textContent = reply(); };
   C.demo({ steps: '步頻和配速' }, keep); mine(); C.map($('chap'), 3);
   window.__ch4 = () => ({ cad, show, on: G.on, hud: $('hud').innerText.replace(/\n/g, ' ') });
+
+  // 開場的猜題：[選項, 回饋]，正解固定寫在第二個，顯示順序另外排
+  C.guess([['直接拉到 180 步，跟選手一樣', '180 是觀察頂尖選手比賽得來的，他們跑得快很多。一次先加 5% 就好。'],
+    ['速度不變，步子縮小，先試 160 步', '對。152 多 5% 大約是 160。步子小一點，每一步就輕一點。'],
+    ['步子跨大一點，少踩幾步', '跨得越大，身體彈得越高，落地也越重。速度不變時，步子要縮小。']], [0, 1, 2]);
 })();

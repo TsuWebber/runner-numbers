@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /tests.html
+
+Sitemap: https://runner-numbers.github.io/sitemap.xml

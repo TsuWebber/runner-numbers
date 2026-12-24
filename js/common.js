@@ -33,6 +33,11 @@ window.Common = (() => {
   const cadence = n => { const now = n * 2, odd = now < 130, fast = now >= 170; return { now, odd, fast, goal: odd ? 160 : fast ? now : Math.min(175, Math.round(now * 1.05)) }; };
   // 選項的顯示順序；data-i 仍是原本的編號，回覆才對得上
   const options = (el, list, order) => { el.innerHTML = order.map(i => `<button data-i="${i}" aria-pressed="false">${list[i]}</button>`).join(''); };
+  // 開場的猜題（#guess、#guessA、#guessW）：list 是 [選項, 回饋]，選了才出現回饋和數字說明。文字寫小安，這裡會換成現在的主角
+  const guess = (list, order) => {
+    const el = document.getElementById('guess'); options(el, list.map(x => x[0]), order);
+    el.onclick = e => { const b = e.target.closest('button'); if (!b) return; [...el.children].forEach(x => x.setAttribute('aria-pressed', x === b)); document.getElementById('guessA').textContent = list[+b.dataset.i][1].replaceAll(NAMES.f, name); document.getElementById('guessW').hidden = false; };
+  };
   // 手機橫放時高度不夠，圖和操作放不下，請讀者轉直
   const turn = () => {
     const story = document.getElementById('story'), stage = document.getElementById('stage'); if (!stage) return;
@@ -48,11 +53,23 @@ window.Common = (() => {
   turn();
   const bpm = f => Math.round((me.max || 220 - me.age) * f);
   const CHAPTERS = [
-    ['出門前', '最大心率、心率區間', 'index.html'], ['起跑太快', '配速、心率、體感', 'too-fast.html'], ['慢下來', '有氧、無氧、輕鬆與強度', 'slow-down.html'],
-    ['腳步變重', '步頻、步幅、觸地時間', 'heavy-steps.html'], ['跑完', '訓練刺激、恢復時間', 'after-run.html'], ['睡一覺', '睡眠時數、規律、階段', 'sleep.html'],
-    ['隔天早上', '靜止心率、HRV', 'morning.html'], ['四週後', '週跑量、進步趨勢', 'four-weeks.html'], ['戴上手錶', '用 Forerunner 165 驗收', 'watch.html']];
-  const map = (el, here) => { el.innerHTML = CHAPTERS.map(([t, d, url], i) => `<li class="${i === here ? 'now' : ''}"><i aria-hidden="true">${i + 1}</i><b>${url && i !== here ? `<a href="${url}">${t}</a>` : t}</b>${d}${i === here ? '（你在這裡）' : ''}</li>`).join(''); };
-  // 主角是小安（女生）或小帥（男生）：只換名字和樣子（css 的 .pony 馬尾），不影響任何算法。第一次進首頁會先問
+    ['出門前', '最大心率、心率區間', 'before-run.html'], ['起跑太快', '配速、心率、體感', 'too-fast.html'], ['慢下來', '有氧、無氧、輕鬆與強度', 'slow-down.html'],
+    ['腳步變重', '步頻、步幅、觸地時間', 'heavy-steps.html'], ['跑完', '訓練效果、恢復時間', 'after-run.html'], ['睡一覺', '睡眠時數、規律、階段', 'sleep.html'],
+    ['隔天早上', '靜止心率、HRV', 'morning.html'], ['四週後', '週跑量、進步趨勢', 'four-weeks.html'], ['設定手錶', 'Forerunner 165 設定步驟', 'watch.html']];
+  // 五個時刻＋附錄：[名稱, 跑者當下的問題, 收錄哪幾段（CHAPTERS 的編號）]。段落編號不能重排，runner-seen 存的就是它
+  const MOMENTS = [
+    ['出門前', '心率區間怎麼抓？朋友的數字能照抄嗎？', [0]],
+    ['跑步中', '配速、心率、步頻一直跳，到底要看哪個？', [1, 2, 3]],
+    ['跑完看紀錄', '訓練效果、恢復時間，這些數字在說什麼？', [4]],
+    ['隔天睡醒', '看了 HRV、靜止心率和電量，今天能練嗎？', [5, 6]],
+    ['跑一個月後', '跑量怎麼加？怎麼知道自己有進步？', [7]],
+    ['附錄：設定手錶', '剛買錶，要怎麼把設定調對？', [8]]];
+  const map = (el, here) => {
+    const one = i => { const [t, d, url] = CHAPTERS[i], on = i === here; return `<li class="${on ? 'now' : ''}"${on ? ' aria-current="page"' : ''}><i aria-hidden="true">${i + 1}</i><b>${on ? t : `<a href="${url}">${t}</a>`}</b>${d}${on ? '（你在這裡）' : ''}</li>`; };
+    const box = document.createElement('details'); box.className = 'all'; box.innerHTML = `<summary>看全部 ${CHAPTERS.length} 段</summary>`; el.before(box); box.append(el);
+    el.innerHTML = MOMENTS.map(([t, , a]) => `<li class="when${a.includes(here) ? ' in' : ''}"><strong>${t}</strong><ol>${a.map(one).join('')}</ol></li>`).join('');
+  };
+  // 主角是小安（女生）或小帥（男生）：只換名字和樣子（css 的 .pony 馬尾），不影響任何算法。預設小安，想換的人在首頁換
   // HTML 裡一律寫小安，這裡統一換；JS 裡的文字用 C.name
   if (name !== NAMES.f) {
     const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, n => n.parentNode.closest('script,style') ? 2 : 1);
@@ -61,14 +78,5 @@ window.Common = (() => {
   }
   const look = () => document.documentElement.classList.toggle('her', me.who === 'f');
   look(); addEventListener('me-change', look);
-  const face = f => `<svg viewBox="-75 -150 150 150" aria-hidden="true">${f ? '<path d="M14-130C50-146 62-104 44-70C42-90 34-104 16-112Z" fill="#23130d"/>' : ''}<path d="M-62 0V-34Q-60-66-24-70H24Q60-66 62-34V0Z" fill="#fff"/><path d="M-11-86V-66Q0-56 11-66V-86Z" fill="#a9653f"/><circle cx="0" cy="-108" r="27" fill="#cf8558"/><path d="M-29-106C-34-148 34-148 29-106C22-124-14-128-29-106Z" fill="#23130d"/><path d="M-14-106h9M5-106h9" stroke="#23130d" stroke-width="3" stroke-linecap="round"/><path d="M-6-93q6 5 12 0" stroke="#4a1512" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
-  const askWho = () => {
-    const d = document.createElement('dialog'); d.id = 'who'; d.setAttribute('aria-labelledby', 'whoT');
-    d.innerHTML = `<h2 id="whoT" tabindex="-1" autofocus>這次跟誰一起跑？</h2><p>選一個人陪你跑完九段。之後在最上面也能換。</p><div>${[['m', '男生'], ['f', '女生']].map(([v, t]) => `<button data-v="${v}" aria-pressed="${has('who') && me.who === v}">${face(v === 'f')}<span>${NAMES[v]}<small>${t}</small></span></button>`).join('')}</div><p class="aside">只換名字和樣子。課程的算法男女都一樣，重點是換成你自己的數字。</p>`;
-    d.onclick = e => { const b = e.target.closest('button'); if (b) { save({ who: b.dataset.v }); d.close(); if (NAMES[me.who] !== name) location.reload(); } };
-    d.onclose = () => d.remove();
-    document.body.append(d); d.showModal();
-  };
-  if (document.getElementById('stage') && !has('who') && /^(index\.html)?$/.test(location.pathname.split('/').pop())) askWho();
-  return { name, askWho, get me() { return me; }, save, has, demo, options, cadence, bpm, map, CHAPTERS };
+  return { name, NAMES, get me() { return me; }, save, has, demo, options, guess, cadence, bpm, map, CHAPTERS, MOMENTS };
 })();

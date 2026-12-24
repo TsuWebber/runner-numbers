@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>隔天早上｜跑者的數字</title>
-<meta name="description" content="起床先數心跳。看懂靜止心率和 HRV，學會用自己的平常值決定今天練、減量還是休息。">
+<meta name="description" content="靜止心率比平常多 8 下，今天能練嗎？看懂靜止心率、HRV 和 Body Battery，決定照練、減量還是休息。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="隔天早上｜跑者的數字">
-<meta property="og:description" content="起床先數心跳。看懂靜止心率和 HRV，學會用自己的平常值決定今天練、減量還是休息。">
+<meta property="og:description" content="靜止心率比平常多 8 下，今天能練嗎？看懂靜止心率、HRV 和 Body Battery，決定照練、減量還是休息。">
 <meta property="og:url" content="https://runner-numbers.github.io/morning.html">
 <meta property="og:image" content="https://runner-numbers.github.io/og.png">
 <meta property="og:image:width" content="1200">
@@ -15,12 +15,39 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Noto+Sans+TC:wght@400;700;900&display=swap">
-<link rel="stylesheet" href="css/style.css?v=6">
-<link rel="stylesheet" href="css/morning.css?v=6">
-<link rel="stylesheet" href="css/notes.css?v=6">
+<link rel="stylesheet" href="css/style.css?v=7">
+<link rel="stylesheet" href="css/morning.css?v=7">
+<link rel="stylesheet" href="css/notes.css?v=7">
 </head>
 <body>
 <main>
+<section class="moment" aria-label="隔天睡醒">
+  <div>
+    <div>
+      <h1>靜止心率比平常多 8 下，今天能練嗎？</h1>
+      <div class="readout">
+        <p>小安今早手錶上的紀錄（示意），今天排了強度課</p>
+        <dl>
+          <div><dt>靜止心率</dt><dd>66<small>下</small></dd></div>
+          <div><dt>HRV 狀態</dt><dd>不平衡</dd></div>
+          <div><dt>Body Battery</dt><dd>42</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="guess">
+      <h2>先猜猜看，今天該怎麼做？</h2>
+      <div class="opts" id="guess"></div>
+      <p id="guessA" role="status"></p>
+      <dl class="why" id="guessW" hidden>
+        <div><dt>靜止心率 66 下</dt><dd>小安平常是 58，今早多了 8 下。多 5 下以上就要留意。</dd></div>
+        <div><dt>HRV 狀態 不平衡</dt><dd>最近七天的平均，離開了小安自己平常的範圍。</dd></div>
+        <div><dt>Body Battery 42</dt><dd>手錶用 HRV、壓力、睡眠和活動推估的剩餘體能，5 到 100。早上通常是一天裡比較高的時候，42 偏少。</dd></div>
+      </dl>
+      <p><a class="go" href="#story">往下看，心跳怎麼透露身體的狀況</a></p>
+    </div>
+  </div>
+</section>
+
 <section id="story" aria-label="隔天早上">
   <div id="stage">
     <div id="view">
@@ -28,7 +55,7 @@
       <div id="hud"></div>
       <div id="words">
         <div class="cap on">
-          <h1>隔天早上</h1>
+          <h2>隔天早上</h2>
           <p>鬧鐘響了，今天排了強度課。小安還沒下床，先閉著眼睛數心跳。身體準備好了嗎？</p>
           <button id="skip" class="ghost">略過故事，直接操作</button>
         </div>
@@ -95,9 +122,9 @@
   <ol id="chap"></ol>
 </section>
 </main>
-<script src="js/common.js?v=6"></script>
-<script src="js/pulse.js?v=6"></script>
-<script src="js/morning.js?v=6"></script>
-<script src="js/notes.js?v=6"></script>
+<script src="js/common.js?v=7"></script>
+<script src="js/pulse.js?v=7"></script>
+<script src="js/morning.js?v=7"></script>
+<script src="js/notes.js?v=7"></script>
 </body>
 </html>

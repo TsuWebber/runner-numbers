@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>出門前｜跑者的數字</title>
+<meta name="description" content="朋友都用心率 150 跑，可以照抄嗎？看懂最大心率和心率區間，算出你自己的輕鬆跑範圍。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="出門前｜跑者的數字">
+<meta property="og:description" content="朋友都用心率 150 跑，可以照抄嗎？看懂最大心率和心率區間，算出你自己的輕鬆跑範圍。">
+<meta property="og:url" content="https://runner-numbers.github.io/before-run.html">
+<meta property="og:image" content="https://runner-numbers.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="css/style.css?v=7">
+<link rel="stylesheet" href="css/before-run.css?v=7">
+<link rel="stylesheet" href="css/notes.css?v=7">
+</head>
+<body>
+<main>
+<section class="moment dark" aria-label="出門前">
+  <div>
+    <div>
+      <h1>朋友都用心率 150 跑，我可以照抄嗎？</h1>
+      <div class="readout">
+        <p>朋友阿哲 22 歲，手錶上的跑步畫面（示意）</p>
+        <dl>
+          <div><dt>心率</dt><dd>150<small>下</small></dd></div>
+          <div><dt>心率區間</dt><dd>3</dd></div>
+          <div><dt>最大心率</dt><dd>198<small>下</small></dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="guess">
+      <h2>先猜猜看，35 歲的小安照著 150 跑，會怎樣？</h2>
+      <div class="opts" id="guess"></div>
+      <p id="guessA" role="status"></p>
+      <dl class="why" id="guessW" hidden>
+        <div><dt>心率 150 下</dt><dd>阿哲的心臟每分鐘跳 150 下。</dd></div>
+        <div><dt>心率區間 3</dt><dd>150 是阿哲最大心率的 76%。70% 到 80% 就是區間 3，中等強度。</dd></div>
+        <div><dt>最大心率 198 下</dt><dd>用 220 − 22 歲估算的，每個人不一樣。</dd></div>
+      </dl>
+      <p><a class="go" href="#story">往下看，為什麼同樣 150 差這麼多</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="story" aria-label="出門前">
+  <div id="stage">
+    <div id="view">
+      <svg id="tower" aria-hidden="true"></svg>
+      <svg id="scene" aria-hidden="true"></svg>
+      <div id="say" aria-hidden="true"></div>
+      <div id="words">
+        <div class="cap on">
+          <h2>出門前</h2>
+          <p>小安要第一次晨跑。朋友阿哲傳來訊息：「我都用心率 150 跑，你也試試。」這個數字，可以照抄嗎？</p>
+          <button id="skip" class="ghost">略過故事，直接操作</button>
+        </div>
+        <div class="cap"><h2>心率有天花板</h2><p>心臟每分鐘最多能跳幾下，就是<strong>最大心率</strong>。把它想成一棟樓的天花板，跑得再拚也上不去。小安 35 歲，天花板大約是 185。</p></div>
+        <div class="cap"><h2>每一層，感覺不同</h2><p>從天花板往下，每 10% 切一層，就是五個<strong>心率區間</strong>。在二樓可以聊天，到四樓只擠得出幾個字。</p></div>
+        <div class="cap"><h2>同樣 150，不同樓層</h2><p>阿哲 22 歲，天花板約 198，150 在三樓。小安的天花板比較低，150 已經到四樓。同一個數字，小安會吃力得多。</p></div>
+        <div class="cap"><h2>天花板高，不代表比較強</h2><p>天花板多半由年齡和天生體質決定，練習很難把它墊高。練習改變的是：跑一樣快，你卻待在更低的樓層。</p></div>
+        <div class="cap" id="lab">
+          <h2 id="labT">蓋出你的大樓</h2>
+          <p id="tip" aria-live="polite"></p>
+          <label for="ageR" id="ageL"></label>
+          <input type="range" id="ageR" min="10" max="90" step="1">
+          <label for="hrR" id="hrL"></label>
+          <input type="range" id="hrR" min="60" step="1">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="map">
+  <h2>150 在幾樓，要看是誰的樓</h2>
+  <p>直的看：同一個年齡，心率越高，樓層越高。橫的看：同一個心率，年齡越大，樓層越高。</p>
+  <table id="grid"><thead></thead><tbody></tbody></table>
+  <p class="note">最大心率以 220 − 年齡估算。同年齡的人，實際值也可能差十下以上。</p>
+</section>
+
+<section id="rule">
+  <h2>先知道天花板，再看心率</h2>
+  <div class="cols">
+    <p><strong>先估一個。</strong>用 220 − 年齡當起點就好，不用為了測出最大心率去衝極限。</p>
+    <p><strong>跑一陣子再修正。</strong>如果認真跑時，手錶好幾次出現更高的心率，就把天花板往上調。只跳一次的怪數字先別理它。</p>
+    <p><strong>對不上，就信身體。</strong>能輕鬆講完整句話，就是二樓，不管手錶顯示多少。</p>
+  </div>
+</section>
+
+<section id="quiz">
+  <h2>你的出門小抄</h2>
+  <p>填一次，後面每一段都會用你的數字。只存在這台裝置的瀏覽器裡。</p>
+  <div id="me">
+    <div><label for="age">年齡</label><input id="age" type="number" inputmode="numeric" min="10" max="90"></div>
+    <div><label for="maxhr">最大心率（知道再填）</label><input id="maxhr" type="number" inputmode="numeric" min="120" max="230" aria-describedby="err"></div>
+  </div>
+  <p id="err" role="status"></p>
+  <div id="kind" class="seg" role="group" aria-label="今天要跑哪一種"><button data-k="0">今天輕鬆跑</button><button data-k="1">今天強度課</button></div>
+  <div id="card"><p id="easy"><span></span><b></b></p><p id="todo"></p></div>
+  <div id="mine"></div>
+  <p class="how">有些藥物會壓低心率，例如部分降血壓藥，這時公式就不準。正在服藥、有心臟病史或運動時會胸痛，先問過醫師再開始跑。</p>
+  <h3>用你的數字判斷</h3>
+  <p id="ask"></p>
+  <div id="opts"></div>
+  <p id="ans" role="status"></p>
+</section>
+
+<section id="next">
+  <h2>數字準備好了，出門吧</h2>
+  <p><a class="go" href="too-fast.html">下一段：起跑太快</a></p>
+  <ol id="chap"></ol>
+</section>
+</main>
+<script src="js/common.js?v=7"></script>
+<script src="js/model.js?v=7"></script>
+<script src="js/runner.js?v=7"></script>
+<script src="js/before-run.js?v=7"></script>
+<script src="js/notes.js?v=7"></script>
+</body>
+</html>

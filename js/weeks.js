@@ -126,4 +126,9 @@
   C.options($('opts'), OPTS, [1, 0, 2]);
   $('opts').onclick = e => { const b = e.target.closest('button'); if (!b) return; choice = +b.dataset.i; [...$('opts').children].forEach(x => x.setAttribute('aria-pressed', x === b)); $('ans').textContent = reply(); };
   C.demo({ weeks: '跑量' }, () => read(true)); read(false); C.map($('chap'), 7);
+
+  // 開場的猜題：[選項, 回饋]，正解固定寫在第二個，顯示順序另外排
+  C.guess([['沒有，VO2 Max 幾乎沒動', 'VO2 Max 變得慢，一個月看不太出來。先看同樣心率跑多快：每公里快了 16 秒。'],
+    ['有，同樣的心率跑得比較快', '對。心臟一樣用力，每公里卻快了 16 秒，這就是進步。'],
+    ['看不出來，下週多跑一半再說', '不用多跑一半，加太快疲勞會累積，反而變慢。數字裡已經看得到進步了。']], [1, 2, 0]);
 })();

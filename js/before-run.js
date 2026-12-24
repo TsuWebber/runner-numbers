@@ -123,4 +123,9 @@
   $('opts').onclick = e => { const b = e.target.closest('button'); if (!b) return; pick = +b.dataset.i; [...$('opts').children].forEach(x => x.setAttribute('aria-pressed', x === b)); $('ans').textContent = reply(); };
   C.demo({ age: '年齡' }, read); sync(); C.map($('chap'), 0);
   requestAnimationFrame(frame);
+
+  // 開場的猜題：[選項, 回饋]，正解固定寫在第二個，顯示順序另外排
+  C.guess([['一樣累，數字相同，強度就相同', '不一樣。強度要看 150 占自己最大心率的幾成。小安 35 歲，150 已經到區間 4，會很喘。'],
+    ['比阿哲累，要換成自己的數字', '對。小安的最大心率大約 185，150 已經到區間 4。所以要先算出自己的區間。'],
+    ['比阿哲輕鬆，年紀大心跳比較慢', '相反。年紀越大，最大心率通常越低，所以同樣 150，小安離上限更近，會更喘。']], [2, 0, 1]);
 })();

@@ -59,19 +59,19 @@
     ['跑完和恢復', [
       ['訓練負荷', '', '跟自己的上一週比，不要突然變多。', 5],
       ['超補償', '', '變強發生在休息時，不是跑步當下。', 5],
-      ['訓練效果', 'Training Effect', '3 到 3.9 分代表有進步，5 分是過頭了。', 9],
-      ['恢復時間', 'Recovery Time', '這段時間可以休息或輕鬆跑。', 9]]],
+      ['訓練效果', 'Training Effect', '3 到 3.9 分代表有進步，5 分是過頭了。', 5],
+      ['恢復時間', 'Recovery Time', '這段時間可以休息或輕鬆跑。', 5]]],
     ['睡覺時', [
       ['淺睡', 'Light', '佔整晚一半以上，很正常。', 6],
       ['深睡', 'Deep', '大多在前半夜。', 6],
       ['做夢睡眠', 'REM', '大多在後半夜，太早起就會少掉。', 6],
-      ['睡眠分數', 'Sleep Score', '80 分以上算良好。', 9]]],
+      ['睡眠分數', 'Sleep Score', '80 分以上算良好。', 6]]],
     ['早上和平常', [
       ['靜止心率', 'Resting HR', `${C.has('rest') ? '你' : C.name}平常 ${rest}，到 ${rest + 5} 以上要留意。`, 7],
       ['HRV', '心率變異度', '比自己的平常低，可能還沒恢復。不要跟別人比。', 7],
-      ['HRV 狀態', 'HRV Status', '「平衡」就是在平常範圍內。', 9],
-      ['壓力', 'Stress', '量的是身體反應，不是心情。', 9],
-      ['Body Battery', '身體能量', '睡覺和休息時上升，跑步和壓力大時下降。', 9]]],
+      ['HRV 狀態', 'HRV Status', '「平衡」就是在平常範圍內。', 7],
+      ['壓力', 'Stress', '量的是身體反應，不是心情。', 7],
+      ['Body Battery', '身體能量', '睡覺和休息時上升，跑步和壓力大時下降。', 7]]],
     ['看有沒有進步', [
       ['週跑量', '', '慢慢加，每週最多一成左右。', 8],
       ['同心率配速', '', '隔四週比一次，變快就是進步。', 8],
@@ -90,13 +90,13 @@
   window.Final = { TERMS, BENCH, WHEN }; // 給 pics.js 做圖用
   $('final').querySelector('tbody').innerHTML = WHEN.map(([w, n, d, e]) => `<tr><th scope="row">${w}</th><td>${n}</td><td><b>${d}</b>${e}</td></tr>`).join('');
   const lack = [N.own() ? '' : '年齡', C.has('rest') ? '' : '靜止心率'].filter(Boolean);
-  $('whose').innerHTML = lack.length ? `${lack.join('和')}還是${C.name}的例子。${N.own() ? '' : '<a href="index.html#me">填年齡</a>　'}${C.has('rest') ? '' : '<a href="morning.html#me">填靜止心率</a>'}` : '心率都是用你填的數字算的。';
+  $('whose').innerHTML = lack.length ? `${lack.join('和')}還是${C.name}的例子。${N.own() ? '' : '<a class="pill" href="before-run.html#me">填年齡</a> '}${C.has('rest') ? '' : '<a class="pill" href="morning.html#me">填靜止心率</a>'}` : '心率都是用你填的數字算的。';
   const open = () => { $('final').hidden = false; $('peek').hidden = true; };
   if (!left.length || location.hash === '#final') open(); // notes.html#final 直接開到總整理
   $('peek').onclick = () => { open(); $('final').querySelector('h2').focus(); $('final').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };
 
   $('folds').innerHTML = N.LIST.map((n, i) => seen.includes(i)
-    ? `<details class="fold" style="--c:${n.c}"><summary>${N.art(i)}<h3>${i + 1}. ${name(i)}</h3><p>${n.q}</p><span></span></summary><div>${N.body(i)}<p style="margin:16px 0 0"><a href="${url(i)}">回去看這一段</a></p></div></details>`
-    : `<div class="fold no">${N.art(i)}<h3>${i + 1}. ${name(i)}</h3><p>還沒看</p><a href="${url(i)}">去看這一段</a></div>`).join('');
+    ? `<details class="fold" style="--c:${n.c}"><summary>${N.art(i)}<h3>${i + 1}. ${name(i)}</h3><p>${n.q}</p><span></span></summary><div>${N.body(i)}<p style="margin:16px 0 0"><a class="pill" href="${url(i)}">回去看這一段</a></p></div></details>`
+    : `<div class="fold no">${N.art(i)}<h3>${i + 1}. ${name(i)}</h3><p>還沒看</p><a class="pill" href="${url(i)}">去看這一段</a></div>`).join('');
   if (location.hash === '#final') $('final').scrollIntoView();
 })();
