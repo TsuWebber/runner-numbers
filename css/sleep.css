@@ -39,12 +39,8 @@
 .days i{position:absolute;inset-inline:0;background:var(--light);border:2px solid var(--ink);border-radius:8px}
 .names{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;padding:6px 10px 0;text-align:center;font-weight:700}
 .wk p{margin:6px 0 0}
-#rule{background:#17204a}
-#rule .aside{margin-top:22px;font-size:16px;color:#cfdcff}
-#rule h2,#rule .cols,#rule .aside{max-width:1180px}
 #quiz{background:var(--light)}
 #me input{width:210px}
-#mybed{margin-top:26px;padding:20px 18px;background:#fff;border-radius:16px}
 #two{display:flex;flex-wrap:wrap;gap:12px 64px;margin-top:22px;font-weight:700}
 #two p{margin:0}
 #two b{display:block;font-size:clamp(44px,8vw,92px);line-height:1.05}
@@ -52,3 +48,4 @@
 #sum{margin-top:16px;font-size:19px;font-weight:700}
 @media(max-width:999px){#hud{gap:6px}#hud b{font-size:28px}#hud span,#hud small{font-size:13px}#hud div{min-width:0}#tip{min-height:4.7em}#to{height:40px}#habits button{min-height:44px;font-size:15px;padding:0 12px}}
 @media(max-width:760px){.night{grid-template-columns:minmax(0,1fr)}.night .lanes{grid-column:1/-1;grid-row:2}.night p{grid-column:1/-1}#kinds{grid-template-columns:minmax(0,1fr)}#weeks{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){#me{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}#me input{width:100%;padding-inline:12px;font-size:22px}}

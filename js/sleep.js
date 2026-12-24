@@ -111,27 +111,21 @@
   // 規律：三種睡眠的差別、四種晚上
   const strip = (r, span = SPAN) => `<div class="strip" role="img" aria-label="睡著 ${N.hm(r.total)}，深睡 ${Math.round(r.deep)} 分，做夢 ${Math.round(r.rem)} 分">${r.parts.map(p => `<i class="${p.type}" style="left:${p.from / span * 100}%;width:${p.min / span * 100}%"></i>`).join('')}</div>`, lanes = r => `<div class="lanes"><div class="tags" aria-hidden="true"><span>淺睡</span><span>做夢</span><span>深睡</span></div>${r}</div>`;
   const mini = type => `<svg viewBox="0 0 320 170" aria-hidden="true"><defs>${DEFS}</defs><rect x="6" y="138" width="308" height="22" rx="8" fill="#f4f1ea"/>${person(82, 300, 138, 62, type)}<path d="M82 138V95q0-9 12-9H262q10 0 10 9V138Z" fill="${FILL[type]}"/>${doing(82, 300, 138, 62, type, 74)}</svg>`;
-  $('kinds').innerHTML = [['light', '淺睡', '身體放鬆，準備進入下一段', '容易，有聲音就醒', '整晚都有，占一半以上', '整晚變短，隔天沒精神'], ['deep', '深睡', '修補身體，恢復體力', '很難，醒來會昏沉', '前半夜', '腿的疲勞比較慢退'], ['rem', '做夢（REM）', '整理記憶，學會新東西', '中等，常記得夢', '後半夜，越晚越長', '早起或晚睡，最先少掉這段']]
-    .map(([t, n, a, b, c, d]) => `<div class="kind">${mini(t)}<h3>${n}</h3><dl><dt>在做什麼</dt><dd>${a}</dd><dt>叫得醒嗎</dt><dd>${b}</dd><dt>什麼時候最多</dt><dd>${c}</dd><dt>${t === 'rem' ? '什麼時候會少' : '少了會怎樣'}</dt><dd>${d}</dd></dl></div>`).join('');
+  $('kinds').innerHTML = [['light', '淺睡', '身體放鬆，準備進入下一段', '整晚變短，隔天沒精神'], ['deep', '深睡', '修補身體，大多在前半夜', '腿的疲勞比較慢退'], ['rem', '做夢（REM）', '整理記憶，大多在後半夜', '早起或晚睡，最先少掉']]
+    .map(([t, n, a, d]) => `<div class="kind">${mini(t)}<h3>${n}</h3><dl><dt>在做什麼</dt><dd>${a}</dd><dt>${t === 'rem' ? '什麼時候會少' : '少了會怎樣'}</dt><dd>${d}</dd></dl></div>`).join('');
   $('nights').innerHTML = [['10 點半上床，睡飽', 480, {}], ['12 點半上床', 360, {}], ['10 點半上床，喝了酒', 480, { drink: true }], ['10 點半上床，剛上完強度課', 480, { late: true }]].map(([t, m, o]) => { const r = N.sleep(m, o); return `<div class="night"><strong>${t}<small>睡著 ${N.hm(r.total)}</small></strong>${lanes(strip(r))}<p><span>深睡 <b>${pct(r, 'deep')}%</b></span><span>做夢 <b>${pct(r, 'rem')}%</b></span></p></div>`; }).join('');
   // 縱軸 22:00 到 13:00，共 900 分鐘
   const week = (t, days, note) => `<div class="wk"><strong>${t}</strong><div class="days" role="img" aria-label="${note}">${days.map(([a, b]) => `<div><i style="top:${(a + 120) / 9}%;height:${(b - a) / 9}%"></i></div>`).join('')}</div><div class="names">${[...'一二三四五六日'].map(d => `<span>${d}</span>`).join('')}</div><p>${note}</p></div>`;
   $('weeks').innerHTML = week('每天差不多', Array(7).fill([-60, 390]), '每天 23:00 上床，06:30 起床。') + week('平日少睡，假日狂補', [...Array(5).fill([30, 390]), [90, 765], [90, 765]], '平日 00:30 到 06:30，假日 01:30 到 12:45。');
 
   // 讀者自己的作息
-  const OPTS = ['照跑，用意志力撐過去', '改成 20 到 30 分鐘輕鬆跑，或直接休息', '喝杯咖啡提神，強度課照樣上'];
-  let pick = -1, my = {};
   const parse = v => { const [h, m] = v.split(':').map(Number); return h * 60 + m; }, span = (a, b) => (b - a + 1440) % 1440;
-  const reply = () => ['沒睡飽時，同樣的配速會覺得更累，恢復也比較慢。硬撐只是把洞挖得更深。', `對。強度課往後移一兩天就好。今晚 ${my.last} 前上床，先把睡眠補回來。`, '咖啡讓你感覺不累，但沒有幫你恢復。太晚喝，今晚還會更難睡。'][pick] || '';
   const mine = () => {
     const a = parse($('slp').value), b = parse($('wak').value), c = parse($('off').value), inBed = span(a, b), got = inBed - 15, need = C.me.age < 18 ? 8 : 7;
-    const last = N.clock(b - need * 60 - 15), gap = Math.abs((c - b + 720 + 1440) % 1440 - 720); my = { last };
-    const full = Math.max(SPAN, inBed); $('mybed').innerHTML = lanes(strip(N.sleep(inBed), full));
+    const last = N.clock(b - need * 60 - 15), gap = Math.abs((c - b + 720 + 1440) % 1440 - 720);
     $('got').textContent = N.hm(got); $('gotS').textContent = got >= need * 60 ? `有睡滿 ${need} 小時` : `比 ${need} 小時少 ${N.hm(need * 60 - got)}`;
     $('lastL').textContent = `想睡滿 ${need} 小時，最晚`; $('lastBed').textContent = last;
     $('sum').textContent = (got >= need * 60 ? '平日睡得夠。' : '平日睡得有點少，先提早 15 分鐘上床，習慣了再往前。') + (gap >= 90 ? `假日起床差了 ${N.hm(gap)}，像每週調一次時差，試著縮到 1 小時內。` : '平日和假日的起床時間很接近，繼續保持。');
-    const slip = inBed >= 360 ? 120 : 60;
-    $('ask').textContent = `昨晚拖到 ${N.clock(a + slip)} 才上床，${N.clock(b)} 還是得起床，只睡了大約 ${N.hm(got - slip)}。今天剛好排了強度課，怎麼辦？`; $('ans').textContent = reply();
   };
   $('slp').value = C.me.bed || '23:30'; $('wak').value = C.me.wake || '07:00'; $('off').value = C.me.wakeOff || '09:00';
   const read = () => {
@@ -141,9 +135,7 @@
     if (ok) { C.save({ bed: v[0], wake: v[1], wakeOff: v[2] }); mine(); }
   };
   ['slp', 'wak', 'off'].forEach(i => { $(i).oninput = read; });
-  C.options($('opts'), OPTS, [0, 1, 2]);
-  $('opts').onclick = e => { const b = e.target.closest('button'); if (!b) return; pick = +b.dataset.i; [...$('opts').children].forEach(x => x.setAttribute('aria-pressed', x === b)); $('ans').textContent = reply(); };
-  C.demo({ bed: '作息' }, read); mine(); C.map($('chap'), 5);
+  C.demo({ bed: '作息' }, read); mine();
 
   // 開場的猜題：[選項, 回饋]，正解固定寫在第二個，顯示順序另外排
   C.guess([['照練，睡不好是小事', '睡太少，身體還沒恢復完，硬練效果差，也更累。今天改成輕鬆跑或休息。'],

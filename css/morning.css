@@ -8,18 +8,15 @@
 #acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 #acts[hidden],#more[hidden]{display:none}
 #acts button{padding:0}
-#table{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-block:24px 56px}
+#table{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-block:24px 0}
 .act{padding:20px 22px;border-radius:16px;color:var(--ink)}
 .act b{display:block;font-size:34px;line-height:1.15}.act span{font-weight:700}.act p{margin:8px 0 0}
-.act.go{background:#bfe8cf}.act.less{background:#ffe08a}.act.rest{background:#ffb3bf}
+.act.a-go{background:#bfe8cf}.act.a-less{background:#ffe08a}.act.a-rest{background:#ffb3bf}
 #days{display:grid;gap:22px;margin-block:24px 16px}
 .day{display:grid;grid-template-columns:14em minmax(0,1fr) 12em;gap:6px 26px;align-items:center}
 .day strong{font-size:19px;line-height:1.35}
 .day svg{display:block;width:100%;height:72px;background:var(--sky);border-radius:10px}
 .day p{margin:0;line-height:1.45}.day p b{font-size:24px}
-#rule{background:#6b1230}
-#rule .aside{margin-top:22px;font-size:16px;color:#ffdccb}
-#rule h2,#rule .cols,#rule .aside{max-width:1180px}
 #quiz{background:var(--sky)}
 #me input{width:130px}
 #me select{display:block;height:54px;max-width:100%;margin-top:4px;padding:0 14px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font:700 18px "Barlow Semi Condensed","Noto Sans TC",sans-serif}

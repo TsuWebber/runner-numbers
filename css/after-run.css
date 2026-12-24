@@ -16,9 +16,6 @@
 .week i{position:absolute;inset:0 auto 0 0;background:var(--hole)}
 .week span{position:relative;display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px;border-left:2px solid rgb(255 255 255/.35)}
 .week span:first-of-type{border:0}
-#rule{background:#8f1740}
-#rule .aside{margin-top:22px;font-size:16px;color:#ffd9e4}
-#rule h2,#rule .cols,#rule .aside{max-width:1180px}
 #quiz{background:var(--sky)}
 #me select{display:block;height:54px;max-width:100%;margin-top:4px;padding:0 14px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font:700 18px "Barlow Semi Condensed","Noto Sans TC",sans-serif}
 #two{display:flex;flex-wrap:wrap;gap:12px 64px;margin-top:22px;font-weight:700}

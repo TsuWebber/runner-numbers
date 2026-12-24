@@ -98,11 +98,9 @@
   }).join('');
 
   // 讀者自己的四週
-  const IDS = ['w0', 'w1', 'w2', 'w3'], OPTS = ['明天多跑一點，把進度追回來', '先記下來，看接下來幾週的平均', '代表退步了，改練更硬的課'];
-  let choice = -1, my = null;
-  const reply = () => my && ['一次跑慢，可能只是沒睡好或天氣熱。為了追進度多跑，只會更累。', `對。一天的好壞說明不了什麼。下週照計畫跑 ${my.range}，過四週再比平均。`, '一天看不出退步。先看早上的數字和睡眠，連續幾週都變慢，才需要調整。'][choice] || '';
+  const IDS = ['w0', 'w1', 'w2', 'w3'];
   const mine = v => {
-    const n = G.next(v), lo = Math.round(n.from), hi = Math.max(lo, Math.round(n.to)), range = lo === hi ? `${hi} 公里` : `${lo} 到 ${hi} 公里`; my = { range };
+    const n = G.next(v), lo = Math.round(n.from), hi = Math.max(lo, Math.round(n.to)), range = lo === hi ? `${hi} 公里` : `${lo} 到 ${hi} 公里`;
     $('act').textContent = range;
     $('why').textContent = { hold: `這週比前三週平均多了 ${Math.round(n.jump * 100)}%，加得有點快。下週先退回來，讓身體跟上。`, cut: '你已經連續三週往上加。下週輕鬆一點，讓疲勞退掉。', back: '這週跑得比平常少。下週慢慢接回來，不用一次補滿。', add: '這週和平常差不多，身體應該習慣了。想加的話，最多加一成。', new: '你才剛開始，或剛停了一陣子。下週先跑一樣多，連續跑滿三四週，有了自己平常的量，再慢慢加。' }[n.act];
     const w = $('mine2').clientWidth || 340, u = w > 700 ? 17 : 14, top = Math.max(...v, n.to, 1), bw = Math.min(150, (w - 40) / 5), Y = z => 190 - z / top * 158;
@@ -112,7 +110,6 @@
       return (z === null ? `<rect x="${x + 2}" y="${Y(n.to)}" width="${bw - 4}" height="${190 - Y(n.to)}" rx="6" fill="#dcf763" stroke="#0b1b1c" stroke-width="3" stroke-dasharray="7 5"/>` + t(Y(n.to) - 8, lo === hi ? hi : `${lo}–${hi}`)
         : `<rect x="${x}" y="${Y(z)}" width="${bw}" height="${190 - Y(z)}" rx="6" fill="#43247f"/>` + t(Y(z) - 8, km(z))) + t(212, ['三週前', '兩週前', '上週', '這週', '下週'][i]);
     }).join('') + `<path d="M0 190H${5 * bw + 40}" stroke="#0b1b1c" stroke-width="3"/>`;
-    $('ask').textContent = `你這週跑了 ${km(v[3])} 公里。最近一次輕鬆跑，心率跟平常一樣，每公里卻慢了 20 秒。你會怎麼做？`; $('ans').textContent = reply();
   };
   const read = save => {
     const e = IDS.map($), bad = e.map(x => x.value === '' || !x.checkValidity()), v = e.map(x => +x.value), none = !bad.some(Boolean) && !v.some(Boolean);
@@ -123,9 +120,7 @@
   };
   (C.me.weeks || [10, 12, 11, 12]).forEach((v, i) => { $(IDS[i]).value = v; });
   IDS.forEach(i => { $(i).oninput = () => read(true); }); new ResizeObserver(() => read(false)).observe($('me'));
-  C.options($('opts'), OPTS, [1, 0, 2]);
-  $('opts').onclick = e => { const b = e.target.closest('button'); if (!b) return; choice = +b.dataset.i; [...$('opts').children].forEach(x => x.setAttribute('aria-pressed', x === b)); $('ans').textContent = reply(); };
-  C.demo({ weeks: '跑量' }, () => read(true)); read(false); C.map($('chap'), 7);
+  C.demo({ weeks: '跑量' }, () => read(true)); read(false);
 
   // 開場的猜題：[選項, 回饋]，正解固定寫在第二個，顯示順序另外排
   C.guess([['沒有，VO2 Max 幾乎沒動', 'VO2 Max 變得慢，一個月看不太出來。先看同樣心率跑多快：每公里快了 16 秒。'],

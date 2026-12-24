@@ -30,9 +30,6 @@
 .cells .heavy{background:#b9d9f5}
 .cells .fail{background:none;border:2px dashed #c4124f;border-bottom:0}
 .plan b{font-size:34px;line-height:1}.plan small{display:block;font-size:15px}
-#rule{background:var(--flesh)}
-#rule .aside{margin-top:22px;font-size:16px;color:#f3cfd7}
-#rule h2,#rule .cols,#rule .aside{max-width:1180px}
 #quiz{background:var(--easy)}
 #me select{display:block;width:150px;height:54px;margin-top:4px;padding:0 14px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font:700 22px "Barlow Semi Condensed","Noto Sans TC",sans-serif}
 #mine{grid-template-columns:repeat(7,minmax(0,1fr));margin-top:26px}

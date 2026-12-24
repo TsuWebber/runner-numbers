@@ -15,11 +15,8 @@
 #grid td{padding:14px 16px;border-radius:6px;font-weight:700}
 #grid td b{font-size:26px;line-height:1.1;display:block}
 #grid .over{background:none;box-shadow:inset 0 0 0 2px #cbd8d8;color:#46595a}
-#rule{background:#143350}
 #quiz{background:#ffc94d}
 #mine{margin-top:20px}
-#kind{grid-template-columns:1fr 1fr;width:min(100%,380px);margin:22px 0 0 max(0px,(100% - 1180px)/2)}
-#kind button{padding:0 8px;font-size:18px}
 #todo{font-size:20px;font-weight:700}
 @media(max-width:999px){
  #words{top:22px}.cap h1{margin-bottom:8px}

@@ -87,19 +87,8 @@
 
   $('ladder').innerHTML = [300, 360, 420, 480, 540, 600].map(p => { const h = M.steadyHr(p), z = M.zone(h); return `<div><span>${M.mmss(p)}</span><i style="width:${h / M.runner.max * 100}%;background:rgb(${z.color})"><span>心率 ${Math.round(h)}</span><span>區間 ${z.n} ${z.name}</span></i></div>`; }).join('');
 
-  let pick = -1;
   const { bpm } = Common;
-  const OPTS = ['現在很輕鬆，可以再加快', '先維持這個速度，再過兩分鐘看心率', '心率太低，應該是手錶不準'];
-  const reply = () => [
-    `先別急。${Common.name}就是這樣開始喘的：一分鐘時心率還沒追上，你看到的 ${bpm(.65)} 會繼續往上爬。`,
-    `對，等心率跟上再決定。三分鐘後還在 ${bpm(.7)} 以下，就是真的輕鬆；超過了就放慢。`,
-    `不一定。剛起跑時心率偏低很正常，因為它還在追。跑了幾分鐘仍停在 ${bpm(.5)} 以下，再檢查手錶有沒有戴緊。`][pick] || '';
-  const mine = () => {
-    $('easy').lastChild.textContent = `${bpm(.6)}–${bpm(.7)}`;
-    $('mine').innerHTML = M.ZONES.map((z, i) => `<div class="${z.n === 2 ? 'on' : ''}"><span>區間 ${z.n} ${z.name}</span><b>${bpm(z.from)}–${bpm(z.from + .1)}</b></div>`).join('');
-    $('ask').textContent = `你起跑一分鐘，手錶顯示心率 ${bpm(.65)}，感覺很輕鬆。接下來呢？`;
-    $('ans').textContent = reply();
-  };
+  const mine = () => { $('easy').lastChild.textContent = `${bpm(.6)}–${bpm(.7)}`; };
   const read = () => {
     const a = $('age'), m = $('maxhr'), okA = a.value !== '' && a.checkValidity(), okM = m.checkValidity();
     a.setAttribute('aria-invalid', !okA); m.setAttribute('aria-invalid', !okM);
@@ -110,11 +99,8 @@
   };
   $('age').value = Common.me.age; $('maxhr').value = Common.me.max || '';
   $('age').oninput = $('maxhr').oninput = read;
-  Common.options($('opts'), OPTS, [1, 0, 2]);
-  $('opts').onclick = e => { const b = e.target.closest('button'); if (!b) return; pick = +b.dataset.i; [...$('opts').children].forEach(x => x.setAttribute('aria-pressed', x === b)); $('ans').textContent = reply(); };
   Common.demo({ age: '年齡' }, read); mine();
 
-  Common.map($('chap'), 1);
   window.__lab = () => lab;
 
   // 開場的猜題：[選項, 回饋]，正解固定寫在第二個，顯示順序另外排

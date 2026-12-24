@@ -17,16 +17,13 @@ html:has(#bar){scroll-padding-top:44px}
 #note{padding:clamp(56px,8vw,112px) var(--gut) 0}
 #note>*{max-width:1180px;margin-inline:auto}
 #note+#next{padding-top:clamp(48px,6vw,80px)}
-.card{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px 48px;align-items:center;margin-top:24px;padding:clamp(20px,3vw,40px);background:var(--c);border-radius:20px}
-.art{display:block;width:100%}
 .line{font-size:clamp(21px,2.2vw,27px);font-weight:900;line-height:1.4;max-width:24em}
-.card dl,.fold dl{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px 18px;margin:18px 0 0}
+.more dl:not(.why){display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px 18px;margin:18px 0 0}
 dt{font-weight:700}
 dd{margin:0}dd p{margin:0 0 4px}dd strong{margin-right:.7em}
 .but{margin:6px 0 0;font-weight:700}
 .words p{margin:0 0 12px}.words strong{display:block;margin:0;font-size:19px}
 .own{font-weight:900;font-size:19px}
-#noteLink{margin-top:18px}
 
 #top,#all{padding:clamp(40px,6vw,80px) var(--gut)}
 #top>*,#all>*{max-width:1180px;margin-inline:auto}
@@ -43,10 +40,11 @@ dd{margin:0}dd p{margin:0 0 4px}dd strong{margin-right:.7em}
 #final tbody th{font-size:22px;font-weight:900;white-space:nowrap}
 #final td b{display:block;font-family:inherit;font-size:20px}
 #final h3{margin-top:44px;font-size:26px}
-#terms dl{margin:12px 0 0}
-#terms dl div{display:grid;grid-template-columns:9em minmax(0,1fr) minmax(0,1.6fr) 3.4em;gap:4px 24px;padding:16px 0;border-top:1px solid #46595a;font-size:17px;line-height:1.5}
+#whose a{white-space:nowrap}
+#terms{margin-top:28px}#terms .more{margin-top:-1px}#terms dl{display:block;margin:0}
+#terms dl div{display:grid;grid-template-columns:9em minmax(0,1fr) minmax(0,1.6fr);gap:4px 24px;padding:16px 0;border-top:1px solid #46595a;font-size:17px;line-height:1.5}
 #terms dt{font-size:21px;font-weight:900}#terms small{display:block;font-size:14px;font-weight:400;color:#b7c9ca}
-#terms dd strong{display:block;margin:4px 0 0}#terms dd:last-child{font-size:15px;text-align:end}
+#terms dd strong{display:block;margin:4px 0 0}
 #terms dd p{font-size:15px;margin:5px 0 0}
 .scale{list-style:none;display:flex;gap:2px;margin:0;padding:0}
 .scale~.scale{margin-top:14px}
@@ -59,23 +57,10 @@ dd{margin:0}dd p{margin:0 0 4px}dd strong{margin-right:.7em}
 #final button{background:#fff;color:var(--ink)}#final .pill{margin:4px 4px 4px 0;background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}
 @media(hover:hover){#final .pill:hover{background:rgb(255 255 255/.14)}#final button:hover{background:#dbe8e8}}
 #final :focus-visible{outline-color:#fff}
-#folds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start;margin-top:26px}
-.fold{background:var(--c);border-radius:18px}
-.fold summary{list-style:none;cursor:pointer;padding:20px;border-radius:18px}
-.fold summary::-webkit-details-marker{display:none}
-.fold .art{height:120px;width:160px}
-.fold h3{margin:12px 0 4px;font-size:22px}
-.fold summary p{margin:0;font-weight:700;min-height:3.3em}
-.fold summary span{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;padding:0 18px;border-radius:22px;background:#fff;box-shadow:inset 0 0 0 2px var(--ink);font-weight:700}
-@media(hover:hover){.fold summary:hover span{background:#dbe8e8}}
-.fold[open] summary span::after{content:"收起來"}
-.fold:not([open]) summary span::after{content:"先想想，再翻開"}
-.fold>div{padding:0 20px 22px}
-.fold .line{font-size:20px}
-.fold dl{grid-template-columns:minmax(0,1fr);gap:2px}.fold dt{margin-top:10px;font-size:15px}
-.fold.no{background:#edf1f1;padding:20px}
-.fold.no .art{filter:grayscale(1);opacity:.35}
-.fold.no p{margin:0 0 8px}
+#folds{margin-top:22px}
+.fold{margin-top:-1px;border-block:1px solid #cbd8d8}.fold summary,.fold.no{padding-left:20px;box-shadow:inset 8px 0 var(--c)}
+.fold.no{--c:#dfe6e6;display:flex;align-items:center;justify-content:space-between;min-height:56px;padding-block:12px;padding-right:4px;line-height:1.45;text-decoration:none;color:#46595a}.fold.no b{display:block;font:inherit;font-size:20px;font-weight:900;color:var(--ink)}
+.fold>div{padding:12px 0 0 20px}.fold .line{font-size:20px}
 /* 手機存圖片，電腦下載 PDF */
 .pdf{display:none}@media(hover:hover) and (pointer:fine){.png{display:none}.pdf{display:inline-block}}
 .share{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.share span{flex-basis:100%;font-weight:700}
@@ -89,20 +74,17 @@ dd{margin:0}dd p{margin:0 0 4px}dd strong{margin-right:.7em}
 #pics h2{margin:0;font-size:20px;outline:0}#pics p{margin:2px 0 10px;font-size:15px}
 #pics header div{display:flex;gap:10px;margin-top:10px}
 #pics img{display:block;width:calc(100% - 24px);height:auto;margin:12px 12px 0;border-radius:10px;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
-@media(max-width:1179px){#terms dl div{grid-template-columns:9.5em minmax(0,1fr) 4em}#terms dd:nth-of-type(1){grid-area:1/2}#terms dd:nth-of-type(2){grid-area:2/2;margin-top:6px}#terms dd:last-child{grid-area:1/3}}
-@media(max-width:999px){#folds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1179px){#terms dl div{grid-template-columns:9.5em minmax(0,1fr)}#terms dd:nth-of-type(2){grid-column:2;margin-top:6px}}
 @media(max-width:760px){
- #terms dl div{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}#terms dt{grid-area:1/1}#terms dd:last-child{grid-area:1/2}#terms dd:nth-of-type(1){grid-area:2/1/auto/-1}#terms dd:nth-of-type(2){grid-area:3/1/auto/-1;margin-top:0}#terms small{display:inline;margin-left:.6em}
+ #terms dl div{grid-template-columns:minmax(0,1fr);gap:6px}#terms dd:nth-of-type(2){grid-column:1;margin-top:0}#terms small{display:inline;margin-left:.6em}
  .scale li{font-size:12px;padding-inline:0}.scale b{font-size:clamp(12px,3.9vw,16px)}
- .card{grid-template-columns:minmax(0,1fr)}.card .art{width:200px}
- .card dl{grid-template-columns:minmax(0,1fr);gap:2px}.card dt{margin-top:12px;font-size:15px}
- #folds{grid-template-columns:minmax(0,1fr)}.fold summary p{min-height:0}
+ .more dl:not(.why){grid-template-columns:minmax(0,1fr);gap:2px}.more dt{margin-top:12px}.why dt,#terms dt{margin-top:0}
  #final thead{display:none}#final tr{display:grid;padding:16px 0;border-top:1px solid #46595a}#final th,#final td{border:0;padding:0 0 6px}
 }
 @media print{
  @page{margin:14mm}
  *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
- #terms dl div{font-size:9.5pt;padding:4px 0;gap:2px 16px;grid-template-columns:8em minmax(0,1fr) minmax(0,1.35fr);border-color:#999;break-inside:avoid}#terms dt{font-size:11pt;grid-area:auto}#terms dd:nth-of-type(1),#terms dd:nth-of-type(2){grid-area:auto;margin-top:0}#terms small{display:block;margin:0;color:#444;font-size:8pt}#terms dd:last-child,.src{display:none}#terms dd p{font-size:8.5pt;margin:2px 0 0}
+ #terms dl div{font-size:9.5pt;padding:4px 0;gap:2px 16px;grid-template-columns:8em minmax(0,1fr) minmax(0,1.35fr);border-color:#999;break-inside:avoid}#terms dt{font-size:11pt;grid-area:auto}#terms dd:nth-of-type(2){grid-column:auto;margin-top:0}#terms small{display:block;margin:0;color:#444;font-size:8pt}.src,#terms summary::after{display:none}#terms dd p{font-size:8.5pt;margin:2px 0 0}
  .scale li{padding:2px 0;font-size:7.5pt;background:#e3eaea}.scale b{font-size:9.5pt}.scale~.scale{margin-top:4px}
  #final h3{font-size:14pt;margin-top:14px;break-after:avoid}#final tr{break-inside:avoid}
  main:has(#final:not([hidden])) :is(#top,#all),#final button,.share{display:none!important}

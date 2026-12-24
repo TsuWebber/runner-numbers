@@ -96,21 +96,19 @@
   ask(); document.fonts?.ready.then(fit); requestAnimationFrame(frame);
 
   // 規律
-  $('table').innerHTML = [['go', '都正常，或只有一個數字不對勁', '照原本的課表練，跑的時候留意感覺。'], ['less', '2 個，或腿很重', '強度課改成輕鬆跑，或跑短一點。'], ['rest', '3 個，或生病', '不跑。散散步，今晚早點睡。']].map(([a, q, d]) => `<div class="act ${a}"><span>${q}</span><b>${ACT[a]}</b><p>${d}</p></div>`).join('');
+  $('table').innerHTML = [['go', '都正常，或只有一個數字不對勁', '照原本的課表練，跑的時候留意感覺。'], ['less', '2 個，或腿很重', '強度課改成輕鬆跑，或跑短一點。'], ['rest', '3 個，或生病', '不跑。散散步，今晚早點睡。']].map(([a, q, d]) => `<div class="act a-${a}"><span>${q}</span><b>${ACT[a]}</b><p>${d}</p></div>`).join('');
   $('days').innerHTML = CASES.map(c => { const j = B.judge(signs(c)); return `<div class="day"><strong>${c.t}</strong><svg viewBox="0 0 600 72" preserveAspectRatio="none" role="img" aria-label="靜止心率 ${c.rhr}，HRV ${c.hrv}">${row(0, 600, 70, 64, 14, c.rhr, c.hrv, '#b3123f')}</svg><p>靜止 <b>${c.rhr}</b>　HRV <b>${c.hrv}</b><br>${c.feel}，${ACT[j.act]}</p></div>`; }).join('');
 
   // 讀者自己的早上
-  const IDS = ['r0', 'r1', 'h0', 'h1'], OPTS = ['多練一點，把心率壓到跟朋友一樣', '不比，看自己幾週下來有沒有變低', '心臟可能有問題，先停止跑步'];
-  let choice = -1, my = {};
-  const reply = () => ['為了追別人的數字硬練，只會更累。靜止心率本來就因人而異。', `對。你的起點是 ${my.r0}。規律練幾週後，它可能會慢慢往下，那才是你自己的進步。`, '單看數字不同，不代表有問題。如果心跳跟自己的平常差很多，或頭暈、胸痛，才需要就醫。'][choice] || '';
+  const IDS = ['r0', 'r1', 'h0', 'h1'];
   const mine = v => {
-    const [r0, r1, h0, h1] = v, has = h0 && h1, feel = $('feel').value, d = r1 - r0, s = { gap: d, low: !!has && h1 < h0 * .85, bad: feel !== 'ok', sick: feel === 'sick' }, j = B.judge(s); my = { r0 };
+    const [r0, r1, h0, h1] = v, has = h0 && h1, feel = $('feel').value, d = r1 - r0, s = { gap: d, low: !!has && h1 < h0 * .85, bad: feel !== 'ok', sick: feel === 'sick' }, j = B.judge(s);
     $('act').textContent = ACT[j.act];
     $('why').innerHTML = [`靜止心率${d ? `比平常${d > 0 ? '高' : '低'} ${Math.abs(d)} 下` : '跟平常一樣'}${d >= 20 ? '，高太多了，先休息' : d >= 10 ? '，高很多，至少先減量' : d >= 5 ? '，算一個不對勁' : d <= -10 ? '，低很多，先減量' : '，沒問題'}`, ...(Math.abs(d) >= 10 ? ['躺著靜靜等五分鐘再量一次，先排除量錯。還是差這麼多就別跑強度課；連續幾天都這樣，或會頭暈、胸悶，就去看醫師'] : []), has ? `HRV ${s.low ? '比平常低 15% 以上，算一個不對勁' : '在平常附近，沒問題'}` : 'HRV 沒有填，先不算', s.sick ? '生病了，不管數字都先休息' : s.bad ? '腿重、很累，算一個不對勁，強度課先不要練' : '身體感覺不錯'].map(t => `<li>${t}</li>`).join('');
+    $('mine2').style.display = has ? '' : 'none'; // 沒填 HRV，柱子看不出差別
     const w = $('mine2').clientWidth || 340, a = has ? h0 : 50, b = has ? h1 : 50; $('mine2').setAttribute('viewBox', `0 0 ${w} 200`);
     const t = (y, x) => `<text x="0" y="${y}" font-size="16" fill="#0b1b1c">${x}</text>`, secs = w > 700 ? 16 : 9;
     $('mine2').innerHTML = t(14, `平常：${r0} 下${has ? `，HRV ${h0}` : ''}`) + row(0, w, 92, 70, secs, r0, a, '#fff') + t(118, `今早：${r1} 下${has ? `，HRV ${h1}` : ''}`) + row(0, w, 196, 70, secs, r1, b, '#e8506f');
-    $('ask').textContent = `朋友的靜止心率是 ${Math.max(38, r0 - 12)}，你平常是 ${r0}。你會怎麼做？`; $('ans').textContent = reply();
   };
   const read = save => {
     const v = IDS.map(i => $(i)), bad = v.map((e, i) => !e.checkValidity() || (i < 2 && e.value === '') || (i > 1 && (v[2].value === '') !== (v[3].value === '') && e.value === ''));
@@ -122,9 +120,7 @@
   };
   $('r0').value = C.me.rest || 58; $('r1').value = C.me.restNow || 57; $('h0').value = C.me.hrv || ''; $('h1').value = C.me.hrvNow || '';
   IDS.forEach(i => { $(i).oninput = () => read(true); }); $('feel').onchange = () => read(true); new ResizeObserver(() => read(false)).observe($('me'));
-  C.options($('opts'), OPTS, [2, 0, 1]);
-  $('opts').onclick = e => { const b = e.target.closest('button'); if (!b) return; choice = +b.dataset.i; [...$('opts').children].forEach(x => x.setAttribute('aria-pressed', x === b)); $('ans').textContent = reply(); };
-  C.demo({ rest: '靜止心率' }, () => read(true)); read(false); C.map($('chap'), 6);
+  C.demo({ rest: '靜止心率' }, () => read(true)); read(false);
 
   // 開場的猜題：[選項, 回饋]，正解固定寫在第二個，顯示順序另外排
   C.guess([['照練，計畫就是計畫', '有兩個數字不對勁了。硬練只會更累，今天先減量，別練強度課。'],

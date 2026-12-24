@@ -15,9 +15,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Noto+Sans+TC:wght@400;700;900&display=swap">
-<link rel="stylesheet" href="css/style.css?v=7">
-<link rel="stylesheet" href="css/slow-down.css?v=7">
-<link rel="stylesheet" href="css/notes.css?v=7">
+<link rel="stylesheet" href="css/style.css?v=8">
+<link rel="stylesheet" href="css/slow-down.css?v=8">
+<link rel="stylesheet" href="css/notes.css?v=8">
 </head>
 <body>
 <main>
@@ -38,11 +38,11 @@
       <h2>先猜猜看，接下來幾週該怎麼練？</h2>
       <div class="opts" id="guess"></div>
       <p id="guessA" role="status"></p>
-      <dl class="why" id="guessW" hidden>
+      <details class="more" id="guessW" hidden><summary>這三個數字是什麼意思</summary><dl class="why">
         <div><dt>配速 8:45</dt><dd>跑 1 公里要 8 分 45 秒，慢到可以聊天。</dd></div>
         <div><dt>心率 128 下</dt><dd>大約是小安最大心率的 69%。</dd></div>
         <div><dt>心率區間 2</dt><dd>60% 到 70% 是區間 2，輕鬆跑就停在這裡。</dd></div>
-      </dl>
+      </dl></details>
       <p><a class="go" href="#story">往下看，慢跑時身體在做什麼</a></p>
     </div>
   </div>
@@ -78,19 +78,9 @@
 
 <section id="map">
   <h2>一次強度剛剛好，四次就跑不完</h2>
-  <p>同一個小安，四種排法各跑四週。進步看的是同樣心率 128 時，每公里能快幾秒。</p>
+  <p>四種排法各跑四週，比同樣心率下每公里快幾秒。</p>
   <div id="plans"></div>
-  <p class="note">由簡化模型算出，用來比較排法，不是預測你四週會進步多少。</p>
-</section>
-
-<section id="rule">
-  <h2>大部分的跑步，都該輕鬆</h2>
-  <div class="cols">
-    <p><strong>先求常跑。</strong>今天留一點力氣，後天才會想再出門。</p>
-    <p><strong>強度課前後要鬆。</strong>一週一次就夠，前後排輕鬆跑或休息。</p>
-    <p><strong>拿不定主意，選慢的。</strong>太輕鬆的代價很小，太累的代價是接下來幾天都跑不好。</p>
-  </div>
-  <p class="aside">你可能聽過「80/20」：八成輕鬆、兩成強度。它主要來自有經驗的耐力跑者，當方向就好，不用算得那麼精準。</p>
+  <p class="note">示意，不是預測你會進步多少。</p>
 </section>
 
 <section id="quiz">
@@ -105,25 +95,30 @@
   <p id="err" role="status"></p>
   <div id="mine"></div>
   <p id="sum"></p>
-  <p class="how">心率用你在「出門前」填的最大心率換算；沒填過就以 220 − 年齡估算。有心臟病史、胸痛或很久沒運動，開始強度課前先問醫師。</p>
-  <h3>用你的一週判斷</h3>
-  <p id="ask"></p>
-  <div id="opts"></div>
-  <p id="ans" role="status"></p>
+  <p class="how">有心臟病史、胸痛或很久沒運動，開始強度課前先問醫師。</p>
 </section>
+
+<!-- notes.js 會把這塊收進口訣卡下面 -->
+<details class="more" id="rule"><summary>一週怎麼排</summary>
+  <div class="cols">
+    <p><strong>先求常跑。</strong>今天留一點力氣，後天才會想再出門。</p>
+    <p><strong>強度課前後要鬆。</strong>一週一次就夠，前後排輕鬆跑或休息。</p>
+    <p><strong>拿不定主意，選慢的。</strong>太輕鬆的代價很小，太累的代價是接下來幾天都跑不好。</p>
+  </div>
+  <p class="aside">你可能聽過「80/20」：八成輕鬆、兩成強度。它主要來自有經驗的耐力跑者，當方向就好，不用算得那麼精準。</p>
+</details>
 
 <section id="next">
   <h2>接下來，看小安的腳步</h2>
   <p><a class="go" href="heavy-steps.html">下一段：腳步變重</a></p>
-  <ol id="chap"></ol>
 </section>
 </main>
-<script src="js/common.js?v=7"></script>
-<script src="js/model.js?v=7"></script>
-<script src="js/plan.js?v=7"></script>
-<script src="js/runner.js?v=7"></script>
-<script src="js/muscle.js?v=7"></script>
-<script src="js/slow-down.js?v=7"></script>
-<script src="js/notes.js?v=7"></script>
+<script src="js/common.js?v=8"></script>
+<script src="js/model.js?v=8"></script>
+<script src="js/plan.js?v=8"></script>
+<script src="js/runner.js?v=8"></script>
+<script src="js/muscle.js?v=8"></script>
+<script src="js/slow-down.js?v=8"></script>
+<script src="js/notes.js?v=8"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-// 各段共用：讀者自己的數字、故事地圖
+// 各段共用：讀者自己的數字、段落清單
 window.Common = (() => {
   const KEY = 'runner-me', XIAOAN = { age: 35, max: 0, who: 'f' }; // 還沒填之前，用小安的數字示範
   const int = (lo, hi) => v => Number.isInteger(+v) && v !== '' && +v >= lo && +v <= hi ? +v : undefined, orZero = f => v => +v === 0 ? 0 : f(v);
@@ -23,10 +23,11 @@ window.Common = (() => {
   let timer = 0; const stale = () => { if (JSON.stringify(load()) !== JSON.stringify(mine)) { clearTimeout(timer); timer = setTimeout(() => location.reload(), 300); } };
   addEventListener('storage', e => { if (e.key === KEY || e.key === null) stale(); });
   addEventListener('pageshow', e => { if (e.persisted) stale(); });
-  // 還沒填的時候標明是示範：names 是 { 欄位: 中文名 }，keep 會把畫面上現有的數字存成讀者的
+  // 還沒填的時候標明是示範：names 是 { 欄位: 中文名 }。點過格子再離開，就算確認，keep 會存成讀者的
   const demo = (names, keep) => {
-    const p = document.createElement('p'), t = document.createElement('span'), b = document.createElement('button'); p.id = 'demo'; b.textContent = '剛好一樣，就用這些'; b.onclick = keep; p.append(t, b); document.getElementById('me').before(p);
-    notice = () => { const left = Object.keys(names).filter(k => !has(k)); p.hidden = !left.length; t.textContent = `${left.map(k => names[k]).join('、')}先用${name}的數字示範，改成你的才準。`; };
+    const p = document.createElement('p'), box = document.getElementById('me'); p.id = 'demo'; box.before(p);
+    box.addEventListener('focusout', () => { if (!p.hidden && [...box.querySelectorAll('input')].every(e => e.checkValidity() && e.getAttribute('aria-invalid') !== 'true')) keep(); });
+    notice = () => { p.hidden = Object.keys(names).every(has); p.textContent = `現在是${name}的數字，改成你的。`; };
     notice();
   };
   // 30 秒的步數 → 現在的步頻和建議：多 5%，但不超過每分鐘 175 步
@@ -64,11 +65,6 @@ window.Common = (() => {
     ['隔天睡醒', '看了 HRV、靜止心率和電量，今天能練嗎？', [5, 6]],
     ['跑一個月後', '跑量怎麼加？怎麼知道自己有進步？', [7]],
     ['附錄：設定手錶', '剛買錶，要怎麼把設定調對？', [8]]];
-  const map = (el, here) => {
-    const one = i => { const [t, d, url] = CHAPTERS[i], on = i === here; return `<li class="${on ? 'now' : ''}"${on ? ' aria-current="page"' : ''}><i aria-hidden="true">${i + 1}</i><b>${on ? t : `<a href="${url}">${t}</a>`}</b>${d}${on ? '（你在這裡）' : ''}</li>`; };
-    const box = document.createElement('details'); box.className = 'all'; box.innerHTML = `<summary>看全部 ${CHAPTERS.length} 段</summary>`; el.before(box); box.append(el);
-    el.innerHTML = MOMENTS.map(([t, , a]) => `<li class="when${a.includes(here) ? ' in' : ''}"><strong>${t}</strong><ol>${a.map(one).join('')}</ol></li>`).join('');
-  };
   // 主角是小安（女生）或小帥（男生）：只換名字和樣子（css 的 .pony 馬尾），不影響任何算法。預設小安，想換的人在首頁換
   // HTML 裡一律寫小安，這裡統一換；JS 裡的文字用 C.name
   if (name !== NAMES.f) {
@@ -78,5 +74,5 @@ window.Common = (() => {
   }
   const look = () => document.documentElement.classList.toggle('her', me.who === 'f');
   look(); addEventListener('me-change', look);
-  return { name, NAMES, get me() { return me; }, save, has, demo, options, guess, cadence, bpm, map, CHAPTERS, MOMENTS };
+  return { name, NAMES, get me() { return me; }, save, has, demo, options, guess, cadence, bpm, CHAPTERS, MOMENTS };
 })();

@@ -94,22 +94,11 @@
   $('grid').tBodies[0].innerHTML = [170, 150, 130, 110].map(h => `<tr><th scope="row">${h}</th>${AGES.map(a => { const f = floorOf(h, 220 - a), z = Z[f - 1]; return z ? `<td style="background:rgb(${z.color})"><b>${f} 樓</b>${z.name}</td>` : '<td class="over"><b>—</b>超過天花板</td>'; }).join('')}</tr>`).join('');
 
   // 出門小抄
-  const OPTS = ['好，一起用 150 跑', '各看各的心率，我照自己的數字跑', '那我不看心率了，跟著你的速度'];
-  let pick = -1, kind = 0;
-  const reply = () => {
-    const f = floorOf(FRIEND.hr, roof()), r = `${C.bpm(.6)}–${C.bpm(.7)}`;
-    return [f === 6 ? '150 比你的最大心率還高，照抄不了。' : f <= 2 ? `你的天花板比較高，150 剛好也在 ${f} 樓，這次可以。不過要記得，換一個人就不一定了。` : `150 在你的大樓是 ${f} 樓「${Z[f - 1].name}」，已經不是輕鬆跑。你的輕鬆跑是 ${r}。`,
-      `對。你停在 ${r}，阿哲跑阿哲的。兩個人都在自己的二樓，才是真的一起輕鬆跑。`,
-      `跟著別人的速度，很容易不知不覺超速。看自己的 ${r}，或用「能不能講完整句話」來判斷。`][pick] || '';
-  };
   const sync = () => {
-    const [lo, hi] = kind ? [.8, .9] : [.6, .7];
-    $('easy').firstChild.textContent = kind ? '今天快的那幾段，心率到' : '今天的心率，停在'; $('easy').lastChild.textContent = `${C.bpm(lo)}–${C.bpm(hi)}`;
-    $('todo').textContent = kind ? `先慢跑熱身，快的那幾段才上四樓，中間慢跑或走路，降到 ${C.bpm(.7)} 左右再跑下一段。剛開始跑的人，先練到能連續慢跑 30 分鐘再排強度課。` : `超過 ${C.bpm(.7)} 就放慢，想用走的也可以。跑完應該還有力氣聊天。`;
-    [...$('kind').children].forEach((b, i) => b.setAttribute('aria-pressed', i === kind));
-    $('mine').innerHTML = Z.map(z => `<div class="${z.n === (kind ? 4 : 2) ? 'on' : ''}"><span>區間 ${z.n} ${z.name}</span><b>${C.bpm(z.from)}–${C.bpm(z.from + .1)}</b></div>`).join('');
-    $('ask').textContent = '你今天想輕鬆跑。阿哲又傳訊息：「一起用 150 跑！」你怎麼回？';
-    $('ans').textContent = reply(); labels();
+    $('easy').lastChild.textContent = `${C.bpm(.6)}–${C.bpm(.7)}`;
+    $('todo').textContent = `超過 ${C.bpm(.7)} 就放慢，想用走的也可以。`;
+    $('mine').innerHTML = Z.map(z => `<div class="${z.n === 2 ? 'on' : ''}"><span>區間 ${z.n} ${z.name}</span><b>${C.bpm(z.from)}–${C.bpm(z.from + .1)}</b></div>`).join('');
+    labels();
   };
   const read = () => {
     const a = $('age'), m = $('maxhr'), okA = a.value !== '' && a.checkValidity(), okM = m.checkValidity();
@@ -118,10 +107,7 @@
     if (okA && okM) { C.save({ age: +a.value, max: +m.value || 0 }); sync(); }
   };
   $('age').value = C.me.age; $('maxhr').value = C.me.max || ''; $('age').oninput = $('maxhr').oninput = read;
-  $('kind').onclick = e => { const b = e.target.closest('button'); if (b) { kind = +b.dataset.k; sync(); } };
-  C.options($('opts'), OPTS, [0, 2, 1]);
-  $('opts').onclick = e => { const b = e.target.closest('button'); if (!b) return; pick = +b.dataset.i; [...$('opts').children].forEach(x => x.setAttribute('aria-pressed', x === b)); $('ans').textContent = reply(); };
-  C.demo({ age: '年齡' }, read); sync(); C.map($('chap'), 0);
+  C.demo({ age: '年齡' }, read); sync();
   requestAnimationFrame(frame);
 
   // 開場的猜題：[選項, 回饋]，正解固定寫在第二個，顯示順序另外排

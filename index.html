@@ -15,29 +15,27 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Noto+Sans+TC:wght@400;700;900&display=swap">
-<link rel="stylesheet" href="css/style.css?v=7">
-<link rel="stylesheet" href="css/home.css?v=7">
+<link rel="stylesheet" href="css/style.css?v=8">
+<link rel="stylesheet" href="css/home.css?v=8">
 </head>
 <body>
 <header id="hero">
   <div id="show">
     <svg id="scene" aria-hidden="true"></svg>
     <div id="say" aria-hidden="true"></div>
-    <div id="mast"><span>跑者的數字</span><div><button id="stop" aria-pressed="false" aria-label="暫停動畫"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="on" d="M5 3h3.6v14H5zM11.4 3H15v14h-3.6z"/><path class="off" d="M5 2.5 16.5 10 5 17.5z"/></svg></button><div id="pick" role="group" aria-label="選陪你跑的人"></div></div></div>
+    <div id="mast"><span>跑者的數字</span><div id="pick" role="group" aria-label="選陪你跑的人"></div></div>
     <div id="pitch">
       <h1>在對的時刻，<br>看懂手錶上的數字</h1>
-      <p>從你現在的疑問開始，看完就知道下一步怎麼做。</p>
       <p><a class="go" id="go"></a></p>
     </div>
+    <button id="stop" aria-pressed="false" aria-label="暫停動畫"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="on" d="M5 3h3.6v14H5zM11.4 3H15v14h-3.6z"/><path class="off" d="M5 2.5 16.5 10 5 17.5z"/></svg></button>
   </div>
-  <nav id="stops" aria-label="五個時刻"></nav>
 </header>
 <main>
 <section id="moments" aria-labelledby="momentsT">
   <h2 id="momentsT">你現在在哪個時刻？</h2>
   <ol id="cards"></ol>
   <div id="extra"></div>
-  <p class="note">卡片上的數字是示意。</p>
 </section>
 
 <section id="cheat" aria-labelledby="cheatT">
@@ -52,9 +50,9 @@
   <p>你填的數字只存在這台裝置的瀏覽器裡。</p>
 </footer>
 </main>
-<script src="js/common.js?v=7"></script>
-<script src="js/runner.js?v=7"></script>
-<script src="js/notes.js?v=7"></script>
-<script src="js/home.js?v=7"></script>
+<script src="js/common.js?v=8"></script>
+<script src="js/runner.js?v=8"></script>
+<script src="js/notes.js?v=8"></script>
+<script src="js/home.js?v=8"></script>
 </body>
 </html>

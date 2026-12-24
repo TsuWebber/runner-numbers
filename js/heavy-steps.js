@@ -81,13 +81,8 @@
   }).join('');
 
   // 讀者的步頻
-  const OPTS = ['步頻有上來就好，維持這樣跑', '步子再縮小一點，把速度降回來', '這方法沒用，回到原本的跑法'];
-  let pick = -1, my = { goal: LO };
+  let my = { goal: LO };
   const mark2 = on => { $('beat2').setAttribute('aria-pressed', on); $('beat2').textContent = on ? '停止節拍' : `聽每分鐘 ${my.goal} 步的節拍`; };
-  const reply = () => [
-    `這樣就變成加速了，輕鬆跑會不知不覺變成強度課。目標是每公里 ${M.mmss(my.pace)}、心率${C.has('age') || C.me.max ? ` ${C.bpm(.6)}–${C.bpm(.7)}` : '留在區間 2'}，只有腳步變密。`,
-    `對。速度等於步頻乘以步幅，步頻多了，步幅就要少一點，大約 ${my.step} 公分，速度才會跟原本一樣。`,
-    '先別急著放棄。加了步頻卻沒縮小步子，本來就會變快。把步子縮小再試一分鐘。'][pick] || '';
   const mine = () => {
     const { now, odd, fast, goal } = C.cadence(+$('steps').value), pace = +$('pace').value, g = G.at(now, pace);
     my = { goal, pace, step: G.at(goal, pace).step.toFixed(0) };
@@ -95,8 +90,7 @@
     $('goal').textContent = goal; $('goalS').textContent = `一步約 ${my.step} 公分`;
     $('goal').parentNode.classList.toggle('off', odd); $('beat2').classList.toggle('off', odd); if (odd && G.is(mark2)) G.stop();
     $('sum').textContent = odd ? '這個數字偏低。是不是只數了一隻腳？如果是，把它乘以二再填。也可能當時是在快走。' : fast ? '你的腳步已經很密，不需要再加。覺得重的話，先放慢或多休息。' : `多 ${Math.round((goal / now - 1) * 100)}%，等於每分鐘多踩 ${goal - now} 步，每公里 ${M.mmss(pace)} 的速度不變。跑起來本來就舒服的話，不改也沒關係。`;
-    $('ask').textContent = `你跟著 ${goal} 步的節拍跑，結果配速從 ${M.mmss(pace)} 變成 ${M.mmss(pace - 30)}，也開始喘了。接下來呢？`;
-    $('ans').textContent = reply(); G.is(mark2) ? G.tempo(goal) : mark2(false);
+    G.is(mark2) ? G.tempo(goal) : mark2(false);
   };
   $('pace').innerHTML = Array.from({ length: 15 }, (_, i) => 330 + i * 30).map(v => `<option value="${v}">${M.mmss(v)}</option>`).join('');
   $('steps').value = C.me.steps || 76; $('pace').value = C.me.pace || PACE;
@@ -104,9 +98,7 @@
   $('steps').oninput = () => { const a = $('steps'), ok = a.value !== '' && a.checkValidity(); a.setAttribute('aria-invalid', !ok); $('err').textContent = ok ? '' : '請填 50 到 110 的整數，兩隻腳一起算。'; if (ok) { keep(); } };
   $('pace').onchange = () => { if ($('steps').value && $('steps').checkValidity()) keep(); };
   $('beat2').onclick = () => G.is(mark2) ? G.stop() : G.start(my.goal, mark2);
-  C.options($('opts'), OPTS, [0, 2, 1]);
-  $('opts').onclick = e => { const b = e.target.closest('button'); if (!b) return; pick = +b.dataset.i; [...$('opts').children].forEach(x => x.setAttribute('aria-pressed', x === b)); $('ans').textContent = reply(); };
-  C.demo({ steps: '步頻和配速' }, keep); mine(); C.map($('chap'), 3);
+  C.demo({ steps: '步頻和配速' }, keep); mine();
   window.__ch4 = () => ({ cad, show, on: G.on, hud: $('hud').innerText.replace(/\n/g, ' ') });
 
   // 開場的猜題：[選項, 回饋]，正解固定寫在第二個，顯示順序另外排

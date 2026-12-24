@@ -11,7 +11,6 @@
 .val{align-self:stretch;display:grid;align-content:center;padding:14px 18px;border-radius:12px;background:var(--ink);color:#fff}
 .val b{font-size:27px;line-height:1.25}
 .val small{font-size:14px;line-height:1.45}.val a{color:#fff}
-#rule{background:#0b1b1c}
 #find{margin-top:22px}
 #find div{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.2fr) minmax(0,.5fr);gap:4px 24px;padding:14px 0;border-top:1px solid #cbd8d8;align-items:baseline}
 #find strong{font-size:18px}
@@ -20,3 +19,4 @@
 @media(max-width:760px){#find div{grid-template-columns:minmax(0,1fr);gap:0}}
 #find div{position:relative}#find a{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none}#find a::before{content:"";position:absolute;inset:0}
 @media(hover:hover){#find div:hover{background:#edf3f3}}
+#map{padding-bottom:0}

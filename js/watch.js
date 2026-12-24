@@ -18,5 +18,5 @@
   // [疑問, 手錶上的名稱, 第幾段]
   $('find').innerHTML = [['現在跑得太用力嗎', '心率區間 Heart Rate Zone', 1], ['剛起跑，可以加速嗎', '心率 Heart Rate', 2], ['腳步是不是太重', '步頻 Cadence', 4], ['這趟練到什麼', '訓練效果 Training Effect', 5], ['什麼時候能再練強度課', '恢復時間 Recovery Time', 5], ['昨晚睡得夠嗎', '睡眠分數 Sleep Score', 6], ['今天恢復了沒', 'HRV 狀態 HRV Status、Body Battery', 7], ['這幾個月有沒有進步', 'VO2 Max', 8]]
     .map(([q, a, n]) => `<div><strong>${q}</strong><span>${a}</span><a href="${C.CHAPTERS[n - 1][2]}">${C.CHAPTERS[n - 1][0]}</a></div>`).join('');
-  C.demo({ age: '年齡' }, () => read(true)); read(false); C.map($('chap'), 8);
+  C.demo({ age: '年齡' }, () => read(true)); read(false);
 })();

@@ -43,19 +43,6 @@ window.Notes = (() => {
     { c: '#ffc2a3', q: '早上哪三件事，決定今天怎麼練？', line: '靜止心率、HRV、身體感覺：兩個不對勁，就減量。', but: '腿很重，只有這一項也要減量。生病就休息。', words: ['靜止心率', 'HRV', 'HRV 狀態', '壓力', 'Body Battery'], mine: () => { const r = C.me.rest || 58; return [C.has('rest'), `平常 ${r} 下，早上到 ${r + 5} 下以上要留意`]; }, watch: '靜止心率、HRV 狀態、Body Battery' },
     { c: '#cdbcf5', q: '今天跑比較慢，是退步了嗎？', line: '看四週的方向：同樣心率跑得更快，就是進步。', but: '整個人都很累時會變慢，先輕鬆一週再看。', words: ['週跑量', '同心率配速', 'VO2 Max'], mine: () => [C.has('weeks'), `最近四週：${(C.me.weeks || [12, 13, 14, 16]).join('、')} 公里`], watch: '週跑量、VO2 Max' },
     { c: '#a5e08c', q: '剛買手錶，最先要設定什麼？', line: '先填對最大心率，再設心率區間和睡眠時間。', but: '跑一陣子後，好幾次出現更高的心率，就往上調。', words: ['最大心率', '心率區間'], mine: () => [own(), `手錶上的最大心率填 ${b(1)}`], watch: '使用者設定檔、睡眠模式' }];
-  // 每段的代表畫面，一看就想起來
-  const K = '#0b1b1c', bars = (a, f) => a.map(f).join('');
-  const ART = [
-    bars(['#5b6b6d', '#6db6f7', '#8fcf9f', '#f0b070', '#e58a80'], (c, i) => `<rect x="42" y="${92 - i * 20}" width="76" height="18" fill="${c}" stroke="${K}" stroke-width="${i === 1 ? 5 : 2}"/>`) + `<path d="M30 112H130" stroke="${K}" stroke-width="5"/>`,
-    `<path d="M10 100C40 96 44 36 84 28S130 24 150 24" fill="none" stroke="${K}" stroke-width="7" stroke-linecap="round"/><path d="M10 62H150" stroke="${K}" stroke-width="3" stroke-dasharray="6 7"/><circle cx="150" cy="24" r="8" fill="#fff" stroke="${K}" stroke-width="4"/>`,
-    bars([24, 50, 76, 102], (y, i) => `<path d="M8 ${y}q36 ${i % 2 ? 16 : -16} 72 0t72 0" fill="none" stroke="#b3123f" stroke-width="9" stroke-linecap="round"/><circle cx="${30 + i * 30}" cy="${y + 13}" r="5" fill="#fff"/>`),
-    bars([0, 1, 2, 3, 4], i => `<ellipse cx="${22 + i * 29}" cy="${i % 2 ? 78 : 44}" rx="13" ry="7" fill="${i === 3 ? '#fff' : K}" stroke="${K}" stroke-width="3"/>`),
-    `<path d="M6 60H20C34 60 34 106 54 106S74 60 88 60Z" fill="#d6275a"/><path d="M88 60C100 22 128 22 142 60Z" fill="#0f8a72"/><path d="M6 60H20C34 60 34 106 54 106S74 60 88 60C100 22 128 22 142 60H154" fill="none" stroke="${K}" stroke-width="5"/>`,
-    bars([[10, 24, 0], [38, 34, 2], [76, 18, 0], [98, 16, 1], [118, 14, 0], [136, 18, 1]], ([x, w, l]) => `<rect x="${x}" y="${26 + l * 28}" width="${w}" height="20" rx="4" fill="${['#fff', '#ff8fb5', '#2f6bff'][l]}" stroke="${K}" stroke-width="3"/>`) + `<path d="M6 116H156" stroke="${K}" stroke-width="5"/>`,
-    bars([52, 74, 40, 84, 60, 36, 70], (h, i) => `<rect x="${10 + i * 21}" y="${108 - h}" width="16" height="${h}" fill="#b3123f"/>`) + `<path d="M6 110H156" stroke="${K}" stroke-width="5"/>`,
-    bars([78, 94, 112, 134], (x, i) => `<path d="M12 ${26 + i * 24}H${x}" stroke="#43247f" stroke-width="7" stroke-linecap="round"/><circle cx="${x}" cy="${26 + i * 24}" r="9" fill="#dcf763" stroke="${K}" stroke-width="4"/>`),
-    `<path d="M58 6H102L106 114H54Z" fill="${K}"/><circle cx="80" cy="60" r="44" fill="#46595a"/><circle cx="80" cy="60" r="37" fill="#000"/><path d="M59 81A30 30 0 1 1 101 81" fill="none" stroke="#a5e08c" stroke-width="7"/><path d="M68 60l9 10 17-20" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`];
-  const art = i => `<svg class="art" viewBox="0 0 160 120" aria-hidden="true">${ART[i]}</svg>`;
 
   const seen = () => { try { const a = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(a) ? [...new Set(a.filter(i => Number.isInteger(i) && i >= 0 && i < LIST.length))] : []; } catch { return []; } };
   const mark = i => { const a = seen(); if (!a.includes(i)) { try { localStorage.setItem(KEY, JSON.stringify([...a, i])); } catch {} } };
@@ -69,13 +56,13 @@ window.Notes = (() => {
     bar.innerHTML = `<span><a href="index.html">首頁</a>${here + 1}/${LIST.length} ${C.CHAPTERS[here][0]}</span><a href="notes.html#final">總整理</a>`;
     document.body.prepend(bar);
     let y = scrollY; addEventListener('scroll', () => { const d = scrollY - y; if (Math.abs(d) > 6) { bar.classList.toggle('show', d < 0); y = scrollY; } }, { passive: true });
-    const s = document.createElement('section'); s.id = 'note';
-    const L = LIST[here];
-    s.innerHTML = `${L.but ? `<h2>下次看到，這樣決定</h2><div class="take"><p>${L.line}</p><p><b>例外</b>${L.but}</p></div><h3>這一段的筆記</h3>` : '<h2>這一段的筆記</h2>'}<article class="card" style="--c:${LIST[here].c}">${art(here)}<div id="noteBody"></div></article><p id="noteLink" role="status"></p>`;
-    next.before(s);
-    const draw = () => { document.getElementById('noteBody').innerHTML = body(here, !L.but); }, count = () => { const n = seen().length; s.querySelector('[role=status]').textContent = seen().includes(here) ? `已收進筆記，共 ${n} 張，還有 ${LIST.length - n} 張。`.replace('，還有 0 張', '，全部收齊了') : '看到這裡就會自動收好。'; };
-    draw(); count(); addEventListener('me-change', draw);
-    const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { mark(here); count(); io.disconnect(); } }, { threshold: .35 }); io.observe(s.querySelector('.take') || s.querySelector('.card'));
+    // 口訣卡，下面兩條收起來的：這段的名詞、實際怎麼做（頁面裡的 #rule）
+    const s = document.createElement('section'), L = LIST[here], rule = document.getElementById('rule'); s.id = 'note';
+    s.innerHTML = `<h2>記住這句就好</h2><div class="take"><p>${L.line}</p><p><b>例外</b>${L.but}</p></div><details class="more"><summary>名詞：${L.words.join('、')}</summary><div id="noteBody"></div></details>`;
+    next.before(s); if (rule) s.append(rule);
+    const draw = () => { document.getElementById('noteBody').innerHTML = body(here, false); };
+    draw(); addEventListener('me-change', draw);
+    const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { mark(here); io.disconnect(); } }, { threshold: .35 }); io.observe(s.querySelector('.take'));
   }
-  return { LIST, DEF, art, body, seen, own };
+  return { LIST, DEF, body, seen, own };
 })();

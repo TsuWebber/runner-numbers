@@ -1,9 +1,9 @@
 (() => {
   const $ = id => document.getElementById(id), C = window.Common, N = window.Notes, b = C.bpm, all = N.LIST.length;
   const seen = N.seen(), left = N.LIST.map((_, i) => i).filter(i => !seen.includes(i)), name = i => C.CHAPTERS[i][0], url = i => C.CHAPTERS[i][2];
-  $('state').textContent = !left.length ? '九段都看完了。總整理在下面，手機可以存成圖片，電腦可以下載 PDF。' : seen.length ? `收了 ${seen.length} 張，還有 ${left.length} 張。收齊後，這裡會多一張總整理。` : '還沒有筆記。每看完一段，就會自動收一張進來。';
+  $('state').textContent = !left.length ? '九段都看完了，總整理在下面。' : seen.length ? `收了 ${seen.length} 張，還有 ${left.length} 張。收齊後，這裡會多一張總整理。` : '還沒有筆記。每看完一段，就會自動收一張進來。';
   $('dots').innerHTML = N.LIST.map((n, i) => `<i class="${seen.includes(i) ? 'on' : ''}" style="--c:${n.c}"></i>`).join('');
-  $('go').href = left.length ? url(left[0]) : url(0); $('go').textContent = left.length ? `${seen.length ? '接著看' : '從頭開始'}：${name(left[0])}` : '從頭複習';
+  $('go').href = left.length ? url(left[0]) : url(0); $('go').textContent = left.length ? `${seen.length ? '接著看' : '從頭開始'}：${name(left[0])}` : ''; $('go').hidden = !left.length;
 
   // 常見數字：{ s: 每一格 [範圍, 說明], hit: 框起來的那格, tag: 為什麼框它, t: 補充 }。來源寫在 HANDOFF.md
   const age = C.me.age, dec = Math.min(70, Math.max(20, Math.floor(age / 10) * 10)), who = N.own() ? '你的年齡' : `${C.name}的年齡`;
@@ -76,7 +76,8 @@
       ['週跑量', '', '慢慢加，每週最多一成左右。', 8],
       ['同心率配速', '', '隔四週比一次，變快就是進步。', 8],
       ['VO2 Max', '', '越高越好。男女的標準不同，跟自己比。幾個月看一次，差 1 不用在意。', 8]]]].map(([g, a]) => [g, a.map(([t, en, ...x]) => [t, en, N.DEF[t], ...x])]);
-  $('terms').innerHTML = TERMS.map(([g, a]) => `<h3>${g}</h3><dl>${a.map(([t, en, what, how, n]) => `<div><dt>${t}${en ? `<small>${en}</small>` : ''}</dt><dd>${what}<strong>${how}</strong></dd><dd>${bench(BENCH[t])}</dd><dd><a href="${url(n - 1)}">第 ${n} 段</a></dd></div>`).join('')}</dl>`).join('');
+  $('terms').innerHTML = TERMS.map(([g, a]) => `<details class="more"><summary><span><b>${g}</b>${a.map(x => x[0]).join('、')}</span></summary><dl>${a.map(([t, en, what, how]) => `<div><dt>${t}${en ? `<small>${en}</small>` : ''}</dt><dd>${what}<strong>${how}</strong></dd><dd>${bench(BENCH[t])}</dd></div>`).join('')}</dl></details>`).join('');
+  addEventListener('beforeprint', () => document.querySelectorAll('#final details').forEach(d => { d.open = true; }));
 
   // 總整理二：以什麼時候為主
   const hard = C.has('base') && !m.base ? '現在先不排強度課，能連續慢跑 30 分鐘後再加' : '強度課一週一次，前後排輕鬆跑或休息';
@@ -90,13 +91,13 @@
   window.Final = { TERMS, BENCH, WHEN }; // 給 pics.js 做圖用
   $('final').querySelector('tbody').innerHTML = WHEN.map(([w, n, d, e]) => `<tr><th scope="row">${w}</th><td>${n}</td><td><b>${d}</b>${e}</td></tr>`).join('');
   const lack = [N.own() ? '' : '年齡', C.has('rest') ? '' : '靜止心率'].filter(Boolean);
-  $('whose').innerHTML = lack.length ? `${lack.join('和')}還是${C.name}的例子。${N.own() ? '' : '<a class="pill" href="before-run.html#me">填年齡</a> '}${C.has('rest') ? '' : '<a class="pill" href="morning.html#me">填靜止心率</a>'}` : '心率都是用你填的數字算的。';
+  $('whose').innerHTML = lack.length ? `${lack.join('和')}還是${C.name}的例子。${N.own() ? '' : '<a href="before-run.html#me">填年齡</a>　'}${C.has('rest') ? '' : '<a href="morning.html#me">填靜止心率</a>'}` : '心率都是用你填的數字算的。';
   const open = () => { $('final').hidden = false; $('peek').hidden = true; };
   if (!left.length || location.hash === '#final') open(); // notes.html#final 直接開到總整理
   $('peek').onclick = () => { open(); $('final').querySelector('h2').focus(); $('final').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };
 
   $('folds').innerHTML = N.LIST.map((n, i) => seen.includes(i)
-    ? `<details class="fold" style="--c:${n.c}"><summary>${N.art(i)}<h3>${i + 1}. ${name(i)}</h3><p>${n.q}</p><span></span></summary><div>${N.body(i)}<p style="margin:16px 0 0"><a class="pill" href="${url(i)}">回去看這一段</a></p></div></details>`
-    : `<div class="fold no">${N.art(i)}<h3>${i + 1}. ${name(i)}</h3><p>還沒看</p><a class="pill" href="${url(i)}">去看這一段</a></div>`).join('');
+    ? `<details class="fold more" style="--c:${n.c}"><summary><span><b>${i + 1}. ${name(i)}</b>${n.q}</span></summary><div>${N.body(i)}<p><a href="${url(i)}">回去看這一段</a></p></div></details>`
+    : `<a class="fold no" href="${url(i)}"><span><b>${i + 1}. ${name(i)}</b>還沒看</span></a>`).join('');
   if (location.hash === '#final') $('final').scrollIntoView();
 })();

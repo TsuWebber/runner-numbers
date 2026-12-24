@@ -15,9 +15,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Noto+Sans+TC:wght@400;700;900&display=swap">
-<link rel="stylesheet" href="css/style.css?v=7">
-<link rel="stylesheet" href="css/sleep.css?v=7">
-<link rel="stylesheet" href="css/notes.css?v=7">
+<link rel="stylesheet" href="css/style.css?v=8">
+<link rel="stylesheet" href="css/sleep.css?v=8">
+<link rel="stylesheet" href="css/notes.css?v=8">
 </head>
 <body>
 <main>
@@ -38,11 +38,11 @@
       <h2>先猜猜看，今天該怎麼練？</h2>
       <div class="opts" id="guess"></div>
       <p id="guessA" role="status"></p>
-      <dl class="why" id="guessW" hidden>
+      <details class="more" id="guessW" hidden><summary>這三個數字是什麼意思</summary><dl class="why">
         <div><dt>睡眠分數 58 分</dt><dd>滿分 100 分。不到 60 分算不好，80 分以上算良好。</dd></div>
         <div><dt>睡眠時數 5:20</dt><dd>睡了 5 小時 20 分。成人建議至少睡 7 小時。</dd></div>
         <div><dt>深睡 45 分鐘</dt><dd>手錶用心跳和動作推算的，差十幾分鐘不用擔心。</dd></div>
-      </dl>
+      </dl></details>
       <p><a class="go" href="#story">往下看，少睡的那幾個小時少了什麼</a></p>
     </div>
   </div>
@@ -78,23 +78,9 @@
 <section id="map">
   <h2>三種睡眠，差在哪裡</h2>
   <div id="kinds"></div>
-  <h3>同一個鬧鐘，四種睡法</h3>
-  <p>小安都是 6 點半起床，黃色是醒著。百分比是跟睡飽的一晚比，剩下多少。</p>
-  <div id="nights"></div>
-  <h3>平均一樣，規律差很多</h3>
-  <p>黃色是白天。兩種作息平均每晚都躺 7.5 小時。但平日少睡、假日狂補，身體等於每個週末都在調時差。</p>
-  <div id="weeks"></div>
-  <p class="note">由簡化模型算出，用來比較差別，不是你的睡眠紀錄。每個人每晚的比例都不同。</p>
-</section>
-
-<section id="rule">
-  <h2>沒睡好，強度課改輕鬆跑</h2>
-  <div class="cols">
-    <p><strong>先固定起床時間。</strong>假日也差不多時間起床，晚上自然會在差不多的時間想睡。</p>
-    <p><strong>強度課排早一點。</strong>離睡覺太近，身體還很興奮，躺著也睡不著。晚上只能跑的話，就輕鬆跑。</p>
-    <p><strong>一晚沒睡好，不用慌。</strong>今天練輕一點，今晚早點睡。連續好幾天都睡不好，才需要減量。</p>
-  </div>
-  <p class="aside">穿戴裝置是用心跳和動作去推算睡眠階段。看時數和規律就好，深睡少了 10 分鐘不必擔心。</p>
+  <details class="more"><summary>晚睡、喝酒、太晚練，各少掉什麼</summary><p>都是 6 點半起床，黃色是醒著。百分比是跟睡飽的一晚比。</p><div id="nights"></div></details>
+  <details class="more"><summary>假日補眠，為什麼還是累</summary><p>黃色是白天。兩種作息平均每晚都躺 7.5 小時，但平日少睡、假日狂補，身體等於每週都在調時差。</p><div id="weeks"></div></details>
+  <p class="note">示意，每個人每晚都不同。</p>
 </section>
 
 <section id="quiz">
@@ -106,25 +92,29 @@
     <div><label for="off">假日幾點起床</label><input id="off" type="time" aria-describedby="err"></div>
   </div>
   <p id="err" role="status"></p>
-  <div id="mybed"></div>
   <div id="two"><p><span>平日大約睡</span><b id="got"></b><small id="gotS"></small></p><p><span id="lastL"></span><b id="lastBed"></b><small>上床</small></p></div>
   <p id="sum"></p>
-  <p class="how">假設躺下 15 分鐘後睡著。如果長期睡不好、打呼很大聲，或睡很久白天還是很睏，請看醫師。</p>
-  <h3>用你的作息判斷</h3>
-  <p id="ask"></p>
-  <div id="opts"></div>
-  <p id="ans" role="status"></p>
+  <p class="how">長期睡不好、打呼很大聲，或睡很久白天還是很睏，請看醫師。</p>
 </section>
+
+<!-- notes.js 會把這塊收進口訣卡下面 -->
+<details class="more" id="rule"><summary>怎麼睡得更好</summary>
+  <div class="cols">
+    <p><strong>先固定起床時間。</strong>假日也差不多時間起床，晚上自然會在差不多的時間想睡。</p>
+    <p><strong>強度課排早一點。</strong>離睡覺太近，身體還很興奮，躺著也睡不著。晚上只能跑的話，就輕鬆跑。</p>
+    <p><strong>一晚沒睡好，不用慌。</strong>今天練輕一點，今晚早點睡。連續好幾天都睡不好，才需要減量。</p>
+  </div>
+  <p class="aside">穿戴裝置是用心跳和動作去推算睡眠階段。看時數和規律就好，深睡少了 10 分鐘不必擔心。</p>
+</details>
 
 <section id="next">
   <h2>早上醒來，身體準備好了嗎？</h2>
   <p><a class="go" href="morning.html">下一段：隔天早上</a></p>
-  <ol id="chap"></ol>
 </section>
 </main>
-<script src="js/common.js?v=7"></script>
-<script src="js/night.js?v=7"></script>
-<script src="js/sleep.js?v=7"></script>
-<script src="js/notes.js?v=7"></script>
+<script src="js/common.js?v=8"></script>
+<script src="js/night.js?v=8"></script>
+<script src="js/sleep.js?v=8"></script>
+<script src="js/notes.js?v=8"></script>
 </body>
 </html>

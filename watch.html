@@ -15,15 +15,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Noto+Sans+TC:wght@400;700;900&display=swap">
-<link rel="stylesheet" href="css/style.css?v=7">
-<link rel="stylesheet" href="css/watch.css?v=7">
-<link rel="stylesheet" href="css/notes.css?v=7">
+<link rel="stylesheet" href="css/style.css?v=8">
+<link rel="stylesheet" href="css/watch.css?v=8">
+<link rel="stylesheet" href="css/notes.css?v=8">
 </head>
 <body>
 <main>
 <section id="setup">
   <h1>剛買手錶，先把設定調對</h1>
-  <p>手錶的心率區間和恢復時間都靠最大心率推估，一開始填錯，後面全部跟著偏。以 Forerunner 165 為例，前三步一定要做。</p>
+  <p>以 Forerunner 165 為例，前三步一定要做。</p>
   <div id="me">
     <div><label for="age">年齡</label><input id="age" type="number" inputmode="numeric" min="10" max="90" aria-describedby="err"></div>
     <div><label for="max">最大心率</label><input id="max" type="number" inputmode="numeric" min="120" max="230" aria-describedby="err"></div>
@@ -40,30 +40,22 @@
   <p class="how">步驟依官方英文手冊（2025 年 6 月版），中文選單的名稱和更新後的位置可能不同。</p>
 </section>
 
-<section id="rule">
-  <h2>戴著睡三週，數字才會到齊</h2>
-  <div class="cols">
+<section id="map">
+  <details class="more"><summary>想知道什麼，就看哪個數字</summary><div id="find"></div></details>
+  <details class="more"><summary>找不到某個數字，或跟感覺不一樣</summary><div class="cols">
     <p><strong>HRV 狀態要等三週。</strong>它要先累積你自己的睡眠資料，剛買來看不到很正常。</p>
     <p><strong>找不到，不一定是你漏看。</strong>165 的手冊裡沒有「訓練準備度」和「訓練狀態」，網路教學說的可能是別款手錶。</p>
     <p><strong>分數和感覺不同，聽身體的。</strong>分數是從手腕的心跳和動作推估的，不是醫療檢查。身體持續不舒服，請看醫師。</p>
-  </div>
-</section>
-
-<section id="map">
-  <h2>想知道什麼，就看哪個數字</h2>
-  <p>左邊是你的疑問，中間是手錶上的名稱，右邊回去看怎麼用。</p>
-  <div id="find"></div>
+  </div></details>
 </section>
 
 <section id="next">
   <h2>設定好了，換你去跑</h2>
-  <p>跑步時會用到的重點，都整理成一張可以帶走的小抄。</p>
   <p><a class="go" href="notes.html#final">看我的總整理</a></p>
-  <ol id="chap"></ol>
 </section>
 </main>
-<script src="js/common.js?v=7"></script>
-<script src="js/watch.js?v=7"></script>
-<script src="js/notes.js?v=7"></script>
+<script src="js/common.js?v=8"></script>
+<script src="js/watch.js?v=8"></script>
+<script src="js/notes.js?v=8"></script>
 </body>
 </html>

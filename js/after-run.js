@@ -98,21 +98,15 @@
 
   // 讀者最近一次跑步
   const FEEL = ['幾乎沒感覺', '很輕鬆，像散步', '輕鬆，可以一直聊天', '還算輕鬆', '有點累', '累，句子變短', '很累，只能講幾個字', '非常累', '快撐不住', '拚盡全力'];
-  const OPTS = ['計畫就是計畫，照跑', '改成輕鬆跑或休息，強度課往後移一天', '一定是練錯了，這週都不跑了'];
-  let pick = -1, my = {};
-  const reply = () => ['從洞裡出發，只會越陷越深，也比較容易受傷。強度課晚一天，效果通常更好。', `對。腿還重，代表洞還沒補完。你上次的負荷是 ${my.load}，等腿輕了再上強度課，計畫可以移動，身體不行。`, '不用這麼緊張，跑完會累是正常的。完全不動太多天，多補的那一點反而會退掉。散步或輕鬆跑都可以。'][pick] || '';
   const mine = () => {
-    const m = +$('mins').value, f = +$('feel').value, load = m * f, d = R.days(load), rest = Math.min(7, Math.max(2, Math.ceil(d))); my = { load };
+    const m = +$('mins').value, f = +$('feel').value, load = m * f, d = R.days(load), rest = Math.min(7, Math.max(2, Math.ceil(d)));
     $('load').textContent = load; $('loadS').textContent = `${f} 分累 × ${m} 分鐘`; $('rest').textContent = d > 7 ? '7+' : rest;
     $('sum').textContent = load < 150 ? '這趟很輕，明天腿不重的話，可以再輕鬆跑一次。' : load < 320 ? '這趟有份量。明天休息、散步，或跑 20 到 30 分鐘的輕鬆跑。' : '這趟很重。先休息一兩天，之後用輕鬆跑暖回來，不要急著補課。';
-    $('ask').textContent = '隔天早上，你下樓梯時腿還很重，但今天排了強度課。怎麼辦？'; $('ans').textContent = reply();
   };
   $('feel').innerHTML = FEEL.map((t, i) => `<option value="${i + 1}">${i + 1} 分：${t}</option>`).join('');
   $('mins').value = C.me.lastMin || 30; $('feel').value = C.me.lastFeel || 4;
   const keep = () => { C.save({ lastMin: +$('mins').value, lastFeel: +$('feel').value }); mine(); };
   $('mins').oninput = () => { const a = $('mins'), ok = a.value !== '' && a.checkValidity(); a.setAttribute('aria-invalid', !ok); $('err').textContent = ok ? '' : '請填 5 到 300 的整數。'; if (ok) { keep(); } };
   $('feel').onchange = () => { if ($('mins').value && $('mins').checkValidity()) keep(); };
-  C.options($('opts'), OPTS, [1, 2, 0]);
-  $('opts').onclick = e => { const b = e.target.closest('button'); if (!b) return; pick = +b.dataset.i; [...$('opts').children].forEach(x => x.setAttribute('aria-pressed', x === b)); $('ans').textContent = reply(); };
-  C.demo({ lastMin: '這趟跑步' }, keep); mine(); C.map($('chap'), 4);
+  C.demo({ lastMin: '這趟跑步' }, keep); mine();
 })();

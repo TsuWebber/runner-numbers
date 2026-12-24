@@ -1,50 +1,41 @@
 /* 天空顏色會漸變；山和樹的顏色跟著天空算，所以要在 #hero 重寫一次 */
 @property --sky{syntax:"<color>";inherits:true;initial-value:#a9c3d6}
 #hero{--hill:color-mix(in srgb,var(--sky) 80%,var(--ink));--leaf:color-mix(in srgb,var(--sky) 52%,var(--ink));--leaf2:color-mix(in srgb,var(--sky) 40%,var(--ink));--sky:#a9c3d6;transition:--sky .9s;background:var(--sky)}
-#show{position:relative;height:clamp(540px,100svh - 150px,700px);overflow:hidden}
+#show{position:relative;height:clamp(500px,100svh - 90px,740px);overflow:hidden}
+#hero #mid{display:none}
 #mast,#pitch{position:relative;z-index:1}
 #mast{display:flex;justify-content:space-between;align-items:center;min-height:68px;padding-inline:var(--gut);font-weight:700}
-#mast>div{display:flex;gap:8px}
 #pick{display:flex;padding:3px;border-radius:25px;background:rgb(255 255 255/.45)}
 #pick button{min-height:44px;padding:0 16px;background:none;color:var(--ink)}
 #pick button[aria-pressed=true]{background:var(--ink);color:#fff}
-#stop{display:grid;place-items:center;width:50px;min-height:50px;padding:0;border-radius:50%;background:rgb(255 255 255/.45);color:var(--ink)}
-#stop svg{width:20px;fill:currentColor}#stop .off,#stop[aria-pressed=true] .on{display:none}#stop[aria-pressed=true] .off{display:inline}
+#stop{position:absolute;z-index:1;right:calc(var(--gut) - 12px);bottom:4px;display:grid;place-items:center;width:46px;padding:0;background:var(--ink)}
+#stop svg{width:18px;fill:currentColor}#stop .off,#stop[aria-pressed=true] .on{display:none}#stop[aria-pressed=true] .off{display:inline}
 #pitch{width:max-content;max-width:calc(100% - var(--gut)*2);margin-left:var(--gut);padding-top:clamp(12px,5svh,56px)}
 #pitch h1{margin-bottom:18px;font-size:clamp(36px,5.5vw,84px);line-height:1.14;letter-spacing:-.01em;white-space:nowrap}
-#pitch p{font-size:clamp(17px,1.5vw,20px);font-weight:700}#pitch p:last-child{margin:0}
+#pitch p{margin:0}
 #pitch .go{padding:16px 30px;border-radius:30px;font-size:18px}
 #big{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;fill:#fff;text-anchor:middle;transform-box:fill-box}
 #hero #say{right:auto;padding:12px 18px;font-size:clamp(16px,1.6vw,21px);line-height:1.4;transform:translate(0,-50%);transform-origin:0 50%}
 #hero #say::after{right:auto;left:-7px;border:8px solid transparent;border-right-color:#fff;border-left:0}
-#stops{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0 var(--gut);background:var(--ink)}
-#stops a{display:flex;align-items:center;gap:10px;min-height:64px;padding:8px 4px;border-top:4px solid #46595a;color:#fff;font-size:18px;font-weight:700;line-height:1.25;text-decoration:none;transition:border-color .5s,color .5s}
-#stops i{display:flex;align-items:center;gap:6px;font:700 26px/1 "Barlow Semi Condensed",sans-serif}#stops i::after{width:13px;height:13px}
-#stops .on{border-color:var(--sky);color:var(--sky)}
-#stops :focus-visible{outline-color:#fff}
-@media(hover:hover){#stop:hover,#pick button:hover:not([aria-pressed=true]){background:#fff}#stops a:hover{text-decoration:underline}}
-@media(prefers-reduced-motion:reduce){#hero,#stops a{transition:none}#stop{display:none}}
+@media(hover:hover){#pick button:hover:not([aria-pressed=true]){background:#fff}}
+@media(prefers-reduced-motion:reduce){#hero{transition:none}#stop{display:none}}
 #moments,#cheat,footer{padding:clamp(26px,3vw,40px) var(--gut)}
 #moments>*,#cheat>*,footer>*{max-width:1180px;margin-inline:auto}
 #moments h2{font-size:clamp(24px,2.6vw,32px)}
-#cards{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:18px;margin-bottom:0;padding:0}
-#cards li{scroll-margin-top:16px;display:grid;grid-template-rows:subgrid;grid-row:span 3;gap:14px;padding:18px 14px 14px;border-radius:18px;background:var(--c)}
-#cards h3,#extra h3{margin:0 0 6px;font-size:22px}
-#cards i{display:block;font:700 34px/1 "Barlow Semi Condensed",sans-serif;margin-bottom:6px}
-#cards p,#extra p{margin:0;font-size:16px;line-height:1.5;text-wrap:balance}
-#cards .readout{padding:14px;border-radius:12px}
-#cards .readout dl{display:grid;gap:8px}
-#cards .readout dl div{flex-direction:row;justify-content:space-between;align-items:baseline;gap:6px}
-#cards .readout dt{order:-1;color:#b7c9ca}
-#cards .readout dd{font-size:25px}
-#moments nav{display:grid;gap:6px;align-content:start}
-#moments nav a{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:46px;padding:4px 14px;border-radius:12px;background:#fff;font-weight:700;line-height:1.3;text-decoration:none}
-#moments nav small{margin-left:auto;font-size:14px;font-weight:400}
-@media(hover:hover){#moments nav a:hover{background:var(--ink);color:#fff}}
-#extra{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 24px;align-items:center;margin-top:12px;padding:16px 14px 16px 18px;border:2px solid var(--ink);border-radius:18px}
-#extra h3{font-size:19px;margin-bottom:2px}
-#extra nav a{background:#e6eded}
-#moments .note{margin:12px auto 0}
+#cards{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-block:18px 12px;padding:0}
+#cards li,#extra{position:relative;padding:18px;border-radius:18px;background:var(--c)}
+#extra{background:#edf1f1}
+#cards h3,#extra h3{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-size:22px}
+#cards i{font:700 28px/1 "Barlow Semi Condensed",sans-serif}
+#cards p,#extra p{margin:0;font-size:16px;line-height:1.5}
+.one h3 a{text-decoration:none}.one h3 a::before{content:"";position:absolute;inset:0;border-radius:18px}
+.one h3::after{content:"";flex:none;width:18px;height:18px;margin-left:auto;background:currentColor;-webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat}
+.done{flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:var(--check) center/contain no-repeat;mask:var(--check) center/contain no-repeat}.done span{position:absolute;opacity:0}
+#moments nav{margin-top:12px;border-top:2px solid var(--ink)}
+#moments nav a{display:flex;align-items:center;gap:8px;min-height:46px;font-weight:700;text-decoration:none}
+#moments nav a+a{border-top:1px solid rgb(11 27 28/.3)}
+#moments nav a::after{margin-left:auto}
+@media(hover:hover){.one:hover h3 a,#moments nav a:hover{text-decoration:underline}}
 #cheat{background:var(--ink);color:#fff}
 #cheat :focus-visible{outline-color:#fff}
 #cheatL{list-style:none;margin-block:20px 24px;padding:0}#cheatL:empty{display:none}
@@ -55,21 +46,10 @@
 #cheatGo{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-bottom:0;font-weight:700}
 #cheat .go{background:#fff;color:var(--ink)}#cheat .go:hover{background:#dbe8e8}#cheat .pill{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}#cheat .pill:hover{background:rgb(255 255 255/.14)}
 footer p{margin-block:0 6px;font-size:15px;color:#46595a;max-width:none}
-/* 中間寬度：一個時刻一列；手機：疊起來 */
-@media(max-width:1099px){
- #cards{grid-template-columns:minmax(0,1fr)}
- #cards li{grid-template-rows:none;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,.8fr);grid-row:auto;gap:18px;align-items:center;padding:16px}
- #cards i{display:inline;margin:0 .4em 0 0;font-size:26px}
-}
+@media(max-width:1099px){#cards{grid-template-columns:minmax(0,1fr);gap:10px;margin-bottom:10px}}
 @media(max-width:760px){
- #cards li{grid-template-columns:minmax(0,1fr);gap:12px;align-items:stretch}
- #cards .readout{padding:10px 14px}
- #cards .readout dl{display:flex;justify-content:space-between;gap:10px}
- #cards .readout dl div{flex-direction:column-reverse;gap:0;align-items:flex-start}#cards .readout dt{order:0;font-size:14px}
- #extra{grid-template-columns:minmax(0,1fr)}
  #cheatL li{grid-template-columns:minmax(0,1fr)}
- #show{height:clamp(520px,100svh - 200px,620px)}
- #pitch{padding-top:4px}#pitch h1{margin-bottom:10px;font-size:min(10.6vw,56px)}#pitch p{margin-bottom:10px}#pitch .go{padding:12px 24px}
+ #show{height:clamp(480px,100svh - 170px,600px)}
+ #pitch{padding-top:8px}#pitch h1{margin-bottom:18px;font-size:min(10.6vw,56px)}
  #hero #say{padding:8px 13px}
- #stops{padding-inline:8px;gap:4px}#stops a{flex-direction:column;align-items:center;gap:4px;padding:8px 0 10px;font-size:14px;text-align:center;text-wrap:balance}#stops i{font-size:20px}
 }

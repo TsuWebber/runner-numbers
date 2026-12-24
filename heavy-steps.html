@@ -15,9 +15,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Noto+Sans+TC:wght@400;700;900&display=swap">
-<link rel="stylesheet" href="css/style.css?v=7">
-<link rel="stylesheet" href="css/heavy-steps.css?v=7">
-<link rel="stylesheet" href="css/notes.css?v=7">
+<link rel="stylesheet" href="css/style.css?v=8">
+<link rel="stylesheet" href="css/heavy-steps.css?v=8">
+<link rel="stylesheet" href="css/notes.css?v=8">
 </head>
 <body>
 <main>
@@ -38,11 +38,11 @@
       <h2>先猜猜看，腿很沉，先調什麼？</h2>
       <div class="opts" id="guess"></div>
       <p id="guessA" role="status"></p>
-      <dl class="why" id="guessW" hidden>
+      <details class="more" id="guessW" hidden><summary>這三個數字是什麼意思</summary><dl class="why">
         <div><dt>步頻 152 步</dt><dd>每分鐘踩 152 步，左右腳一起算。</dd></div>
         <div><dt>步幅 82 公分</dt><dd>每一步往前 82 公分。</dd></div>
         <div><dt>觸地時間 300 毫秒</dt><dd>每一步，腳踩在地上 0.3 秒。</dd></div>
-      </dl>
+      </dl></details>
       <p><a class="go" href="#story">往下看，用慢動作看腳步</a></p>
     </div>
   </div>
@@ -80,22 +80,12 @@
   <h2>同樣五公尺，踩法差很多</h2>
   <p>都是每公里 8 分鐘。弧線是身體的彈跳，弧線落地的點是腳印。</p>
   <div id="rows"></div>
-  <p class="note">由簡化模型算出，用來比較踩法；彈跳高度為了看清楚有放大。小安平常 152 步，換成你，數字會不同。</p>
-</section>
-
-<section id="rule">
-  <h2>覺得重，步子先縮小</h2>
-  <div class="cols">
-    <p><strong>一次只加 5%。</strong>步頻 152，先試 160。速度不變，只是踩得更密。</p>
-    <p><strong>腳落在身體下方。</strong>不要往前跨出去踩，想像踩在自己的影子上。</p>
-    <p><strong>每次練一小段。</strong>跟著節拍跑一分鐘，再照平常跑兩分鐘，重複幾次就好。</p>
-  </div>
-  <p class="aside">不用追「180 步」。那個數字來自對頂尖選手比賽的觀察，他們跑得比我們快很多。身高、腿長和速度不同，適合的步頻也不同。</p>
+  <p class="note">示意，彈跳高度有放大。</p>
 </section>
 
 <section id="quiz">
   <h2>換成你的腳步</h2>
-  <p>下次輕鬆跑時，計時 30 秒，數兩隻腳一共踩了幾步。還沒數過，先用 76 試試。</p>
+  <p>輕鬆跑時計時 30 秒，數兩隻腳一共踩幾步。</p>
   <div id="me">
     <div><label for="steps">30 秒踩幾步</label><input id="steps" type="number" inputmode="numeric" min="50" max="110" aria-describedby="err"></div>
     <div><label for="pace">輕鬆跑的配速</label><select id="pace"></select></div>
@@ -104,24 +94,29 @@
   <div id="two"><p><span>現在的步頻</span><b id="now"></b><small id="nowS"></small></p><p><span>可以試試</span><b id="goal"></b><small id="goalS"></small></p></div>
   <p id="sum"></p>
   <p><button id="beat2" aria-pressed="false"></button></p>
-  <p class="how">如果固定一個地方會痛，或痛到改變跑姿，先停下來休息；一直沒好就去看醫師，不要靠調步頻硬撐。</p>
-  <h3>用你的腳步判斷</h3>
-  <p id="ask"></p>
-  <div id="opts"></div>
-  <p id="ans" role="status"></p>
+  <p class="how">固定一個地方會痛，先停下來休息；一直沒好就去看醫師。</p>
 </section>
+
+<!-- notes.js 會把這塊收進口訣卡下面 -->
+<details class="more" id="rule"><summary>步子怎麼縮小</summary>
+  <div class="cols">
+    <p><strong>一次只加 5%。</strong>步頻 152，先試 160。速度不變，只是踩得更密。</p>
+    <p><strong>腳落在身體下方。</strong>不要往前跨出去踩，想像踩在自己的影子上。</p>
+    <p><strong>每次練一小段。</strong>跟著節拍跑一分鐘，再照平常跑兩分鐘，重複幾次就好。</p>
+  </div>
+  <p class="aside">不用追「180 步」。那個數字來自對頂尖選手比賽的觀察，他們跑得比我們快很多。身高、腿長和速度不同，適合的步頻也不同。</p>
+</details>
 
 <section id="next">
   <h2>跑完了，這趟練到什麼？</h2>
   <p><a class="go" href="after-run.html">下一段：跑完</a></p>
-  <ol id="chap"></ol>
 </section>
 </main>
-<script src="js/common.js?v=7"></script>
-<script src="js/model.js?v=7"></script>
-<script src="js/gait.js?v=7"></script>
-<script src="js/runner.js?v=7"></script>
-<script src="js/heavy-steps.js?v=7"></script>
-<script src="js/notes.js?v=7"></script>
+<script src="js/common.js?v=8"></script>
+<script src="js/model.js?v=8"></script>
+<script src="js/gait.js?v=8"></script>
+<script src="js/runner.js?v=8"></script>
+<script src="js/heavy-steps.js?v=8"></script>
+<script src="js/notes.js?v=8"></script>
 </body>
 </html>

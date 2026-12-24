@@ -15,8 +15,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Noto+Sans+TC:wght@400;700;900&display=swap">
-<link rel="stylesheet" href="css/style.css?v=7">
-<link rel="stylesheet" href="css/notes.css?v=7">
+<link rel="stylesheet" href="css/style.css?v=8">
+<link rel="stylesheet" href="css/notes.css?v=8">
 </head>
 <body>
 <main>
@@ -37,11 +37,11 @@
       <h2>先猜猜看，現在該怎麼跑？</h2>
       <div class="opts" id="guess"></div>
       <p id="guessA" role="status"></p>
-      <dl class="why" id="guessW" hidden>
+      <details class="more" id="guessW" hidden><summary>這三個數字是什麼意思</summary><dl class="why">
         <div><dt>配速 5:00</dt><dd>跑 1 公里要 5 分鐘。對剛開始跑的小安來說很快。</dd></div>
         <div><dt>心率 126 下</dt><dd>現在每分鐘跳 126 下，還在往上爬，不是最後的數字。</dd></div>
         <div><dt>心率區間 2</dt><dd>看起來是輕鬆的強度，但心率要一到三分鐘才跟得上。</dd></div>
-      </dl>
+      </dl></details>
       <p><a class="go" href="#story">往下看，接下來四分鐘會怎樣</a></p>
     </div>
   </div>
@@ -82,47 +82,41 @@
 
 <section id="map">
   <h2>慢一點，差很多</h2>
-  <p>同樣是小安，跑穩之後的心率會停在哪裡。光是放慢配速，就能從極限回到輕鬆。</p>
+  <p>同樣是小安，光是放慢，就能從極限回到輕鬆。</p>
   <div id="ladder"></div>
-  <p class="note">小安是虛構人物：35 歲、最大心率 185。這些數字由簡化模型算出，用來看關係，不是你的標準。同樣的配速，每個人的心率都不同，天氣熱、上坡或沒睡好時也會更高。</p>
-</section>
-
-<section id="rule">
-  <h2>講不完一句話，就放慢</h2>
-  <div class="cols">
-    <p><strong>起跑先壓住。</strong>前三分鐘心率還沒跟上，手錶上的低心率不代表可以加速。</p>
-    <p><strong>用說話當煞車。</strong>能講完整句子，就是輕鬆跑。沒有手錶也能用。</p>
-    <p><strong>慢到要走也算數。</strong>剛開始時，跑一段、走一段，心率一樣能留在輕鬆的範圍。</p>
-  </div>
+  <p class="note">示意，不是你的標準。天氣熱、上坡或沒睡好，心率也會更高。</p>
 </section>
 
 <section id="quiz">
   <h2>換成你的數字</h2>
-  <p>小安的心率不是你的。在「出門前」填過的數字會直接帶進來，也可以在這裡改。</p>
+  <p>用你在「出門前」填的數字，也可以在這裡改。</p>
   <div id="me">
     <div><label for="age">年齡</label><input id="age" type="number" inputmode="numeric" min="10" max="90" value="35"></div>
     <div><label for="maxhr">最大心率（知道再填）</label><input id="maxhr" type="number" inputmode="numeric" min="120" max="230" aria-describedby="err"></div>
   </div>
   <p id="err" role="status"></p>
   <p id="easy">你的輕鬆跑心率<b></b></p>
-  <div id="mine"></div>
-  <p class="how">沒填最大心率時，用 220 − 年齡估算，和實際值可能差十下以上。跑起來和體感對不上時，先相信「能不能講完整句話」。</p>
-  <h3>用你的數字判斷</h3>
-  <p id="ask"></p>
-  <div id="opts"></div>
-  <p id="ans" role="status"></p>
+  <p class="how">和體感對不上時，先相信「能不能講完整句話」。</p>
 </section>
+
+<!-- notes.js 會把這塊收進口訣卡下面 -->
+<details class="more" id="rule"><summary>剛開始跑的三個做法</summary>
+  <div class="cols">
+    <p><strong>起跑先壓住。</strong>前三分鐘心率還沒跟上，手錶上的低心率不代表可以加速。</p>
+    <p><strong>用說話當煞車。</strong>能講完整句子，就是輕鬆跑。沒有手錶也能用。</p>
+    <p><strong>慢到要走也算數。</strong>剛開始時，跑一段、走一段，心率一樣能留在輕鬆的範圍。</p>
+  </div>
+</details>
 
 <section id="next">
   <h2>這麼慢，真的有用嗎？</h2>
   <p><a class="go" href="slow-down.html">下一段：慢下來</a></p>
-  <ol id="chap"></ol>
 </section>
 </main>
-<script src="js/common.js?v=7"></script>
-<script src="js/model.js?v=7"></script>
-<script src="js/runner.js?v=7"></script>
-<script src="js/main.js?v=7"></script>
-<script src="js/notes.js?v=7"></script>
+<script src="js/common.js?v=8"></script>
+<script src="js/model.js?v=8"></script>
+<script src="js/runner.js?v=8"></script>
+<script src="js/main.js?v=8"></script>
+<script src="js/notes.js?v=8"></script>
 </body>
 </html>

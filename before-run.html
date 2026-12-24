@@ -15,9 +15,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Noto+Sans+TC:wght@400;700;900&display=swap">
-<link rel="stylesheet" href="css/style.css?v=7">
-<link rel="stylesheet" href="css/before-run.css?v=7">
-<link rel="stylesheet" href="css/notes.css?v=7">
+<link rel="stylesheet" href="css/style.css?v=8">
+<link rel="stylesheet" href="css/before-run.css?v=8">
+<link rel="stylesheet" href="css/notes.css?v=8">
 </head>
 <body>
 <main>
@@ -38,11 +38,11 @@
       <h2>先猜猜看，35 歲的小安照著 150 跑，會怎樣？</h2>
       <div class="opts" id="guess"></div>
       <p id="guessA" role="status"></p>
-      <dl class="why" id="guessW" hidden>
+      <details class="more" id="guessW" hidden><summary>這三個數字是什麼意思</summary><dl class="why">
         <div><dt>心率 150 下</dt><dd>阿哲的心臟每分鐘跳 150 下。</dd></div>
         <div><dt>心率區間 3</dt><dd>150 是阿哲最大心率的 76%。70% 到 80% 就是區間 3，中等強度。</dd></div>
         <div><dt>最大心率 198 下</dt><dd>用 220 − 22 歲估算的，每個人不一樣。</dd></div>
-      </dl>
+      </dl></details>
       <p><a class="go" href="#story">往下看，為什麼同樣 150 差這麼多</a></p>
     </div>
   </div>
@@ -79,48 +79,43 @@
 
 <section id="map">
   <h2>150 在幾樓，要看是誰的樓</h2>
-  <p>直的看：同一個年齡，心率越高，樓層越高。橫的看：同一個心率，年齡越大，樓層越高。</p>
+  <p>同一個心率，年齡越大，樓層越高。</p>
   <table id="grid"><thead></thead><tbody></tbody></table>
-  <p class="note">最大心率以 220 − 年齡估算。同年齡的人，實際值也可能差十下以上。</p>
-</section>
-
-<section id="rule">
-  <h2>先知道天花板，再看心率</h2>
-  <div class="cols">
-    <p><strong>先估一個。</strong>用 220 − 年齡當起點就好，不用為了測出最大心率去衝極限。</p>
-    <p><strong>跑一陣子再修正。</strong>如果認真跑時，手錶好幾次出現更高的心率，就把天花板往上調。只跳一次的怪數字先別理它。</p>
-    <p><strong>對不上，就信身體。</strong>能輕鬆講完整句話，就是二樓，不管手錶顯示多少。</p>
-  </div>
+  <p class="note">用 220 − 年齡估算，實際可能差十下以上。</p>
 </section>
 
 <section id="quiz">
   <h2>你的出門小抄</h2>
-  <p>填一次，後面每一段都會用你的數字。只存在這台裝置的瀏覽器裡。</p>
+  <p>填一次，後面每段都會用。只存在這台裝置裡。</p>
   <div id="me">
     <div><label for="age">年齡</label><input id="age" type="number" inputmode="numeric" min="10" max="90"></div>
     <div><label for="maxhr">最大心率（知道再填）</label><input id="maxhr" type="number" inputmode="numeric" min="120" max="230" aria-describedby="err"></div>
   </div>
   <p id="err" role="status"></p>
-  <div id="kind" class="seg" role="group" aria-label="今天要跑哪一種"><button data-k="0">今天輕鬆跑</button><button data-k="1">今天強度課</button></div>
-  <div id="card"><p id="easy"><span></span><b></b></p><p id="todo"></p></div>
+  <p id="easy">你的輕鬆跑心率<b></b></p>
+  <p id="todo"></p>
   <div id="mine"></div>
-  <p class="how">有些藥物會壓低心率，例如部分降血壓藥，這時公式就不準。正在服藥、有心臟病史或運動時會胸痛，先問過醫師再開始跑。</p>
-  <h3>用你的數字判斷</h3>
-  <p id="ask"></p>
-  <div id="opts"></div>
-  <p id="ans" role="status"></p>
+  <p class="how">正在吃降血壓藥、有心臟病史或運動時會胸痛，先問過醫師再開始跑。</p>
 </section>
+
+<!-- notes.js 會把這塊收進口訣卡下面 -->
+<details class="more" id="rule"><summary>最大心率怎麼修正</summary>
+  <div class="cols">
+    <p><strong>先估一個。</strong>用 220 − 年齡當起點就好，不用為了測出最大心率去衝極限。</p>
+    <p><strong>跑一陣子再修正。</strong>如果認真跑時，手錶好幾次出現更高的心率，就把天花板往上調。只跳一次的怪數字先別理它。</p>
+    <p><strong>對不上，就信身體。</strong>能輕鬆講完整句話，就是二樓，不管手錶顯示多少。</p>
+  </div>
+</details>
 
 <section id="next">
   <h2>數字準備好了，出門吧</h2>
   <p><a class="go" href="too-fast.html">下一段：起跑太快</a></p>
-  <ol id="chap"></ol>
 </section>
 </main>
-<script src="js/common.js?v=7"></script>
-<script src="js/model.js?v=7"></script>
-<script src="js/runner.js?v=7"></script>
-<script src="js/before-run.js?v=7"></script>
-<script src="js/notes.js?v=7"></script>
+<script src="js/common.js?v=8"></script>
+<script src="js/model.js?v=8"></script>
+<script src="js/runner.js?v=8"></script>
+<script src="js/before-run.js?v=8"></script>
+<script src="js/notes.js?v=8"></script>
 </body>
 </html>

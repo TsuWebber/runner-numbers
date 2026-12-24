@@ -15,9 +15,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Noto+Sans+TC:wght@400;700;900&display=swap">
-<link rel="stylesheet" href="css/style.css?v=7">
-<link rel="stylesheet" href="css/after-run.css?v=7">
-<link rel="stylesheet" href="css/notes.css?v=7">
+<link rel="stylesheet" href="css/style.css?v=8">
+<link rel="stylesheet" href="css/after-run.css?v=8">
+<link rel="stylesheet" href="css/notes.css?v=8">
 </head>
 <body>
 <main>
@@ -38,11 +38,11 @@
       <h2>先猜猜看，明天該怎麼辦？</h2>
       <div class="opts" id="guess"></div>
       <p id="guessA" role="status"></p>
-      <dl class="why" id="guessW" hidden>
+      <details class="more" id="guessW" hidden><summary>這三個數字是什麼意思</summary><dl class="why">
         <div><dt>有氧訓練效果 3.6</dt><dd>滿分 5 分。3 到 3.9 分，代表對耐力有進步的效果。</dd></div>
         <div><dt>無氧訓練效果 1.4</dt><dd>1 到 1.9 分，對衝刺能力只有一點點幫助。</dd></div>
         <div><dt>恢復時間 36 小時</dt><dd>離適合做下一次強度課，還要多久。</dd></div>
-      </dl>
+      </dl></details>
       <p><a class="go" href="#story">往下看，身體這 36 小時在做什麼</a></p>
     </div>
   </div>
@@ -81,19 +81,9 @@
 
 <section id="map">
   <h2>越重的，要等越久</h2>
-  <p>紅色是能力還沒回來的時間。同樣跑步，有的隔天就好，有的要等上好幾天。</p>
+  <p>紅色是能力還沒回來的時間。</p>
   <div id="loads"></div>
-  <p class="note">由簡化模型算出，用來比較輕重，不是你的恢復時間。年齡、睡眠、壓力和訓練經驗都會讓它變長或變短。</p>
-</section>
-
-<section id="rule">
-  <h2>練得越重，休得越久</h2>
-  <div class="cols">
-    <p><strong>跑完就打分數。</strong>累的程度 1 到 10 分，乘以分鐘。每次都記，才看得出這週比上週重多少。</p>
-    <p><strong>重的後面接輕的。</strong>休息、散步或輕鬆跑都可以。連續兩天都很重，洞只會越挖越深。</p>
-    <p><strong>腿還重，就再等一天。</strong>晚一天跑不會退步，硬跑才會。</p>
-  </div>
-  <p class="aside">真實的身體沒有這麼漂亮的一條曲線。能量、肌肉和心肺的恢復速度都不同，所以不用算準「最高點」是哪一天，知道先弱後強的順序就夠了。</p>
+  <p class="note">示意，不是你的恢復時間。</p>
 </section>
 
 <section id="quiz">
@@ -104,25 +94,30 @@
     <div><label for="feel">有多累</label><select id="feel"></select></div>
   </div>
   <p id="err" role="status"></p>
-  <div id="two"><p><span>訓練負荷</span><b id="load"></b><small id="loadS"></small></p><p><span>下次強度課，至少等</span><b id="rest"></b><small>天。還沒開始練強度的人，當作參考就好</small></p></div>
+  <div id="two"><p><span>訓練負荷</span><b id="load"></b><small id="loadS"></small></p><p><span>下次強度課，至少等</span><b id="rest"></b><small>天</small></p></div>
   <p id="sum"></p>
-  <p class="how">這是粗略估計，腿的感覺比數字準。如果休息好幾天還是很累、睡不好，或固定一處會痛，先停下來，必要時看醫師。</p>
-  <h3>用你的身體判斷</h3>
-  <p id="ask"></p>
-  <div id="opts"></div>
-  <p id="ans" role="status"></p>
+  <p class="how">腿的感覺比數字準。休息好幾天還是很累，或固定一處會痛，就去看醫師。</p>
 </section>
+
+<!-- notes.js 會把這塊收進口訣卡下面 -->
+<details class="more" id="rule"><summary>跑完之後怎麼做</summary>
+  <div class="cols">
+    <p><strong>跑完就打分數。</strong>累的程度 1 到 10 分，乘以分鐘。每次都記，才看得出這週比上週重多少。</p>
+    <p><strong>重的後面接輕的。</strong>休息、散步或輕鬆跑都可以。連續兩天都很重，洞只會越挖越深。</p>
+    <p><strong>腿還重，就再等一天。</strong>晚一天跑不會退步，硬跑才會。</p>
+  </div>
+  <p class="aside">真實的身體沒有這麼漂亮的一條曲線。能量、肌肉和心肺的恢復速度都不同，所以不用算準「最高點」是哪一天，知道先弱後強的順序就夠了。</p>
+</details>
 
 <section id="next">
   <h2>今晚，好好睡一覺</h2>
   <p><a class="go" href="sleep.html">下一段：睡一覺</a></p>
-  <ol id="chap"></ol>
 </section>
 </main>
-<script src="js/common.js?v=7"></script>
-<script src="js/recovery.js?v=7"></script>
-<script src="js/runner.js?v=7"></script>
-<script src="js/after-run.js?v=7"></script>
-<script src="js/notes.js?v=7"></script>
+<script src="js/common.js?v=8"></script>
+<script src="js/recovery.js?v=8"></script>
+<script src="js/runner.js?v=8"></script>
+<script src="js/after-run.js?v=8"></script>
+<script src="js/notes.js?v=8"></script>
 </body>
 </html>

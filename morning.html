@@ -15,9 +15,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Noto+Sans+TC:wght@400;700;900&display=swap">
-<link rel="stylesheet" href="css/style.css?v=7">
-<link rel="stylesheet" href="css/morning.css?v=7">
-<link rel="stylesheet" href="css/notes.css?v=7">
+<link rel="stylesheet" href="css/style.css?v=8">
+<link rel="stylesheet" href="css/morning.css?v=8">
+<link rel="stylesheet" href="css/notes.css?v=8">
 </head>
 <body>
 <main>
@@ -38,11 +38,11 @@
       <h2>先猜猜看，今天該怎麼做？</h2>
       <div class="opts" id="guess"></div>
       <p id="guessA" role="status"></p>
-      <dl class="why" id="guessW" hidden>
+      <details class="more" id="guessW" hidden><summary>這三個數字是什麼意思</summary><dl class="why">
         <div><dt>靜止心率 66 下</dt><dd>小安平常是 58，今早多了 8 下。多 5 下以上就要留意。</dd></div>
         <div><dt>HRV 狀態 不平衡</dt><dd>最近七天的平均，離開了小安自己平常的範圍。</dd></div>
         <div><dt>Body Battery 42</dt><dd>手錶用 HRV、壓力、睡眠和活動推估的剩餘體能，5 到 100。早上通常是一天裡比較高的時候，42 偏少。</dd></div>
-      </dl>
+      </dl></details>
       <p><a class="go" href="#story">往下看，心跳怎麼透露身體的狀況</a></p>
     </div>
   </div>
@@ -77,22 +77,10 @@
 
 <section id="map">
   <h2>三件事，數有幾個不對勁</h2>
-  <p>靜止心率比平常高 5 下以上、HRV 低於平常範圍、身體感覺不好，各算一個。只要腿很重或生病，就不要練強度課。</p>
+  <p>靜止心率高 5 下以上、HRV 偏低、身體感覺不好，各算一個。</p>
   <div id="table"></div>
-  <h3>前一天做了什麼，早上看得出來</h3>
-  <p>小安的五個早上。柱子越窄，心跳越快；高低起伏越大，HRV 越高。</p>
-  <div id="days"></div>
-  <p class="note">由簡化模型畫出，柱子的高低差有放大。「高 5 下」「差 10 下」「高 20 下」和三個訊號的算法是好記的入門規則，不是醫療標準。</p>
-</section>
-
-<section id="rule">
-  <h2>跟自己的平常比，不跟別人比</h2>
-  <div class="cols">
-    <p><strong>每天同一個時間量。</strong>醒來後、下床前，用同一種方法。剛走動、剛喝咖啡再量，就不能比了。</p>
-    <p><strong>先記兩週，找出平常。</strong>沒有平常值，今天的數字高或低都看不出來。</p>
-    <p><strong>一天偏低，不用慌。</strong>數字每天都會跳。連續好幾天不對勁，才需要減量。</p>
-  </div>
-  <p class="aside">沒有裝置也能量靜止心率：手指按在手腕內側，數 60 秒。HRV 就需要裝置，而且手腕量的沒有心電圖準，看趨勢就好。</p>
+  <details class="more"><summary>前一天做了什麼，早上看得出來</summary><p>小安的五個早上。柱子越窄，心跳越快；高低起伏越大，HRV 越高。</p><div id="days"></div></details>
+  <p class="note">示意，是好記的入門規則，不是醫療標準。</p>
 </section>
 
 <section id="quiz">
@@ -109,22 +97,27 @@
   <svg id="mine2" role="img" aria-label="你的平常和今早的心跳間隔"></svg>
   <div id="two"><p><span>今天建議</span><b id="act"></b></p></div>
   <ul id="why"></ul>
-  <p class="how">HRV 比平常低 15% 以上就算偏低，這是簡化的抓法。如果心跳突然比平常快或慢很多，或伴隨胸痛、喘不過氣、頭暈、快昏倒，請立刻就醫。</p>
-  <h3>用你的數字判斷</h3>
-  <p id="ask"></p>
-  <div id="opts"></div>
-  <p id="ans" role="status"></p>
+  <p class="how">心跳突然比平常快或慢很多，或伴隨胸痛、喘不過氣、頭暈、快昏倒，請立刻就醫。</p>
 </section>
+
+<!-- notes.js 會把這塊收進口訣卡下面 -->
+<details class="more" id="rule"><summary>怎麼量才準</summary>
+  <div class="cols">
+    <p><strong>每天同一個時間量。</strong>醒來後、下床前，用同一種方法。剛走動、剛喝咖啡再量，就不能比了。</p>
+    <p><strong>先記兩週，找出平常。</strong>沒有平常值，今天的數字高或低都看不出來。</p>
+    <p><strong>一天偏低，不用慌。</strong>數字每天都會跳。連續好幾天不對勁，才需要減量。</p>
+  </div>
+  <p class="aside">沒有裝置也能量靜止心率：手指按在手腕內側，數 60 秒。HRV 就需要裝置，而且手腕量的沒有心電圖準，看趨勢就好。</p>
+</details>
 
 <section id="next">
   <h2>這樣練了四週，有進步嗎？</h2>
   <p><a class="go" href="four-weeks.html">下一段：四週後</a></p>
-  <ol id="chap"></ol>
 </section>
 </main>
-<script src="js/common.js?v=7"></script>
-<script src="js/pulse.js?v=7"></script>
-<script src="js/morning.js?v=7"></script>
-<script src="js/notes.js?v=7"></script>
+<script src="js/common.js?v=8"></script>
+<script src="js/pulse.js?v=8"></script>
+<script src="js/morning.js?v=8"></script>
+<script src="js/notes.js?v=8"></script>
 </body>
 </html>

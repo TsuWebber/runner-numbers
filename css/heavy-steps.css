@@ -12,9 +12,6 @@
 .gait.best{background:#d5f5f0;border-radius:14px;margin-inline:-18px;padding:10px 18px}
 .gait p{margin:0;font-size:16px;line-height:1.5}
 .gait strong{display:block}
-#rule{background:var(--track)}
-#rule .aside{margin-top:22px;font-size:16px;color:#c9efea}
-#rule h2,#rule .cols,#rule .aside{max-width:1180px}
 #quiz{background:var(--sky)}
 #me select{display:block;width:150px;height:54px;margin-top:4px;padding:0 14px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font:700 24px "Barlow Semi Condensed","Noto Sans TC",sans-serif}
 #two{display:flex;flex-wrap:wrap;gap:12px 64px;margin-top:22px;font-weight:700}

@@ -15,9 +15,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Noto+Sans+TC:wght@400;700;900&display=swap">
-<link rel="stylesheet" href="css/style.css?v=7">
-<link rel="stylesheet" href="css/weeks.css?v=7">
-<link rel="stylesheet" href="css/notes.css?v=7">
+<link rel="stylesheet" href="css/style.css?v=8">
+<link rel="stylesheet" href="css/weeks.css?v=8">
+<link rel="stylesheet" href="css/notes.css?v=8">
 </head>
 <body>
 <main>
@@ -38,11 +38,11 @@
       <h2>先猜猜看，小安有進步嗎？</h2>
       <div class="opts" id="guess"></div>
       <p id="guessA" role="status"></p>
-      <dl class="why" id="guessW" hidden>
+      <details class="more" id="guessW" hidden><summary>這三個數字是什麼意思</summary><dl class="why">
         <div><dt>VO2 Max 46</dt><dd>第 1 週是 45。手錶推估的，差 1 是正常起伏，幾個月看一次就好。</dd></div>
         <div><dt>同心率配速 8:29</dt><dd>心率都是 128。第 1 週跑 1 公里要 8:45，現在快了 16 秒。</dd></div>
         <div><dt>週跑量 16 公里</dt><dd>第 1 週是 12 公里，每週比上週多一成左右。</dd></div>
-      </dl>
+      </dl></details>
       <p><a class="go" href="#story">往下看，讓四個星期的小安比一場</a></p>
     </div>
   </div>
@@ -78,25 +78,14 @@
 
 <section id="map">
   <h2>跑量怎麼加，四週後差很多</h2>
-  <p>直條是每週跑量。下面的數字，是第 4 週比第 1 週多跑或少跑幾公尺（同樣心率跑 30 分鐘）。</p>
+  <p>直條是每週跑量。數字是同樣心率跑 30 分鐘，第 4 週比第 1 週多跑幾公尺。</p>
   <div id="plans"></div>
-  <h3>三個數字，各看多久</h3>
-  <div id="table">
+  <details class="more"><summary>三個數字，各多久看一次</summary><div id="table">
     <div><b>週跑量</b><span>每週看</span><p>你給身體多少練習。突然變多時要小心。</p></div>
     <div><b>同心率下的配速</b><span>四週看一次</span><p>同樣的力氣能跑多快。越來越快，就是進步。</p></div>
     <div><b>VO2 Max</b><span>幾個月看一次</span><p>有氧能力的大方向。手錶給的是推估值，差 1 不用在意。</p></div>
-  </div>
-  <p class="note">由簡化模型畫出，疲勞和進步的幅度是示意，不是預測。每個人的反應都不同。</p>
-</section>
-
-<section id="rule">
-  <h2>看四週的方向，不看一天的好壞</h2>
-  <div class="cols">
-    <p><strong>跑量慢慢加。</strong>每週多一成左右，是好記的起點。覺得累就先維持，不必每週都加。</p>
-    <p><strong>用同樣的條件比。</strong>同一條路線、差不多的天氣、同樣的心率，配速才能拿來比。</p>
-    <p><strong>隔幾週，輕鬆一週。</strong>跑量減一些，讓疲勞退掉，進步才看得出來。</p>
-  </div>
-  <p class="aside">「每週最多加一成」不是安全保證。有研究讓新手照這個方法練，受傷的比例和一般課表差不多。所以還是要一起看早上的數字和身體感覺。</p>
+  </div></details>
+  <p class="note">示意，每個人的反應都不同。</p>
 </section>
 
 <section id="quiz">
@@ -112,22 +101,27 @@
   <svg id="mine2" role="img" aria-label="你最近四週的跑量和下週建議"></svg>
   <div id="two"><p><span>下週可以跑</span><b id="act"></b></p></div>
   <p id="why"></p>
-  <p class="how">算法：這週和前三週的平均比。多了三成以上，先退回平均；連續三週往上加，就輕鬆一週；其他情況，最多加一成。這是簡化的抓法，有疼痛就先停下來。</p>
-  <h3>用你的數字判斷</h3>
-  <p id="ask"></p>
-  <div id="opts"></div>
-  <p id="ans" role="status"></p>
+  <p class="how">這是簡化的抓法，有疼痛就先停下來。</p>
 </section>
+
+<!-- notes.js 會把這塊收進口訣卡下面 -->
+<details class="more" id="rule"><summary>怎麼加跑量</summary>
+  <div class="cols">
+    <p><strong>跑量慢慢加。</strong>每週多一成左右，是好記的起點。覺得累就先維持，不必每週都加。</p>
+    <p><strong>用同樣的條件比。</strong>同一條路線、差不多的天氣、同樣的心率，配速才能拿來比。</p>
+    <p><strong>隔幾週，輕鬆一週。</strong>跑量減一些，讓疲勞退掉，進步才看得出來。</p>
+  </div>
+  <p class="aside">「每週最多加一成」不是安全保證。有研究讓新手照這個方法練，受傷的比例和一般課表差不多。所以還是要一起看早上的數字和身體感覺。</p>
+</details>
 
 <section id="next">
   <h2>五個時刻都看完了</h2>
   <p><a class="go" href="watch.html">附錄：設定手錶</a></p>
-  <ol id="chap"></ol>
 </section>
 </main>
-<script src="js/common.js?v=7"></script>
-<script src="js/progress.js?v=7"></script>
-<script src="js/weeks.js?v=7"></script>
-<script src="js/notes.js?v=7"></script>
+<script src="js/common.js?v=8"></script>
+<script src="js/progress.js?v=8"></script>
+<script src="js/weeks.js?v=8"></script>
+<script src="js/notes.js?v=8"></script>
 </body>
 </html>
