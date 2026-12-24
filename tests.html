@@ -10,10 +10,10 @@
 <h1 id="sum">檢查中…</h1>
 <p>測試會暫時換掉這個瀏覽器裡的數字，跑完會還原。測試中請先不要操作其他段落的分頁。</p>
 <ol id="log"></ol>
-<script src="js/model.js?v=9"></script>
-<script src="js/pulse.js?v=9"></script>
-<script src="js/progress.js?v=9"></script>
-<script src="js/plan.js?v=9"></script>
+<script src="js/model.js?v=10"></script>
+<script src="js/pulse.js?v=10"></script>
+<script src="js/progress.js?v=10"></script>
+<script src="js/plan.js?v=10"></script>
 <script>
 (async () => {
   const KEY = 'runner-me', keep = localStorage.getItem(KEY), SEEN = 'runner-seen', keepSeen = localStorage.getItem(SEEN), log = document.getElementById('log'); let bad = 0, all = 0;
@@ -53,7 +53,8 @@
         }
         ok(`第 ${i + 1} 段：筆記卡先標小安的例子`, /小安的例子/.test(d.getElementById('noteBody')?.textContent || ''));
         ok(`第 ${i + 1} 段：最上面能回總整理`, d.querySelector('#bar>a')?.getAttribute('href') === 'notes.html#final');
-        d.querySelector('#me input').dispatchEvent(new f.contentWindow.Event('focusout', { bubbles: true })); ok(`第 ${i + 1} 段：填完後筆記卡換成你的數字`, /你的數字/.test(d.getElementById('noteBody').textContent)); ok(`第 ${i + 1} 段：點過格子就算確認，示範標示會消失`, d.getElementById('demo').hidden, d.getElementById('demo').textContent);
+        if (i === 1) ok('第 2 段：不再重填年齡，直接用第 1 段的數字', !d.getElementById('me') && /超過 130/.test(d.getElementById('slow').textContent) && !!d.querySelector('#demo a')); else {
+        d.querySelector('#me input').dispatchEvent(new f.contentWindow.Event('focusout', { bubbles: true })); ok(`第 ${i + 1} 段：填完後筆記卡換成你的數字`, /你的數字/.test(d.getElementById('noteBody').textContent)); ok(`第 ${i + 1} 段：點過格子就算確認，示範標示會消失`, d.getElementById('demo').hidden, d.getElementById('demo').textContent); }
       }
       f.remove();
     }
@@ -79,6 +80,8 @@
     ok('首頁填數字：填了就存，數量會跟著變', JSON.stringify([me().age, me().max, me().rest, me().steps, me().bed, me().pace, me().days, me().base]) === '[40,190,52,80,"22:30",420,4,1]' && /已填 9 /.test(hd.getElementById('fillN').textContent), me());
     { const e = hd.getElementById('f-age'); e.value = 500; for (const t of ['input', 'change']) e.dispatchEvent(new g.contentWindow.Event(t, { bubbles: true })); ok('首頁填數字：超出範圍會說明，不會存', me().age === 40 && /10 到 90/.test(hd.getElementById('err').textContent), hd.getElementById('err').textContent); } g.remove();
     for (const p of ['before-run', 'slow-down', 'heavy-steps', 'sleep', 'morning', 'watch', 'notes']) { g = await open(p); const t = g.contentDocument.body.textContent; ok(`首頁填的數字帶到 ${p}`, !/NaN|undefined/.test(g.contentDocument.querySelector('main').innerText) && (p === 'notes' || g.contentDocument.getElementById('demo').hidden) && (p !== 'morning' || g.contentDocument.getElementById('r1').value === '52'), t.match(/.{0,20}(NaN|undefined).{0,20}/)?.[0]); g.remove(); }
+    localStorage.setItem(KEY, JSON.stringify({ age: 28 })); g = await open('before-run'); ok('第 1 段：出門卡用讀者的數字，新手最多 30 分鐘', /115–134/.test(text(g)) && /超過 134/.test(text(g)) && /跑 20 分鐘/.test(text(g)) && g.contentDocument.querySelectorAll('#mins option').length === 2); type(g, 'mins', 30); ok('第 1 段：改時間會存起來，卡片跟著變', me().mins === 30 && /跑 30 分鐘/.test(text(g)), me()); g.remove();
+    g = await open('too-fast'); ok('第 2 段：帶入第 1 段填的年齡', /超過 134/.test(text(g)) && g.contentDocument.getElementById('demo').hidden); g.remove(); localStorage.removeItem(KEY);
     g = await open('before-run'); ok('第 1 段也不跳視窗', !g.contentDocument.querySelector('dialog')); g.remove();
     localStorage.removeItem(SEEN); g = await open('after-run'); g.style.left = '0'; hd = g.contentDocument;
     for (let i = 0; i < 20 && !localStorage.getItem(SEEN); i++) { hd.querySelector('.take').scrollIntoView({ behavior: 'instant', block: 'center' }); await wait(150); } ok('看到口訣卡就會收進小抄', localStorage.getItem(SEEN) === '[4]', localStorage.getItem(SEEN)); g.remove();

@@ -10,12 +10,12 @@
 ## 技術
 - 純 HTML／CSS／JavaScript，一般 `<script>`，沒有框架和建置步驟。不要加。
 - 啟動：`python3 -m http.server 4165`，或用 `.claude/launch.json` 的 `runner-numbers`。
-- **推上去之前，改過 JS 或 CSS 就把所有 HTML 裡的 `?v=` 加一**（全部同一個數字）：`sed -i '' 's/?v=9"/?v=10"/' *.html`。GitHub Pages 會讓手機暫存 10 分鐘，不換版號會新頁面配到舊程式，按鈕沒反應（2026-12-23 發生過）。
+- **推上去之前，改過 JS 或 CSS 就把所有 HTML 裡的 `?v=` 加一**（全部同一個數字）：`sed -i '' 's/?v=10"/?v=11"/' *.html`。GitHub Pages 會讓手機暫存 10 分鐘，不換版號會新頁面配到舊程式，按鈕沒反應（2026-12-23 發生過）。
 - 每段一個 `頁名.html`＋`css/頁名.css`＋`js/頁名.js`，計算另外放一個小模型檔。
 
 | 段落 | 頁面 | 模型 | 畫面概念 |
 | --- | --- | --- | --- |
-| 1. 出門前 | `before-run.html`、`js/before-run.js` | `js/model.js` | 五層大樓 |
+| 1. 出門前 | `before-run.html`、`js/before-run.js` | `js/model.js` | 起跑前十分鐘倒數：戴錶、五層大樓、20 分鐘、快走 |
 | 2. 起跑太快 | `too-fast.html`、`js/main.js` | `js/model.js` | 整個畫面的顏色就是心率區間 |
 | 3. 慢下來 | `slow-down.html`、`js/slow-down.js`、`js/muscle.js` | `js/plan.js` | 走進肌肉裡 |
 | 4. 腳步變重 | `heavy-steps.html`、`js/heavy-steps.js` | `js/gait.js` | 慢動作腳印 |
@@ -47,6 +47,8 @@
 - `js/pics.js`：總整理帶著走（canvas，內容來自 `window.Final`）。手機是**一張**手機螢幕大小的 PNG 速查圖，按住就能複製，每個名詞一行寫在 `SHORT`，加名詞時要一起加；電腦是 A4 兩頁的 PDF，直接下載。
 - `js/share.js`：分享。Threads 用官方網址帶文字和連結；IG 沒有網頁發文，做一張 1080×1920 的圖，用手機分享選單傳過去。**分享圖不放讀者的個人數字**。`og.png` 是貼連結時的預覽圖，由 `Share.cover()` 產生後存檔；新頁面要照抄 `og:` 那幾行。
 - `tests.html`：自動檢查，改規則、存檔或選擇題後打開它，要全部通過。
+
+第 1 段和第 2 段的分工（2026-12-25 使用者覺得太像）：第 1 段在門口做準備，算出自己的心率；第 2 段在路上，只講起跑後心率跟不上。**第 2 段不再填年齡**，直接用第 1 段的結果；說話測試主要放第 2 段。第 1 段暖身結束的心率 85，就是第 2 段的起點（`Model.runner.start`），要一起改。
 
 小安的基準：35 歲、最大心率 185、靜止心率 58、輕鬆跑每公里 8:45（心率 128）。分散在 `model.js`、`plan.js`、`progress.js`、`morning.js` 和幾段文案、各段開場的 `.moment`，要一起改。
 

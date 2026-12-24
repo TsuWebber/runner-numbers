@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>出門前｜跑者的數字</title>
-<meta name="description" content="朋友都用心率 150 跑，可以照抄嗎？看懂最大心率和心率區間，算出你自己的輕鬆跑範圍。">
+<meta name="description" content="第一次跑步，今天該跑多少？跟著起跑前十分鐘：戴好手錶、算出自己的心率區間、決定時間、快走暖身。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="出門前｜跑者的數字">
-<meta property="og:description" content="朋友都用心率 150 跑，可以照抄嗎？看懂最大心率和心率區間，算出你自己的輕鬆跑範圍。">
+<meta property="og:description" content="第一次跑步，今天該跑多少？跟著起跑前十分鐘：戴好手錶、算出自己的心率區間、決定時間、快走暖身。">
 <meta property="og:url" content="https://runner-numbers.github.io/before-run.html">
 <meta property="og:image" content="https://runner-numbers.github.io/og.png">
 <meta property="og:image:width" content="1200">
@@ -15,16 +15,16 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Noto+Sans+TC:wght@400;700;900&display=swap">
-<link rel="stylesheet" href="css/style.css?v=9">
-<link rel="stylesheet" href="css/before-run.css?v=9">
-<link rel="stylesheet" href="css/notes.css?v=9">
+<link rel="stylesheet" href="css/style.css?v=10">
+<link rel="stylesheet" href="css/before-run.css?v=10">
+<link rel="stylesheet" href="css/notes.css?v=10">
 </head>
 <body>
 <main>
 <section class="moment dark" aria-label="出門前">
   <div>
     <div>
-      <h1>朋友都用心率 150 跑，我可以照抄嗎？</h1>
+      <h1>朋友都跑心率 150，我今天該跑多少？</h1>
       <div class="readout">
         <p>朋友阿哲 22 歲，手錶上的跑步畫面（示意）</p>
         <dl>
@@ -54,16 +54,15 @@
       <svg id="scene" aria-hidden="true"></svg>
       <div id="say" aria-hidden="true"></div>
       <div id="words">
-        <div class="cap on">
-          <h2>出門前</h2>
-          <p>小安要第一次晨跑。朋友阿哲傳來訊息：「我都用心率 150 跑，你也試試。」這個數字，可以照抄嗎？</p>
-        </div>
-        <div class="cap"><h2>心率有天花板</h2><p>心臟每分鐘最多能跳幾下，就是<strong>最大心率</strong>。把它想成一棟樓的天花板，跑得再拚也上不去。小安 35 歲，天花板大約是 185。</p></div>
-        <div class="cap"><h2>每一層，感覺不同</h2><p>從天花板往下，每 10% 切一層，就是五個<strong>心率區間</strong>。在二樓可以聊天，到四樓只擠得出幾個字。</p></div>
-        <div class="cap"><h2>同樣 150，不同樓層</h2><p>阿哲 22 歲，天花板約 198，150 在三樓。小安的天花板比較低，150 已經到四樓。同一個數字，小安會吃力得多。</p></div>
-        <div class="cap"><h2>天花板高，不代表比較強</h2><p>天花板多半由年齡和天生體質決定，練習很難把它墊高。練習改變的是：跑一樣快，你卻待在更低的樓層。</p></div>
+        <p id="left">離起跑 10 分鐘</p>
+        <div class="cap on"><h2>出門前</h2><p>小安今天要第一次晨跑。朋友阿哲傳來訊息，說他都跑 150。先別急著照做，用這十分鐘準備好。</p></div>
+        <div class="cap"><h2>先把手錶戴好</h2><p>手錶用背面的光量心率。壓在腕骨上，或是戴太鬆，數字會不準。往手肘移一點，貼緊但不勒。</p></div>
+        <div class="cap"><h2>看自己的上限</h2><p>心臟每分鐘最多能跳幾下，就是<strong>最大心率</strong>，像大樓的天花板。小安 35 歲，大約 185。往下每 10% 一層，就是五個<strong>心率區間</strong>。</p></div>
+        <div class="cap"><h2>同樣 150，不同樓層</h2><p>阿哲 22 歲，150 在三樓。小安的天花板比較低，150 已經到四樓，會吃力得多。所以不能照抄。</p></div>
+        <div class="cap"><h2>今天只看時間</h2><p>第一次不用管距離和速度，先動滿 20 分鐘。累了就用走的，走路也算在裡面。</p></div>
+        <div class="cap"><h2>先快走五分鐘</h2><p>還沒要跑。讓心率慢慢往上，身體先醒過來，等一下起跑才不會突然很喘。</p></div>
         <div class="cap" id="lab">
-          <h2 id="labT">蓋出你的大樓</h2>
+          <h2 id="labT">算出今天的心率</h2>
           <p id="tip" aria-live="polite"></p>
           <label for="ageR" id="ageL"></label>
           <input type="range" id="ageR" min="10" max="90" step="1">
@@ -83,16 +82,19 @@
 </section>
 
 <section id="quiz">
-  <h2>你的出門小抄</h2>
+  <h2>你的出門卡</h2>
   <p>填一次，後面每段都會用。只存在這台裝置裡。</p>
   <div id="me">
     <div><label for="age">年齡</label><input id="age" type="number" inputmode="numeric" min="10" max="90"></div>
     <div><label for="maxhr">最大心率（知道再填）</label><input id="maxhr" type="number" inputmode="numeric" min="120" max="230" aria-describedby="err"></div>
+    <div><label for="mins">今天跑幾分鐘</label><select id="mins"></select></div>
   </div>
   <p id="err" role="status"></p>
-  <p id="easy">你的輕鬆跑心率<b></b></p>
-  <p id="todo"></p>
-  <div id="mine"></div>
+  <div id="card">
+    <p id="easy">今天的心率<b></b></p>
+    <ul><li id="cMin"></li><li>起跑前先快走 5 分鐘</li><li id="cMax"></li></ul>
+  </div>
+  <details class="more"><summary>你的五個心率區間</summary><div id="mine"></div></details>
   <p class="how">正在吃降血壓藥、有心臟病史或運動時會胸痛，先問過醫師再開始跑。</p>
 </section>
 
@@ -101,19 +103,19 @@
   <div class="cols">
     <p><strong>先估一個。</strong>用 220 − 年齡當起點就好，不用為了測出最大心率去衝極限。</p>
     <p><strong>跑一陣子再修正。</strong>如果認真跑時，手錶好幾次出現更高的心率，就把天花板往上調。只跳一次的怪數字先別理它。</p>
-    <p><strong>對不上，就信身體。</strong>能輕鬆講完整句話，就是二樓，不管手錶顯示多少。</p>
+    <p><strong>天花板高，不代表比較強。</strong>它多半由年齡和天生體質決定。練習改變的是：跑一樣快，心率卻比較低。</p>
   </div>
 </details>
 
 <section id="next">
-  <h2>數字準備好了，出門吧</h2>
+  <h2>準備好了，起跑吧</h2>
   <p><a class="go" href="too-fast.html">下一段：起跑太快</a></p>
 </section>
 </main>
-<script src="js/common.js?v=9"></script>
-<script src="js/model.js?v=9"></script>
-<script src="js/runner.js?v=9"></script>
-<script src="js/before-run.js?v=9"></script>
-<script src="js/notes.js?v=9"></script>
+<script src="js/common.js?v=10"></script>
+<script src="js/model.js?v=10"></script>
+<script src="js/runner.js?v=10"></script>
+<script src="js/before-run.js?v=10"></script>
+<script src="js/notes.js?v=10"></script>
 </body>
 </html>

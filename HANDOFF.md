@@ -22,6 +22,7 @@
 - 精簡（2026-12-24，使用者說手機上資訊太多）：首頁和九段都刪過一輪。拿掉每段第二題選擇題、「看全部 9 段」、示範框按鈕、重複的區間表；規則、名詞、次要比較圖收進 `.more`。**已上線，使用者還沒試**
 - 開場數字的依據：第 2、3、8 段照模型算；睡眠分數分級和恢復時間看手冊；睡 7 小時看 CDC、AASM；第 7 段照 `pulse.js` 的規則（兩項不對勁就減量）
 - 首頁和故事（2026-12-24）：首頁拿掉開場按鈕，時刻清單統一成一種卡片，最下面可以一次填十個數字；故事拿掉「往下看」「略過故事」，底部加捲動提示 `#cue`。**已上線，使用者還沒在手機上試**
+- 第 1、2 段重做（2026-12-25）：第 1 段改成起跑前十分鐘的準備，第 2 段只講起跑前三分鐘。**已上線，還沒在手機上試**
 - 拿掉的東西：模擬手錶、四個分數的刻度圖、五題驗收。刻度的內容在總整理的名詞表還看得到
 
 ## 接手 prompt
@@ -56,6 +57,12 @@
 第 8 段有查證的部分：VO2 Max 的定義和單位（[Harvard Health](https://www.harvardhealth.org/staying-healthy/vo2-max-what-is-it-and-how-can-you-improve-it)），練 6 到 12 週大約進步 5% 到 10%（[Apple](https://www.apple.com/health/pdf/Using_Apple_Watch_and_iPhone_to_estimate_Cardio_Fitness_with_VO2_max.pdf)，只看過搜尋摘要），「每週加一成」沒有降低新手受傷比例，20.8% 對 20.3%（[Buist 2008](https://research.rug.nl/en/publications/no-effect-of-a-graded-training-program-on-the-number-of-running-r/)，只看過搜尋摘要）。
 
 第 9 段有查證的部分：訓練效果、恢復時間、HRV 狀態、Body Battery、VO2 Max、早晨報告、按鍵的說法，都對過 [Forerunner 165 官方手冊](https://www8.garmin.com/manuals/webhelp/GUID-607F08F6-33FC-40BF-9727-84E54043D82D/EN-US/index.html)（2025 年 6 月版）。手冊目錄沒有訓練準備度和訓練狀態。韌體更新後可能改變。
+
+第 1 段的來源（2026-12-25，只看過搜尋摘要，沒有逐頁讀原文）：
+- 手錶戴在腕骨上方、貼緊但不勒，太鬆會晃動影響心率：[Garmin 手冊](https://www8.garmin.com/manuals/webhelp/GUID-8C2C402F-55AC-431F-9CF2-1442B89CE149/EN-US/GUID-08BC6CE7-EB8F-4392-9B7D-714B54D19499.html)
+- 運動前暖身 5 到 10 分鐘，讓心率慢慢上升：[AHA](https://www.heart.org/en/healthy-living/fitness/fitness-basics/warm-up-cool-down)
+- 新手先快走 5 分鐘，再跑一段走一段：[NHS Couch to 5K](https://www.nhs.uk/better-health/get-active/get-running-with-couch-to-5k/couch-to-5k-running-plan)
+- 課程自己訂的：第一次 20 分鐘、跑 3 分走 2 分的圖、暖身後心率 85，都是示意。
 
 名詞表「常見數字」的來源（2026-12-23）：
 - 直接讀過原文：VO2 Max 分級（165 手冊）、步頻和觸地時間（[Garmin 跑步動態](https://www8.garmin.com/manuals/webhelp/GUID-1E5740B3-60A1-4890-B39A-7587060D785A/EN-US/GUID-EE9E7F6F-49BE-4452-82E6-B40371D0AEC1.html)，2025 年 8 月版，**不是 165 那本**）、垂直振幅（[Forerunner 620 手冊](https://www8.garmin.com/manuals/webhelp/forerunner620/EN-US/GUID-2C73735B-C792-412D-AA92-706A8647DD77.html)，較舊）、平均配速和週跑量（[Garmin 跑者統計](https://www.garmin.com/en-ZA/blog/running/trends-in-running-new-data-shows-how-garmin-runners-hit-their-stride/)）、睡眠分數（[Garmin](https://www.garmin.com/en-US/blog/health/how-well-do-you-sleep/)）、靜止心率平均 65（[Quer 2020](https://doi.org/10.1371/journal.pone.0227709)）、各年齡 HRV（[Ultrahuman](https://www.ultrahuman.com/blog/hrv-chart-by-age-528000-ring-users-heart-rate-variability-compared/)，廠商資料，不是 Garmin）。

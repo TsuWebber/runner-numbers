@@ -86,19 +86,9 @@
 
   $('ladder').innerHTML = [300, 360, 420, 480, 540, 600].map(p => { const h = M.steadyHr(p), z = M.zone(h); return `<div><span>${M.mmss(p)}</span><i style="width:${h / M.runner.max * 100}%;background:rgb(${z.color})"><span>心率 ${Math.round(h)}</span><span>區間 ${z.n} ${z.name}</span></i></div>`; }).join('');
 
-  const { bpm } = Common;
-  const mine = () => { $('easy').lastChild.textContent = `${bpm(.6)}–${bpm(.7)}`; };
-  const read = () => {
-    const a = $('age'), m = $('maxhr'), okA = a.value !== '' && a.checkValidity(), okM = m.checkValidity();
-    a.setAttribute('aria-invalid', !okA); m.setAttribute('aria-invalid', !okM);
-    $('err').textContent = !okA ? '年齡請填 10 到 90 的整數。' : !okM ? '最大心率請填 120 到 230 的整數，不知道就留空。' : '';
-    if (!okA || !okM) return;
-    Common.save({ age: +a.value, max: +m.value || 0 });
-    mine();
-  };
-  $('age').value = Common.me.age; $('maxhr').value = Common.me.max || '';
-  $('age').oninput = $('maxhr').oninput = read;
-  Common.demo({ age: '年齡' }, read); mine();
+  // 用第 1 段填好的數字，這裡不再填一次
+  $('slow').textContent = `心率超過 ${Common.bpm(.7)}，就放慢`;
+  $('demo').hidden = Common.has('age') || !!Common.me.max; $('demo').innerHTML = `現在是${Common.name}的數字。<a href="before-run.html#me">填你的年齡</a>`;
 
   window.__lab = () => lab;
 

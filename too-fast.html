@@ -15,8 +15,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Noto+Sans+TC:wght@400;700;900&display=swap">
-<link rel="stylesheet" href="css/style.css?v=9">
-<link rel="stylesheet" href="css/notes.css?v=9">
+<link rel="stylesheet" href="css/style.css?v=10">
+<link rel="stylesheet" href="css/too-fast.css?v=10">
+<link rel="stylesheet" href="css/notes.css?v=10">
 </head>
 <body>
 <main>
@@ -25,11 +26,11 @@
     <div>
       <h1>心率才 126，可以再跑快一點嗎？</h1>
       <div class="readout">
-        <p>小安起跑 20 秒，手錶上的畫面（示意）</p>
+        <p>小安剛起跑，手錶上的畫面（示意）</p>
         <dl>
           <div><dt>配速</dt><dd>5:00</dd></div>
           <div><dt>心率</dt><dd>126<small>下</small></dd></div>
-          <div><dt>心率區間</dt><dd>2</dd></div>
+          <div><dt>已跑</dt><dd>0:20</dd></div>
         </dl>
       </div>
     </div>
@@ -40,7 +41,7 @@
       <details class="more" id="guessW" hidden><summary>這三個數字是什麼意思</summary><dl class="why">
         <div><dt>配速 5:00</dt><dd>跑 1 公里要 5 分鐘。對剛開始跑的小安來說很快。</dd></div>
         <div><dt>心率 126 下</dt><dd>現在每分鐘跳 126 下，還在往上爬，不是最後的數字。</dd></div>
-        <div><dt>心率區間 2</dt><dd>看起來是輕鬆的強度，但心率要一到三分鐘才跟得上。</dd></div>
+        <div><dt>已跑 0:20</dt><dd>才 20 秒。心率要一到三分鐘才跟得上，現在還看不出真正的強度。</dd></div>
       </dl></details>
     </div>
   </div>
@@ -86,35 +87,23 @@
 </section>
 
 <section id="quiz">
-  <h2>換成你的數字</h2>
-  <p>用你在「出門前」填的數字，也可以在這裡改。</p>
-  <div id="me">
-    <div><label for="age">年齡</label><input id="age" type="number" inputmode="numeric" min="10" max="90" value="35"></div>
-    <div><label for="maxhr">最大心率（知道再填）</label><input id="maxhr" type="number" inputmode="numeric" min="120" max="230" aria-describedby="err"></div>
-  </div>
-  <p id="err" role="status"></p>
-  <p id="easy">你的輕鬆跑心率<b></b></p>
-  <p class="how">和體感對不上時，先相信「能不能講完整句話」。</p>
+  <h2>你的起跑前三分鐘</h2>
+  <p id="demo"></p>
+  <ol id="steps">
+    <li><b>0–3 分鐘</b><p><strong>先別看心率</strong>能講完整句話就好，講不完就放慢。</p></li>
+    <li><b>3 分鐘後</b><p><strong id="slow"></strong>用走的也可以，等降下來再跑。</p></li>
+  </ol>
 </section>
-
-<!-- notes.js 會把這塊收進口訣卡下面 -->
-<details class="more" id="rule"><summary>剛開始跑的三個做法</summary>
-  <div class="cols">
-    <p><strong>起跑先壓住。</strong>前三分鐘心率還沒跟上，手錶上的低心率不代表可以加速。</p>
-    <p><strong>用說話當煞車。</strong>能講完整句子，就是輕鬆跑。沒有手錶也能用。</p>
-    <p><strong>慢到要走也算數。</strong>剛開始時，跑一段、走一段，心率一樣能留在輕鬆的範圍。</p>
-  </div>
-</details>
 
 <section id="next">
   <h2>這麼慢，真的有用嗎？</h2>
   <p><a class="go" href="slow-down.html">下一段：慢下來</a></p>
 </section>
 </main>
-<script src="js/common.js?v=9"></script>
-<script src="js/model.js?v=9"></script>
-<script src="js/runner.js?v=9"></script>
-<script src="js/main.js?v=9"></script>
-<script src="js/notes.js?v=9"></script>
+<script src="js/common.js?v=10"></script>
+<script src="js/model.js?v=10"></script>
+<script src="js/runner.js?v=10"></script>
+<script src="js/main.js?v=10"></script>
+<script src="js/notes.js?v=10"></script>
 </body>
 </html>

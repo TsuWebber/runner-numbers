@@ -1,8 +1,10 @@
 :root{--sky:#2a5884}
 #stage{grid-template-rows:minmax(0,1fr)}
 #tower{position:absolute;inset:0;width:100%;height:100%;font-family:"Barlow Semi Condensed","Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums}
-#far,#mid,#dash{display:none}
-#body,#shade{transition:opacity .3s}.duo #body,.duo #shade{opacity:0}
+#far,#road{display:none}
+#body,#shade{transition:opacity .3s}.bare #body,.bare #shade{opacity:0}
+#left{position:absolute;top:0;margin:0;padding:3px 14px;border-radius:15px;background:#0b1b1c;font-size:16px;font-weight:700;line-height:1.5;font-variant-numeric:tabular-nums}
+#words .cap{top:44px}#words #lab{top:0}.ready #left{visibility:hidden}
 #words{color:#fff}
 #words :focus-visible{outline-color:#fff}
 #say{color:var(--ink);max-width:190px}
@@ -16,8 +18,10 @@
 #grid td b{font-size:26px;line-height:1.1;display:block}
 #grid .over{background:none;box-shadow:inset 0 0 0 2px #cbd8d8;color:#46595a}
 #quiz{background:#ffc94d}
-#mine{margin-top:20px}
-#todo{font-size:20px;font-weight:700}
+#me select{display:block;width:150px;height:54px;margin-top:4px;padding:0 14px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font:700 24px "Barlow Semi Condensed","Noto Sans TC",sans-serif}
+#card{margin-block:22px;padding:24px 28px;border-radius:20px;background:#fff;display:flex;flex-wrap:wrap;gap:16px 56px;align-items:center}
+#card #easy{margin:0}#card ul{margin:0;padding:0;list-style:none;font-size:19px;font-weight:700}#card li{padding:9px 0}#card li+li{border-top:1px solid #cbd8d8}
+#quiz .more{margin-bottom:20px}
 @media(max-width:999px){
  #words{top:22px}.cap h1{margin-bottom:8px}
  #tip{min-height:4.7em}#lab input[type=range]{height:40px}#lab label{font-size:15px}
