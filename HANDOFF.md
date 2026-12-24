@@ -53,6 +53,10 @@
 - 自己算的或課程示意：步幅（配速除以步頻）、訓練負荷、超補償、同心率配速、小安的恢復時間。
 - 沒有查來源：無氧的「衝 100 到 400 公尺」、「強度課大約練到 3–3.9」、「一週跑 3 到 4 天最多 1 天強度」。
 
+名詞定義（2026-12-24 使用者要求改成明確定義，不用譬喻）集中在 `js/notes.js` 的 `DEF`：
+- 搜尋摘要對過：跑步動態四項、訓練效果、HRV 狀態、VO2 Max（[165 手冊](https://www8.garmin.com/manuals/webhelp/GUID-607F08F6-33FC-40BF-9727-84E54043D82D/EN-US/GUID-881D7B3A-94EF-4305-90F7-198760859291.html)）、Body Battery（[255 手冊](https://www8.garmin.com/manuals-apac/webhelp/forerunner255series/EN-SG/GUID-708836C9-AAAC-4D9B-9A71-73361F888AB0-627.html)）、訓練負荷的算法（[Haddad 2017](https://www.frontiersin.org/articles/10.3389/fnins.2017.00612/full)）、「無氧」是不使用氧氣、不是沒有氧氣（[Chamari 2015](https://sportsmedicine-open.springeropen.com/track/pdf/10.1186/s40798-015-0012-1)）、睡眠分期（[StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK526132/)）。
+- [ ] 沒找到可引用的來源：超補償、壓力分數的定義。
+
 ## 四個角色審查後改了什麼（2026-12-23）
 PM、設計、RD、QA 都是 AI 模擬的角色，不是真人。
 - 跑量：沒跑的週不算進平均，剛開始的人先維持同樣的量。
