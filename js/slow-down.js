@@ -88,7 +88,6 @@
   new ResizeObserver(fit).observe($('stage')); fit(); drawWeek();
   $('week').onclick = e => { const b = e.target.closest('button'); if (!b || going) return; const i = +b.dataset.i; week[i] = (week[i] + 1) % 3; res = null; day = 0; drawWeek(); $('week').children[i].focus(); };
   $('run').onclick = start;
-  $('skip').onclick = () => { const s = $('story'); scrollTo({ top: s.offsetTop + (s.offsetHeight - innerHeight) * .8 }); };
   requestAnimationFrame(frame);
 
   $('plans').innerHTML = [['四次都強度', [0, 2, 0, 2, 0, 2, 2]], ['一週只跑一次', [0, 0, 0, 0, 0, 1, 0]], ['四次都輕鬆', [0, 1, 0, 1, 0, 1, 1]], ['三次輕鬆，一次強度', [0, 1, 0, 2, 0, 1, 1]]].map(([t, w]) => {

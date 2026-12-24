@@ -15,8 +15,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Noto+Sans+TC:wght@400;700;900&display=swap">
-<link rel="stylesheet" href="css/style.css?v=8">
-<link rel="stylesheet" href="css/home.css?v=8">
+<link rel="stylesheet" href="css/style.css?v=9">
+<link rel="stylesheet" href="css/home.css?v=9">
 </head>
 <body>
 <header id="hero">
@@ -26,7 +26,6 @@
     <div id="mast"><span>跑者的數字</span><div id="pick" role="group" aria-label="選陪你跑的人"></div></div>
     <div id="pitch">
       <h1>在對的時刻，<br>看懂手錶上的數字</h1>
-      <p><a class="go" id="go"></a></p>
     </div>
     <button id="stop" aria-pressed="false" aria-label="暫停動畫"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="on" d="M5 3h3.6v14H5zM11.4 3H15v14h-3.6z"/><path class="off" d="M5 2.5 16.5 10 5 17.5z"/></svg></button>
   </div>
@@ -42,7 +41,14 @@
   <h2 id="cheatT">我的跑步小抄</h2>
   <p id="cheatS"></p>
   <ul id="cheatL"></ul>
-  <p id="cheatGo"></p>
+  <p><a class="go" id="cheatGo" href="notes.html"></a></p>
+  <details class="more" id="fill">
+    <summary><span>填我的數字<small id="fillN"></small></span></summary>
+    <p>填一次，每一段都會換成你的。不知道的先空著。</p>
+    <div id="form"></div>
+    <p id="err" role="status"></p>
+    <p>今早的心率、最近一次跑步、最近四週的跑量會一直變，看到那一段再填。</p>
+  </details>
 </section>
 
 <footer>
@@ -50,9 +56,9 @@
   <p>你填的數字只存在這台裝置的瀏覽器裡。</p>
 </footer>
 </main>
-<script src="js/common.js?v=8"></script>
-<script src="js/runner.js?v=8"></script>
-<script src="js/notes.js?v=8"></script>
-<script src="js/home.js?v=8"></script>
+<script src="js/common.js?v=9"></script>
+<script src="js/runner.js?v=9"></script>
+<script src="js/notes.js?v=9"></script>
+<script src="js/home.js?v=9"></script>
 </body>
 </html>

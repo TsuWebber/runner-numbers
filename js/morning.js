@@ -92,7 +92,6 @@
   new ResizeObserver(() => { ask(); }).observe($('stage'));
   $('acts').onclick = e => { const b = e.target.closest('button'); if (!b) return; pick = b.dataset.a; ask(); $('more').focus({ preventScroll: true }); };
   $('more').onclick = () => { n = (n + 1) % CASES.length; pick = ''; clock = 0; ask(); $('acts').firstElementChild.focus({ preventScroll: true }); };
-  $('skip').onclick = () => { const s = $('story'); scrollTo({ top: s.offsetTop + (s.offsetHeight - innerHeight) * .9 }); };
   ask(); document.fonts?.ready.then(fit); requestAnimationFrame(frame);
 
   // 規律
@@ -118,7 +117,7 @@
     if (save) C.save({ rest: +v[0].value, restNow: +v[1].value, hrv: +v[2].value || 0, hrvNow: +v[3].value || 0 });
     mine(v.map(e => +e.value));
   };
-  $('r0').value = C.me.rest || 58; $('r1').value = C.me.restNow || 57; $('h0').value = C.me.hrv || ''; $('h1').value = C.me.hrvNow || '';
+  $('r0').value = C.me.rest || 58; $('r1').value = C.me.restNow || C.me.rest || 57; $('h0').value = C.me.hrv || ''; $('h1').value = C.me.hrvNow || '';
   IDS.forEach(i => { $(i).oninput = () => read(true); }); $('feel').onchange = () => read(true); new ResizeObserver(() => read(false)).observe($('me'));
   C.demo({ rest: '靜止心率' }, () => read(true)); read(false);
 

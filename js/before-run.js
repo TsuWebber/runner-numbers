@@ -50,8 +50,8 @@
 
   const tip = () => {
     const m = roof(), f = floorOf(lab.hr, m), a = C.bpm(.6), b = C.bpm(.7);
-    if (!lab.touched) return FRIEND.hr > m ? '阿哲的 150，比你的天花板還高，根本不可能照抄。調整心率，找到你能輕鬆聊天的那一層。' : `${C.me.max ? '天花板用你填的最大心率。' : '先調年齡，定好天花板。'}阿哲的 150，在你的大樓是 ${f} 樓「${Z[f - 1].name}」。再調整心率，找到能輕鬆聊天的那一層。`;
-    return ['還在休息區，身體還沒動起來。再往上一點。', '一樓像快走，適合暖身。再往上一層就是輕鬆跑。', `就是這裡。你的輕鬆跑是 ${a}–${b}，能一邊跑一邊聊天，也跑得久。繼續往下捲。`, '三樓開始有點喘，句子變短。再往下一層。', '四樓只擠得出幾個字，留給強度課。輕鬆跑要再往下兩層。', '快頂到天花板了，只撐得了一下子。輕鬆跑在二樓。'][f];
+    if (!lab.touched) return FRIEND.hr > m ? '阿哲的 150 比你的天花板還高。調整心率，找到能聊天的那一層。' : `阿哲的 150，在你的大樓是 ${f} 樓。調整${C.me.max ? '' : '年齡和'}心率，找到能聊天的那一層。`;
+    return ['還在休息區，身體還沒動起來。再往上一點。', '一樓像快走，適合暖身。再往上一層就是輕鬆跑。', `就是這裡。你的輕鬆跑是 ${a}–${b}，能一邊跑一邊聊天。`, '三樓開始有點喘，句子變短。再往下一層。', '四樓只擠得出幾個字，留給強度課。輕鬆跑要再往下兩層。', '快頂到天花板了，只撐得了一下子。輕鬆跑在二樓。'][f];
   };
   const labels = () => {
     const m = roof(); $('ageR').value = C.me.age; $('ageR').disabled = !!C.me.max; $('hrR').max = m;
@@ -86,7 +86,6 @@
   new ResizeObserver(fit).observe($('stage')); fit();
   $('ageR').oninput = e => { C.save({ age: +e.target.value }); $('age').value = C.me.age; sync(); };
   $('hrR').oninput = e => { lab.touched = true; lab.hr = +e.target.value; labels(); };
-  $('skip').onclick = () => { const s = $('story'); scrollTo({ top: s.offsetTop + (s.offsetHeight - innerHeight) * .85 }); };
 
   // 規律：同一個心率，不同年齡在幾樓
   const AGES = [20, 35, 50, 65];

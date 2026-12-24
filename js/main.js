@@ -82,7 +82,6 @@
   const fit = () => { S.size(); cw = $('chart').clientWidth; ch = $('chart').clientHeight; mark = ''; };
   new ResizeObserver(fit).observe($('stage')); fit();
   $('ctl').oninput = e => { if (lab) setPace(-e.target.value); };
-  $('skip').onclick = () => { const s = $('story'); scrollTo({ top: s.offsetTop + (s.offsetHeight - innerHeight) * .8 }); };
   requestAnimationFrame(frame);
 
   $('ladder').innerHTML = [300, 360, 420, 480, 540, 600].map(p => { const h = M.steadyHr(p), z = M.zone(h); return `<div><span>${M.mmss(p)}</span><i style="width:${h / M.runner.max * 100}%;background:rgb(${z.color})"><span>心率 ${Math.round(h)}</span><span>區間 ${z.n} ${z.name}</span></i></div>`; }).join('');

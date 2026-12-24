@@ -39,6 +39,15 @@ window.Common = (() => {
     const el = document.getElementById('guess'); options(el, list.map(x => x[0]), order);
     el.onclick = e => { const b = e.target.closest('button'); if (!b) return; [...el.children].forEach(x => x.setAttribute('aria-pressed', x === b)); document.getElementById('guessA').textContent = list[+b.dataset.i][1].replaceAll(NAMES.f, name); document.getElementById('guessW').hidden = false; };
   };
+  // 故事最下面固定一條：現在第幾格、往下滑才會繼續。各段的程式切換 .cap 的 on，這裡跟著更新
+  const cue = () => {
+    const stage = document.getElementById('stage'); if (!stage) return;
+    const caps = [...stage.querySelectorAll('.cap')], d = document.createElement('div'); d.id = 'cue'; d.setAttribute('aria-hidden', 'true');
+    d.innerHTML = `<div>${caps.map(() => '<i></i>').join('')}</div><span></span>`; stage.append(d);
+    const draw = () => { const k = caps.findIndex(c => c.classList.contains('on')); if (k < 0) return; [...d.firstChild.children].forEach((e, i) => e.classList.toggle('on', i <= k)); d.lastChild.textContent = k === 0 ? '往下滑，畫面會跟著動' : k === caps.length - 1 ? '試完再往下滑' : '繼續往下滑'; };
+    const see = new MutationObserver(draw); caps.forEach(c => see.observe(c, { attributes: true, attributeFilter: ['class'] })); draw();
+  };
+  cue();
   // 手機橫放時高度不夠，圖和操作放不下，請讀者轉直
   const turn = () => {
     const story = document.getElementById('story'), stage = document.getElementById('stage'); if (!stage) return;
@@ -57,14 +66,8 @@ window.Common = (() => {
     ['出門前', '最大心率、心率區間', 'before-run.html'], ['起跑太快', '配速、心率、體感', 'too-fast.html'], ['慢下來', '有氧、無氧、輕鬆與強度', 'slow-down.html'],
     ['腳步變重', '步頻、步幅、觸地時間', 'heavy-steps.html'], ['跑完', '訓練效果、恢復時間', 'after-run.html'], ['睡一覺', '睡眠時數、規律、階段', 'sleep.html'],
     ['隔天早上', '靜止心率、HRV', 'morning.html'], ['四週後', '週跑量、進步趨勢', 'four-weeks.html'], ['設定手錶', 'Forerunner 165 設定步驟', 'watch.html']];
-  // 五個時刻＋附錄：[名稱, 跑者當下的問題, 收錄哪幾段（CHAPTERS 的編號）]。段落編號不能重排，runner-seen 存的就是它
-  const MOMENTS = [
-    ['出門前', '心率區間怎麼抓？朋友的數字能照抄嗎？', [0]],
-    ['跑步中', '配速、心率、步頻一直跳，到底要看哪個？', [1, 2, 3]],
-    ['跑完看紀錄', '訓練效果、恢復時間，這些數字在說什麼？', [4]],
-    ['隔天睡醒', '看了 HRV、靜止心率和電量，今天能練嗎？', [5, 6]],
-    ['跑一個月後', '跑量怎麼加？怎麼知道自己有進步？', [7]],
-    ['附錄：設定手錶', '剛買錶，要怎麼把設定調對？', [8]]];
+  // 五個時刻＋附錄：[名稱, 收錄哪幾段（CHAPTERS 的編號）]。段落編號不能重排，runner-seen 存的就是它
+  const MOMENTS = [['出門前', [0]], ['跑步中', [1, 2, 3]], ['跑完看紀錄', [4]], ['隔天睡醒', [5, 6]], ['跑一個月後', [7]], ['附錄：設定手錶', [8]]];
   // 主角是小安（女生）或小帥（男生）：只換名字和樣子（css 的 .pony 馬尾），不影響任何算法。預設小安，想換的人在首頁換
   // HTML 裡一律寫小安，這裡統一換；JS 裡的文字用 C.name
   if (name !== NAMES.f) {

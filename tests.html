@@ -10,10 +10,10 @@
 <h1 id="sum">檢查中…</h1>
 <p>測試會暫時換掉這個瀏覽器裡的數字，跑完會還原。測試中請先不要操作其他段落的分頁。</p>
 <ol id="log"></ol>
-<script src="js/model.js?v=8"></script>
-<script src="js/pulse.js?v=8"></script>
-<script src="js/progress.js?v=8"></script>
-<script src="js/plan.js?v=8"></script>
+<script src="js/model.js?v=9"></script>
+<script src="js/pulse.js?v=9"></script>
+<script src="js/progress.js?v=9"></script>
+<script src="js/plan.js?v=9"></script>
 <script>
 (async () => {
   const KEY = 'runner-me', keep = localStorage.getItem(KEY), SEEN = 'runner-seen', keepSeen = localStorage.getItem(SEEN), log = document.getElementById('log'); let bad = 0, all = 0;
@@ -68,11 +68,17 @@
     ok('首頁不跳視窗，預設小安', !hd.querySelector('dialog') && hd.querySelector('#pick [aria-pressed=true]').textContent === '小安');
     { const leg = () => hd.querySelector('#legF').getAttribute('d'), a = leg(); await wait(250); const b = leg(); hd.getElementById('stop').click(); await wait(100); const c = leg(); await wait(250); const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
       ok('首頁的主角在跑，按暫停會停', (calm || a !== b) && c === leg()); ok('首頁沒有重複的 id', new Set([...hd.querySelectorAll('[id]')].map(e => e.id)).size === hd.querySelectorAll('[id]').length); }
-    ok('首頁有五個時刻、九段入口和附錄', hd.querySelectorAll('#cards li').length === 5 && hd.querySelectorAll('#cards a').length === 8 && !!hd.querySelector('#extra a[href^="watch.html"]'));
-    ok('沒看過任何一段：小抄說明怎麼收，從第一段開始', !hd.querySelector('#cheatL li') && /現在是空的/.test(text(g)) && hd.getElementById('go').getAttribute('href') === 'before-run.html');
+    ok('首頁有五個時刻、九段入口和附錄', hd.querySelectorAll('#cards li').length === 5 && hd.querySelectorAll('#cards a').length === 8 && hd.querySelectorAll('#cards li>nav').length === 5 && !hd.getElementById('go') && !!hd.querySelector('#extra a[href^="watch.html"]'));
+    ok('沒看過任何一段：小抄說明怎麼收，從第一段開始', !hd.querySelector('#cheatL li') && /現在是空的/.test(text(g)) && hd.querySelector('.next').getAttribute('href') === 'before-run.html' && /從這裡開始/.test(text(g)));
     hd.querySelector('#pick [data-v="m"]').click(); await wait(900); ok('首頁能換成小帥', me().who === 'm' && g.contentDocument.querySelector('#pick [aria-pressed=true]').textContent === '小帥', me()); g.remove();
     localStorage.setItem(KEY, JSON.stringify({ age: 28, lastMin: 50, lastFeel: 6 })); localStorage.setItem(SEEN, '[4,0]'); g = await open('index'); hd = g.contentDocument;
-    ok('小抄列出看過的段落和讀者的數字', hd.querySelectorAll('#cheatL li').length === 2 && /115–134/.test(hd.getElementById('cheatL').textContent) && /負荷 300/.test(hd.getElementById('cheatL').textContent) && hd.getElementById('go').getAttribute('href') === 'too-fast.html', hd.getElementById('cheatL').textContent); g.remove();
+    ok('小抄列出看過的段落和讀者的數字', hd.querySelectorAll('#cheatL li').length === 2 && /115–134/.test(hd.getElementById('cheatL').textContent) && /負荷 300/.test(hd.getElementById('cheatL').textContent) && hd.querySelector('.next').getAttribute('href') === 'too-fast.html', hd.getElementById('cheatL').textContent); g.remove();
+    localStorage.removeItem(KEY); g = await open('index'); hd = g.contentDocument; ok('首頁填數字：沒填之前是空的', /已填 0 \/ 10/.test(hd.getElementById('fillN').textContent) && [...hd.querySelectorAll('#form input,#form select')].every(e => e.value === ''));
+    for (const [k, v] of [['age', 40], ['max', 190], ['rest', 52], ['steps', 80], ['bed', '22:30'], ['wake', '06:00']]) type(g, 'f-' + k, v);
+    for (const [k, v] of [['pace', 420], ['days', 4], ['base', 1]]) { const e = hd.getElementById('f-' + k); e.value = v; for (const t of ['input', 'change']) e.dispatchEvent(new g.contentWindow.Event(t, { bubbles: true })); }
+    ok('首頁填數字：填了就存，數量會跟著變', JSON.stringify([me().age, me().max, me().rest, me().steps, me().bed, me().pace, me().days, me().base]) === '[40,190,52,80,"22:30",420,4,1]' && /已填 9 /.test(hd.getElementById('fillN').textContent), me());
+    { const e = hd.getElementById('f-age'); e.value = 500; for (const t of ['input', 'change']) e.dispatchEvent(new g.contentWindow.Event(t, { bubbles: true })); ok('首頁填數字：超出範圍會說明，不會存', me().age === 40 && /10 到 90/.test(hd.getElementById('err').textContent), hd.getElementById('err').textContent); } g.remove();
+    for (const p of ['before-run', 'slow-down', 'heavy-steps', 'sleep', 'morning', 'watch', 'notes']) { g = await open(p); const t = g.contentDocument.body.textContent; ok(`首頁填的數字帶到 ${p}`, !/NaN|undefined/.test(g.contentDocument.querySelector('main').innerText) && (p === 'notes' || g.contentDocument.getElementById('demo').hidden) && (p !== 'morning' || g.contentDocument.getElementById('r1').value === '52'), t.match(/.{0,20}(NaN|undefined).{0,20}/)?.[0]); g.remove(); }
     g = await open('before-run'); ok('第 1 段也不跳視窗', !g.contentDocument.querySelector('dialog')); g.remove();
     localStorage.removeItem(SEEN); g = await open('after-run'); g.style.left = '0'; hd = g.contentDocument;
     for (let i = 0; i < 20 && !localStorage.getItem(SEEN); i++) { hd.querySelector('.take').scrollIntoView({ behavior: 'instant', block: 'center' }); await wait(150); } ok('看到口訣卡就會收進小抄', localStorage.getItem(SEEN) === '[4]', localStorage.getItem(SEEN)); g.remove();

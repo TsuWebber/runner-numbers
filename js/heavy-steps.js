@@ -16,12 +16,12 @@
     if ($('hud').dataset.h !== h) { $('hud').dataset.h = h; $('hud').innerHTML = h; }
   };
   const tip = () => {
-    if (!touched) return `${C.name}現在每分鐘 152 步。速度固定在每公里 8 分鐘，往「多」拖拉，${C.name}會立刻用新的步頻跑。`;
-    if (cad < BASE) return '踩得更少，步子跨得更大，彈得更高，腿只會更沉。往另一邊調。';
-    if (cad < LO) return `有變輕一點。腳印變密、彈跳變小。再多幾步，加到 5%（${LO} 步）左右。`;
-    if (cad <= HI) return `腳步輕了。只多了 ${Math.round((cad / BASE - 1) * 100)}%，彈跳就明顯變小，速度一點也沒少。繼續往下捲，算出你自己的步頻。`;
-    if (cad <= TOP) return '超過一成了。腳要轉得很快，還沒習慣前反而更喘。少幾步試試。';
-    return '腳轉得太急，像在踩小碎步，心率也會跟著往上。步頻不是越高越好。';
+    if (!touched) return `速度固定在每公里 8 分鐘。往「多」拖拉，看步子怎麼變。`;
+    if (cad < BASE) return '步子跨得更大，彈得更高，腿只會更沉。往另一邊調。';
+    if (cad < LO) return `有變輕一點。再多幾步，加到 5%（${LO} 步）左右。`;
+    if (cad <= HI) return `腳步輕了。只多了 ${Math.round((cad / BASE - 1) * 100)}%，彈跳就明顯變小，速度沒有少。`;
+    if (cad <= TOP) return '超過一成了，還沒習慣前反而更喘。少幾步試試。';
+    return '腳轉得太急，心率也會往上。步頻不是越高越好。';
   };
 
   // 從上方看的腳印：正在踩的那一步會發亮
@@ -35,7 +35,7 @@
     }
     if (k === 5) {
       const L = cw < 1000 ? 20 : cw * .05, bar = (v, y, c, t) => `<path d="M${L} ${y - 6}V${y + 6}M${L + v} ${y - 6}V${y + 6}M${L} ${y}H${L + v}" stroke="${c}" stroke-width="3" fill="none"/>` + T(L + v + 12, y + 6, t, `style="fill:${c}"`);
-      s += bar(OLD.step / 100 * U * head.s, ch * .74, '#fff', `原本一步 ${OLD.step.toFixed(0)} 公分`) + bar(px, ch * .91, '#ffe14d', `現在一步 ${g.step.toFixed(0)} 公分`);
+      s += bar(OLD.step / 100 * U * head.s, ch * .72, '#fff', `原本一步 ${OLD.step.toFixed(0)} 公分`) + bar(px, ch * .92, '#ffe14d', `現在一步 ${g.step.toFixed(0)} 公分`);
     } else if (k >= 2) {
       const n = near - 1, a = c + (n - 1 - q) * px, b = c + (n - q) * px, y = ch * .91;
       s += `<path d="M${a} ${y - 7}V${y + 7}M${b} ${y - 7}V${y + 7}M${a} ${y}H${b}" stroke="#ffe14d" stroke-width="2.5" fill="none"/>` + T(b + 10, y + 5, `${g.step.toFixed(0)} 公分`, 'style="fill:#ffe14d"');
@@ -70,7 +70,6 @@
   const setCad = v => { cad = Math.min(190, Math.max(140, v)); touched = true; $('cad').value = cad; $('cadL').textContent = `步頻：每分鐘 ${cad} 步`; };
   $('cadL').textContent = `步頻：每分鐘 ${cad} 步`;
   $('cad').oninput = e => setCad(+e.target.value);
-  $('skip').onclick = () => { const s = $('story'); scrollTo({ top: s.offsetTop + (s.offsetHeight - innerHeight) * .85 }); };
   requestAnimationFrame(frame);
 
   // 規律：同樣五公尺，不同步頻的腳印與彈跳

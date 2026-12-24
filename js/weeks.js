@@ -88,7 +88,6 @@
   new ResizeObserver(() => { say(); fit(); }).observe($('stage'));
   $('grow').oninput = e => { grow = e.target.value / 100; say(); };
   $('cut').onclick = () => { cut = !cut; $('cut').setAttribute('aria-pressed', cut); say(); };
-  $('skip').onclick = () => { const s = $('story'); scrollTo({ top: s.offsetTop + (s.offsetHeight - innerHeight) * .92 }); };
   say(); fit(); document.fonts?.ready.then(fit); requestAnimationFrame(frame);
 
   // 規律：四種加法

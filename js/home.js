@@ -1,23 +1,37 @@
 // 首頁：開場動畫、五個時刻的入口、附錄、我的跑步小抄
 (() => {
   const $ = id => document.getElementById(id), C = window.Common, N = window.Notes;
-  // 只有一段的時刻，整張卡就是入口；有好幾段的，才在下面列出來
-  const done = i => N.seen().includes(i) ? '<span class="done"><span>看過了</span></span>' : '';
-  const card = ([t, q, a], n) => { const one = a.length === 1, url = i => C.CHAPTERS[i][2]; return `<h3>${n ? `<i>${n}</i>` : ''}${one ? `<a href="${url(a[0])}">${t}</a>${done(a[0])}` : t}</h3><p>${q}</p>${one ? '' : `<nav aria-label="${t}">${a.map(i => `<a href="${url(i)}">${C.CHAPTERS[i][0]}${done(i)}</a>`).join('')}</nav>`}`; };
+  // 不太會變的數字，在首頁一次填完。[欄位, 名稱, 種類]；種類是 [最小, 最大]、'time'，或選單 [[值, 文字]…]
+  const pace = Array.from({ length: 15 }, (_, i) => 330 + i * 30).map(v => [v, `${Math.floor(v / 60)}:${String(v % 60).padStart(2, '0')}`]), nums = (a, u) => a.map(v => [v, v + u]);
+  const FORM = [['age', '年齡', [10, 90]], ['max', '最大心率', [120, 230]], ['rest', '平常靜止心率', [30, 120]], ['steps', '30 秒踩幾步', [50, 110]], ['pace', '輕鬆跑的配速', pace], ['days', '一週跑幾天', nums([2, 3, 4, 5], ' 天')], ['mins', '每次幾分鐘', nums([20, 30, 40, 50, 60], ' 分鐘')], ['base', '能連跑 30 分鐘嗎', [['0', '還不行'], ['1', '可以']]], ['bed', '平日幾點上床', 'time'], ['wake', '平日幾點起床', 'time']];
+  // 每個時刻同一種卡片：名稱，下面一行一題，按了就進那一段。下一個該看的那題加上標籤
+  const row = (i, tag) => `<a href="${C.CHAPTERS[i][2]}"${tag ? ' class="next"' : ''}><span>${tag ? `<small>${tag}</small>` : ''}${N.LIST[i].q}</span>${N.seen().includes(i) ? '<i class="done"><span>看過了</span></i>' : ''}</a>`;
+  const card = ([t, a], n, next, tag) => `<h3>${n ? `<i>${n}</i>` : ''}${t}</h3><nav aria-label="${t}">${a.map(i => row(i, i === next && tag)).join('')}</nav>`;
+  const filled = k => C.has(k) && !(k === 'max' && !C.me.max); // 最大心率存 0 代表不知道
   const draw = () => {
     const seen = N.seen(), left = C.CHAPTERS.findIndex((_, i) => !seen.includes(i)), last = C.MOMENTS.length - 1;
-    $('go').href = C.CHAPTERS[Math.max(0, left)][2]; $('go').textContent = !seen.length ? '第一次來，從頭看' : left < 0 ? '從頭複習' : `接著看：${C.CHAPTERS[left][0]}`;
-    $('cards').innerHTML = C.MOMENTS.slice(0, last).map((m, i) => `<li class="${m[2].length === 1 ? 'one' : ''}" style="--c:${N.LIST[m[2][0]].c}">${card(m, i + 1)}</li>`).join('');
-    $('extra').className = 'one'; $('extra').innerHTML = card(C.MOMENTS[last]);
+    const tag = seen.length ? '接著看' : '從這裡開始';
+    $('cards').innerHTML = C.MOMENTS.slice(0, last).map((m, i) => `<li style="--c:${N.LIST[m[1][0]].c}">${card(m, i + 1, left, tag)}</li>`).join('');
+    $('extra').innerHTML = card(C.MOMENTS[last], 0, left, tag);
     // 小抄：看過的段落才列，依時刻的順序
     $('cheatS').textContent = seen.length ? `看過 ${seen.length} 段，這些是下次可以直接用的決定。` : '現在是空的。每看完一段，結尾那句決策口訣和你的數字會自動收到這裡。';
     $('cheatL').innerHTML = seen.slice().sort((x, y) => x - y).map(i => {
       const n = N.LIST[i], [ok, v] = n.mine();
       return `<li style="--c:${n.c}"><b>${C.CHAPTERS[i][0]}</b><div><strong>${n.line}</strong></div>${ok ? `<p><small>你的數字</small>${v}</p>` : ''}</li>`;
     }).join('');
-    const todo = C.CHAPTERS.findIndex((_, i) => seen.includes(i) && !N.LIST[i].mine()[0]);
-    $('cheatGo').innerHTML = `<a class="go" href="notes.html">${seen.length ? '打開完整筆記' : '看看筆記長什麼樣子'}</a>${todo < 0 ? '' : `<a class="pill" href="${C.CHAPTERS[todo][2]}#me">填${C.CHAPTERS[todo][0]}的數字</a>`}`;
+    $('cheatGo').textContent = seen.length ? '打開完整筆記' : '看看筆記長什麼樣子';
+    $('fillN').textContent = `已填 ${FORM.filter(([k]) => filled(k)).length} / ${FORM.length}`;
   };
+  $('form').innerHTML = FORM.map(([k, t, how]) => `<div><label for="f-${k}">${t}</label>${how === 'time' ? `<input id="f-${k}" type="time">` : Array.isArray(how[0]) ? `<select id="f-${k}"><option value="" disabled selected>還沒填</option>${how.map(([v, x]) => `<option value="${v}">${x}</option>`).join('')}</select>` : `<input id="f-${k}" type="number" inputmode="numeric" min="${how[0]}" max="${how[1]}" aria-describedby="err">`}</div>`).join('');
+  const show1 = k => { $('f-' + k).value = filled(k) ? C.me[k] : ''; };
+  const store = k => { const e = $('f-' + k); if (e.value !== '' && e.checkValidity()) C.save({ [k]: e.type === 'time' ? e.value : +e.value }); else if (k === 'max' && e.value === '' && C.has('max') && e.checkValidity()) C.save({ max: 0 }); };
+  // 邊打邊存；離開格子才說哪裡不對。清空的格子回到原本的數字
+  $('form').oninput = e => store(e.target.id.slice(2));
+  $('form').onchange = e => {
+    const k = e.target.id.slice(2), bad = !e.target.checkValidity(), f = FORM.find(x => x[0] === k); e.target.setAttribute('aria-invalid', bad);
+    $('err').textContent = bad ? `${f[1]}請填 ${f[2][0]} 到 ${f[2][1]} 的整數。` : ''; if (!bad) show1(k);
+  };
+  const fill = () => FORM.forEach(([k]) => { if (document.activeElement !== $('f-' + k) && $('f-' + k).getAttribute('aria-invalid') !== 'true') show1(k); }); fill();
   $('pick').innerHTML = Object.entries(C.NAMES).map(([k, n]) => `<button data-v="${k}" aria-pressed="${C.me.who === k}">${n}</button>`).join('');
   $('pick').onclick = e => { const v = e.target.closest('button')?.dataset.v; if (v && v !== C.me.who) { C.save({ who: v }); location.reload(); } };
 
@@ -49,6 +63,6 @@
   $('stop').onclick = () => { stop = !stop; $('stop').setAttribute('aria-pressed', stop); $('stop').setAttribute('aria-label', stop ? '播放動畫' : '暫停動畫'); };
   draw(); go(0); fit(); new ResizeObserver(fit).observe(show); document.fonts?.ready.then(fit); requestAnimationFrame(frame);
   addEventListener('me-change', draw);
-  addEventListener('pageshow', e => { if (e.persisted) draw(); }); // 看完一段按上一頁回來，小抄要是新的
+  addEventListener('pageshow', e => { if (e.persisted) { draw(); fill(); } }); // 看完一段按上一頁回來，小抄要是新的
   addEventListener('storage', draw);
 })();

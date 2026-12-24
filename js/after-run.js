@@ -83,7 +83,6 @@
   $('rpe').oninput = e => { rpe = +e.target.value; touched = true; change(); };
   $('min').oninput = e => { min = +e.target.value; touched = true; change(); };
   $('gap').onclick = e => { const b = e.target.closest('button'); if (!b) return; gap = +b.dataset.g; touched = true; [...$('gap').children].forEach(x => x.setAttribute('aria-pressed', x === b)); change(); };
-  $('skip').onclick = () => { const s = $('story'); scrollTo({ top: s.offsetTop + (s.offsetHeight - innerHeight) * .85 }); };
   drawGap(); change(); fit(); document.fonts?.ready.then(fit); requestAnimationFrame(frame);
 
   // 規律：不同的跑步，各要補多久

@@ -10,7 +10,15 @@ b,#ladder,#hold{font-family:"Barlow Semi Condensed","Noto Sans TC",sans-serif;fo
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 
 #story{height:760vh;height:760svh}
-#stage{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-rows:minmax(0,1fr) clamp(130px,23svh,210px);background:var(--sky);overflow:hidden}
+#stage{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-rows:minmax(0,1fr) clamp(130px,23svh,210px);background:var(--sky);overflow:hidden;padding-bottom:36px}
+/* 捲動提示：佔自己的位置，不蓋在圖上 */
+#cue{position:absolute;inset:auto 0 0;height:36px;padding-inline:var(--gut);display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--ink);color:#fff;font-size:15px;font-weight:700}
+#cue div{flex:0 1 220px;display:flex;gap:4px}#cue i{flex:1;height:5px;border-radius:3px;background:#46595a}#cue i.on{background:#dcf763}
+#cue span{display:flex;align-items:center;gap:8px;white-space:nowrap}#cue span::after{content:"";width:15px;height:15px;background:currentColor;-webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat;rotate:90deg;animation:cue 1.4s ease-in-out infinite}
+/* 矮手機變薄；又寬又矮的視窗放不下，不顯示 */
+@media(max-height:620px){#stage{padding-bottom:24px}#cue{height:24px;font-size:13px}}
+@media(max-height:560px) and (min-width:600px){#stage{padding-bottom:0}#cue{display:none}}
+@keyframes cue{50%{translate:0 4px}}@media(prefers-reduced-motion:reduce){#cue span::after{animation:none}}
 #view{position:relative}
 #scene{position:absolute;inset:0;width:100%;height:100%}
 #hud{position:absolute;top:28px;right:var(--gut);display:flex;gap:36px}
@@ -142,7 +150,7 @@ a{color:inherit;text-underline-offset:4px}
 .guess .opts button[aria-pressed=true]{background:var(--ink);color:#fff}
 .guess [role=status]{font-weight:700}.guess [role=status]:empty{display:none}
 .why{margin:0}.guess .more{margin:0 0 20px}
-.moment.dark{color:#fff}.dark .readout{box-shadow:inset 0 0 0 2px rgb(255 255 255/.28)}.dark .go{background:#fff;color:var(--ink)}.dark .go:hover{background:#dbe8e8}.dark :focus-visible{outline-color:#fff}
+.moment.dark{color:#fff}.dark .readout{box-shadow:inset 0 0 0 2px rgb(255 255 255/.28)}.dark :focus-visible{outline-color:#fff}
 .why div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid color-mix(in srgb,currentColor 38%,transparent);font-size:16px;line-height:1.5}
 .why dt{font-weight:700}.why dd{margin:0}
 /* 收起來的補充：整行可按，右邊箭頭 */

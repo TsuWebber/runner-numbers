@@ -105,7 +105,6 @@
   new ResizeObserver(fit).observe($('stage'));
   $('to').oninput = e => { bedAt = +e.target.value; touched = true; change(); };
   $('habits').onclick = e => { const b = e.target.closest('button'); if (!b) return; const h = b.dataset.h; habit = { ...habit, [h]: !habit[h] }; b.setAttribute('aria-pressed', habit[h]); touched = true; change(); };
-  $('skip').onclick = () => { const s = $('story'); scrollTo({ top: s.offsetTop + (s.offsetHeight - innerHeight) * .9 }); };
   change(); fit(); document.fonts?.ready.then(fit); requestAnimationFrame(frame);
 
   // 規律：三種睡眠的差別、四種晚上
